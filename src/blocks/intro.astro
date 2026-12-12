@@ -6,6 +6,7 @@ import Image from "astro/components/Image.astro";
 import leftPhoto from "../assets/images/intro/intro-img1.webp";
 import cathedral from "../assets/images/intro/intro-img3.webp";
 import rightPhoto from "../assets/images/intro/intro-img2.webp";
+import rightTopPhoto from "../assets/images/intro/intro-img4.webp";
 import arrow from "../assets/images/intro/intro-decoration1.webp";
 import Description from "./description.astro";
 ---
@@ -29,6 +30,7 @@ import Description from "./description.astro";
         </div>
         <div class="intro__description">
           <Image class="intro__cathedral" src={cathedral} alt="" />
+          <Image class="intro__photo-right-top" src={rightTopPhoto} alt="" />
 
           <Description>
             <p>
@@ -133,6 +135,7 @@ import Description from "./description.astro";
     & .intro__photo-left,
     & .intro__cathedral,
     & .intro__photo-right,
+    & .intro__photo-right-top,
     & .intro__arrow {
       display: none;
       position: absolute;
@@ -160,6 +163,14 @@ import Description from "./description.astro";
         inline-size: 395px;
         inset-block-start: -210px;
         inset-inline-end: calc(100% - 31px);
+      }
+    }
+
+    & .intro__photo-right-top {
+      /* desktop */
+      @media (width >= 960px) {
+        inline-size: 235px;
+        inset-inline-start: calc(100% + 15px);
       }
     }
 
