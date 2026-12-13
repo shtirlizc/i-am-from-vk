@@ -354,7 +354,8 @@ test("the pointer follows the marker on either horizontal edge and hides above o
   markers[0].bounds = rect(1180, 360, 28, 28);
   fixture.resize();
   assert.equal(card.dataset.pointerEdge, "right");
-  assert.equal(card.style["--card-pointer-offset"], "120px");
+  assert.equal(card.style.top, "58px");
+  assert.equal(card.style["--card-pointer-offset"], "216px");
 
   map.bounds = rect(100, 100, 420, 600);
   markers[0].bounds = rect(296, 500, 28, 28);

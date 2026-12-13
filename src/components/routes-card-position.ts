@@ -25,6 +25,7 @@ export interface Position {
 
 type AdjacentPosition = Position & { side: Side };
 
+const cardPointerBottomOffset = 24;
 export const tooltipGap = 12;
 
 const oppositeSides: Record<Side, Side> = {
@@ -111,9 +112,23 @@ export function getCardPosition(
   gap = 16,
 ): Position {
   const candidates = getAdjacentPositions(marker, area, size, gap);
+  const position = candidates.find((candidate) =>
+    fitsInArea(candidate, size, area),
+  );
+  if (position?.side === "left" || position?.side === "right") {
+    const markerCenter = (marker.top + marker.bottom) / 2;
+    return {
+      ...position,
+      top: clamp(
+        markerCenter - size.height + cardPointerBottomOffset,
+        area.top,
+        area.bottom - size.height,
+      ),
+    };
+  }
 
   return (
-    candidates.find((candidate) => fitsInArea(candidate, size, area)) ?? {
+    position ?? {
       side: "overlap",
       left: clamp(candidates[0].left, area.left, area.right - size.width),
       top: candidates[0].top,

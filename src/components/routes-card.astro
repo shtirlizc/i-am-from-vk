@@ -109,11 +109,18 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
       --route-close-background: var(--color-white);
       --card-pointer-height: var(--space16);
       --card-pointer-tip-offset: 0.56;
-      --card-pointer-inset: min(
+      --card-pointer-top-inset: min(
         50%,
         calc(
           var(--border-radius16) + var(--card-pointer-height) *
             var(--card-pointer-tip-offset)
+        )
+      );
+      --card-pointer-bottom-inset: min(
+        50%,
+        calc(
+          var(--border-radius16) + var(--card-pointer-height) *
+            (1 - var(--card-pointer-tip-offset))
         )
       );
 
@@ -144,9 +151,9 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
         content: "";
         position: absolute;
         top: clamp(
-          var(--card-pointer-inset),
+          var(--card-pointer-top-inset),
           var(--card-pointer-offset),
-          calc(100% - var(--card-pointer-inset))
+          calc(100% - var(--card-pointer-bottom-inset))
         );
         width: var(--space12);
         height: clamp(

@@ -80,6 +80,36 @@ test("vertical page scrolling does not change the card's available area", () => 
   }
 });
 
+test("a card beside the marker aligns its pointer 24px from the bottom when it fits", () => {
+  const area = getCardArea(rect(0, 0, 1160, 600), viewportWidth);
+  const size = { width: 340, height: 240 };
+  for (const [left, side] of [
+    [300, "right"],
+    [1080, "left"],
+  ]) {
+    const marker = rect(left, 320, 28, 28);
+    const position = getCardPosition(marker, area, size);
+    assert.equal(position.side, side);
+    assert.equal(
+      position.top + size.height - (marker.top + marker.bottom) / 2,
+      24,
+    );
+  }
+});
+
+test("side cards stay within the map when their preferred position would clip", () => {
+  const area = getCardArea(rect(0, 0, 1160, 600), viewportWidth);
+  const size = { width: 340, height: 240 };
+  assert.equal(
+    getCardPosition(rect(300, 70, 28, 28), area, size).top,
+    area.top,
+  );
+  assert.equal(
+    getCardPosition(rect(300, 550, 28, 28), area, size).top + size.height,
+    area.bottom,
+  );
+});
+
 for (const { name, map, marker, side } of [
   {
     name: "right is preferred when there is room on both sides",
