@@ -41,7 +41,10 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
 
 <style>
   .hero {
-    padding: 6.5rem 0 0;
+    --hero-top-left-offset: 7.5rem;
+    /* Move the clipping edge up while keeping the content in place. */
+    margin-block-start: calc(6.5rem - var(--hero-top-left-offset));
+    padding: var(--hero-top-left-offset) 0 0;
     text-align: center;
     overflow: hidden;
 
@@ -53,7 +56,7 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
         position: absolute;
 
         &[data-img="1"] {
-          top: -7.5rem;
+          top: calc(-1 * var(--hero-top-left-offset));
           right: calc(100% - 32px);
         }
 

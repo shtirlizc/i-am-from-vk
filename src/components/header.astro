@@ -20,11 +20,34 @@ import Link from "./link.astro";
   </Container>
 </header>
 
+<script>
+  const hasScrollTimeline = CSS.supports(
+    "(animation-timeline: scroll(root block)) and (animation-range: 0 400px)",
+  );
+  const header = document.querySelector<HTMLElement>(".header");
+
+  if (header && !hasScrollTimeline) {
+    header.dataset.scrollFallback = "";
+    const [animation] = header.getAnimations();
+
+    if (animation) {
+      const syncHeader = () => {
+        animation.currentTime = Math.max(0, window.scrollY);
+      };
+
+      syncHeader();
+      window.addEventListener("scroll", syncHeader, { passive: true });
+      window.addEventListener("pageshow", syncHeader);
+    }
+  }
+</script>
+
 <style>
   .header {
+    --header-shrink: 60px;
     position: sticky;
     top: 0;
-    z-index: 5;
+    z-index: 11;
     display: flex;
     align-items: center;
     height: var(--header);
@@ -35,6 +58,10 @@ import Link from "./link.astro";
       animation: header-shrink linear both;
       animation-timeline: scroll(root block);
       animation-range: 0 400px;
+    }
+
+    &[data-scroll-fallback] {
+      animation: header-shrink 400ms linear both paused;
     }
 
     & .header__content {
@@ -52,12 +79,15 @@ import Link from "./link.astro";
   @keyframes header-shrink {
     from {
       height: var(--header);
+      margin-block-end: 0;
       background-color: transparent;
       box-shadow: 0 4px 16px rgb(0 0 0 / 0%);
     }
 
     to {
-      height: calc(var(--header) - 60px);
+      height: calc(var(--header) - var(--header-shrink));
+      /* Keep the Hero in place as the sticky header shrinks. */
+      margin-block-end: var(--header-shrink);
       background-color: var(--color-bg-main);
       box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
     }
