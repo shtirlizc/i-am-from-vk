@@ -17,8 +17,22 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
 <section class="hero">
   <Container>
     <div class="hero__content">
-      <Image src={topLeftImg} width={312} height={257} alt="" data-img="1" />
-      <Image src={topRightImg} width={197} height={164} alt="" data-img="2" />
+      <Image
+        src={topLeftImg}
+        width={312}
+        height={257}
+        alt=""
+        data-img="1"
+        data-parallax
+      />
+      <Image
+        src={topRightImg}
+        width={197}
+        height={164}
+        alt=""
+        data-img="2"
+        data-parallax
+      />
 
       <Title tagName="h1">«Я из VK»: города, которые мы любим</Title>
       <div class="hero__description">Путеводитель от сотрудников</div>
@@ -29,12 +43,14 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
     <div class="hero__foot-content">
       <Image src={bottomImg} width={2318} height={660} alt="" />
 
-      <Image src={bottom1Img} width={405} height={440} alt="" data-img="1" />
-      <Image src={bottom2Img} width={430} height={382} alt="" data-img="2" />
-      <Image src={bottom3Img} width={613} height={565} alt="" data-img="3" />
-      <Image src={bottom4Img} width={630} height={420} alt="" data-img="4" />
-      <Image src={bottom5Img} width={305} height={305} alt="" data-img="5" />
-      <Image src={bottom6Img} width={900} alt="" data-img="6" />
+      <div class="hero__foot-layers" data-parallax>
+        <Image src={bottom1Img} width={405} height={440} alt="" data-img="1" />
+        <Image src={bottom2Img} width={430} height={382} alt="" data-img="2" />
+        <Image src={bottom3Img} width={613} height={565} alt="" data-img="3" />
+        <Image src={bottom4Img} width={630} height={420} alt="" data-img="4" />
+        <Image src={bottom5Img} width={305} height={305} alt="" data-img="5" />
+        <Image src={bottom6Img} width={900} alt="" data-img="6" />
+      </div>
     </div>
   </div>
 </section>
@@ -42,6 +58,9 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
 <style>
   .hero {
     --hero-top-left-offset: 7.5rem;
+    --parallax-from: 0px;
+    --parallax-timeline: scroll(root block);
+    --parallax-range: 0px 900px;
     /* Move the clipping edge up while keeping the content in place. */
     margin-block-start: calc(6.5rem - var(--hero-top-left-offset));
     padding: var(--hero-top-left-offset) 0 0;
@@ -49,6 +68,8 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
     overflow: hidden;
 
     & .hero__content {
+      /* Give the upper illustrations time to move before they pass behind the header. */
+      --parallax-range: 0px 320px;
       position: relative;
       font-size: 0;
 
@@ -56,11 +77,13 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
         position: absolute;
 
         &[data-img="1"] {
+          --parallax-offset: 112px;
           top: calc(-1 * var(--hero-top-left-offset));
           right: calc(100% - 32px);
         }
 
         &[data-img="2"] {
+          --parallax-offset: 72px;
           top: -4rem;
           left: calc(100% - 50px);
         }
@@ -83,12 +106,17 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
         position: relative;
         margin-top: -105px;
         transform: translate(14px);
+      }
+
+      & .hero__foot-layers {
+        --parallax-offset: 128px;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
 
         img {
-          &[data-img] {
-            position: absolute;
-            transform: translateY(105px);
-          }
+          position: absolute;
+          transform: translateY(105px);
 
           &[data-img="1"] {
             top: -118px;

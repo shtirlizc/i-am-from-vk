@@ -1,0 +1,31 @@
+[data-parallax-section] {
+  view-timeline-name: --section-parallax;
+  view-timeline-inset: 0;
+}
+
+[data-parallax] {
+  @supports (view-timeline-name: --section-parallax) and
+    (animation-timeline: scroll(root block)) and (animation-range: cover) {
+    /* desktop */
+    @media (width >= 960px) {
+      animation: parallax-shift 1ms linear both;
+      animation-timeline: var(--parallax-timeline, --section-parallax);
+      animation-range: var(--parallax-range, cover);
+    }
+
+    /* reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+@keyframes parallax-shift {
+  from {
+    translate: 0 var(--parallax-from, calc(-1 * var(--parallax-offset)));
+  }
+
+  to {
+    translate: 0 var(--parallax-offset);
+  }
+}

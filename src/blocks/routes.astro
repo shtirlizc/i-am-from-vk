@@ -12,7 +12,7 @@ import pinDecoration from "../assets/images/routes/routes-img2.webp";
 import starDecoration from "../assets/images/routes/routes-img1.webp";
 ---
 
-<section id="routes" class="routes">
+<section id="routes" class="routes" data-parallax-section>
   <div class="routes__title">
     <Title>Маршруты от своих</Title>
   </div>
@@ -51,8 +51,18 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
     </div>
 
     <div class="routes__map">
-      <Image class="routes__decoration-left" src={pinDecoration} alt="" />
-      <Image class="routes__decoration-right" src={starDecoration} alt="" />
+      <Image
+        class="routes__decoration-left"
+        src={pinDecoration}
+        alt=""
+        data-parallax
+      />
+      <Image
+        class="routes__decoration-right"
+        src={starDecoration}
+        alt=""
+        data-parallax
+      />
       <div class="routes__body">
         <Map />
       </div>
@@ -130,6 +140,8 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
     }
 
     & .routes__decoration-left {
+      --parallax-offset: 128px;
+
       /* desktop */
       @media (width >= 960px) {
         inline-size: 1151px;
@@ -139,6 +151,8 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
     }
 
     & .routes__decoration-right {
+      --parallax-offset: 160px;
+
       /* desktop */
       @media (width >= 960px) {
         inline-size: 1108.5px;

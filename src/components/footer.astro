@@ -10,7 +10,7 @@ import bgImg from "../assets/images/footer/bg.webp";
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
+<footer class="footer" data-parallax-section>
   <Container>
     <div class="footer__content">
       <Logo />
@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
   </Container>
 
   <div class="footer__image">
-    <div class="bg">
+    <div class="bg" data-parallax>
       <Image src={bgImg} width={2165} height={497} alt="" />
     </div>
 
@@ -56,6 +56,10 @@ const year = new Date().getFullYear();
     }
 
     .bg {
+      --parallax-from: -12px;
+      --parallax-offset: 20px;
+      /* Finish as the footer reaches the bottom of the viewport. */
+      --parallax-range: entry;
       position: absolute;
       bottom: -20px;
       left: 50%;

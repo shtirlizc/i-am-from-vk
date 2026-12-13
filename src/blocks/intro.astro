@@ -11,10 +11,10 @@ import arrow from "../assets/images/intro/intro-decoration1.webp";
 import Description from "./description.astro";
 ---
 
-<section class="intro">
+<section class="intro" data-parallax-section>
   <Container>
     <div class="intro__body">
-      <Image class="intro__photo-left" src={leftPhoto} alt="" />
+      <Image class="intro__photo-left" src={leftPhoto} alt="" data-parallax />
       <Title>Мы все — одна большая команда VK</Title>
       <div class="intro__content">
         <div class="intro__lead">
@@ -29,8 +29,18 @@ import Description from "./description.astro";
           </p>
         </div>
         <div class="intro__description">
-          <Image class="intro__cathedral" src={cathedral} alt="" />
-          <Image class="intro__photo-right-top" src={rightTopPhoto} alt="" />
+          <Image
+            class="intro__cathedral"
+            src={cathedral}
+            alt=""
+            data-parallax
+          />
+          <Image
+            class="intro__photo-right-top"
+            src={rightTopPhoto}
+            alt=""
+            data-parallax
+          />
 
           <Description>
             <p>
@@ -60,6 +70,7 @@ import Description from "./description.astro";
           height={894}
           src={rightPhoto}
           alt=""
+          data-parallax
         />
       </div>
     </div>
@@ -68,6 +79,8 @@ import Description from "./description.astro";
 
 <style>
   .intro {
+    margin-top: 64px;
+
     & .intro__body {
       position: relative;
       display: flex;
@@ -149,6 +162,8 @@ import Description from "./description.astro";
     }
 
     & .intro__photo-left {
+      --parallax-offset: 104px;
+
       /* desktop */
       @media (width >= 960px) {
         inset-block-start: 53px;
@@ -158,6 +173,8 @@ import Description from "./description.astro";
     }
 
     & .intro__cathedral {
+      --parallax-offset: 144px;
+
       /* desktop */
       @media (width >= 960px) {
         inline-size: 395px;
@@ -167,6 +184,8 @@ import Description from "./description.astro";
     }
 
     & .intro__photo-right-top {
+      --parallax-offset: 240px;
+
       /* desktop */
       @media (width >= 960px) {
         inline-size: 235px;
@@ -175,6 +194,8 @@ import Description from "./description.astro";
     }
 
     & .intro__photo-right {
+      --parallax-offset: 160px;
+
       /* desktop */
       @media (width >= 960px) {
         inset-inline-start: calc(100% + 177px);

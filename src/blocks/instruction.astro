@@ -9,10 +9,15 @@ import leftPhoto from "../assets/images/instruction/instruction-img1.webp";
 import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
 ---
 
-<section class="instruction">
+<section class="instruction" data-parallax-section>
   <Container>
     <div class="instruction__body">
-      <Image class="instruction__photo-right" src={rightPhoto} alt="" />
+      <Image
+        class="instruction__photo-right"
+        src={rightPhoto}
+        alt=""
+        data-parallax
+      />
       <div class="instruction__title">
         <Title>Расскажите о ваших любимых местах</Title>
       </div>
@@ -39,7 +44,12 @@ import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
             <div class="instruction__photo">
               <Image src={photo} width={366} height={289} alt="" />
             </div>
-            <Image class="instruction__photo-left" src={leftPhoto} alt="" />
+            <Image
+              class="instruction__photo-left"
+              src={leftPhoto}
+              alt=""
+              data-parallax
+            />
           </div>
           <div class="instruction__second-step">
             <p>
@@ -79,6 +89,7 @@ import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
     }
 
     & .instruction__photo-right {
+      --parallax-offset: 112px;
       display: none;
       position: absolute;
       block-size: auto;
@@ -153,6 +164,7 @@ import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
         }
 
         & .instruction__photo-left {
+          --parallax-offset: 144px;
           display: none;
           position: absolute;
           block-size: auto;
