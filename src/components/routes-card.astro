@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import RouteCloseButton from "./route-close-button.astro";
 import RouteModal from "./route-modal.astro";
+import RoutesTooltip from "./routes-tooltip.astro";
 import { groupRoutesByCity } from "../utils/group-routes-by-city";
 import PrevStorySvg from "../assets/svg/prev-story.svg";
 import NextStorySvg from "../assets/svg/next-story.svg";
@@ -20,6 +21,8 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
     aria-atomic="true"
     tabindex="-1"
   />
+
+  <RoutesTooltip />
 
   {Array.from(storiesByCity.values()).flatMap((stories) =>
     stories.map(({ id, data: point }, index) => (
@@ -332,12 +335,15 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 
 <script>
   import { getCardArea, getCardPosition } from "./routes-card-position";
+  import { createRoutesTooltip } from "./routes-tooltip";
 
   const card = document.querySelector<HTMLElement>("#routes-card");
   const map = card?.closest<HTMLElement>(".routes__map");
   const routes = map?.closest<HTMLElement>("#routes");
 
   if (card && map && routes) {
+    const tooltip = map.querySelector<HTMLElement>("[data-route-tooltip]");
+    const routesTooltip = tooltip && createRoutesTooltip(tooltip, map);
     const markerElements = Array.from(
       map.querySelectorAll<SVGGElement>(".route-marker"),
     );
@@ -363,7 +369,10 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
     let changeAnimation: Animation | null = null;
 
     const positionCard = () => {
-      if (!card.hasChildNodes()) return;
+      if (!card.hasChildNodes()) {
+        routesTooltip?.reposition();
+        return;
+      }
 
       const activePoint = routePoints[lastIndex];
       const mapBounds = map.getBoundingClientRect();
@@ -371,6 +380,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
       const area = getCardArea(mapBounds, viewportWidth);
       if (!area) {
         delete card.dataset.pointerEdge;
+        routesTooltip?.reposition();
         return;
       }
 
@@ -384,10 +394,11 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
         bottom: bounds.bottom - mapBounds.top,
       };
       const style = getComputedStyle(card);
-      const position = getCardPosition(marker, area, {
+      const size = {
         width: Number.parseFloat(style.width),
         height: Number.parseFloat(style.height),
-      });
+      };
+      const position = getCardPosition(marker, area, size);
       card.style.left = `${position.left}px`;
       card.style.top = `${position.top}px`;
 
@@ -409,6 +420,17 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
       } else {
         delete card.dataset.pointerEdge;
       }
+
+      routesTooltip?.reposition({
+        marker: activePoint.marker,
+        side: position.side,
+        bounds: {
+          left: position.left,
+          top: position.top,
+          right: position.left + size.width,
+          bottom: position.top + size.height,
+        },
+      });
     };
 
     const animateChange = () => {
@@ -487,12 +509,14 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
       changeAnimation = null;
       delete card.dataset.pointerEdge;
       card.replaceChildren();
+      positionCard();
       marker.focus({ preventScroll: true });
     });
 
     markerElements.forEach((marker) => {
       const index = routePoints.findIndex((point) => point.marker === marker);
       if (index < 0) return;
+      routesTooltip?.trackMarker(marker, routePoints[index].city);
       const selectMarker = (fromKeyboard = false) =>
         selectPoint(
           routePoints[lastIndex]?.marker === marker ? lastIndex : index,

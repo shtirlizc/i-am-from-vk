@@ -1,0 +1,118 @@
+<div class="routes-tooltip" data-route-tooltip aria-hidden="true">
+  <span class="routes-tooltip__label" data-route-tooltip-label></span>
+</div>
+
+<style>
+  .routes-tooltip {
+    --tooltip-duration: var(--transition);
+    --tooltip-arrow-offset: clamp(
+      var(--space12),
+      var(--tooltip-anchor),
+      calc(100% - var(--space12))
+    );
+
+    position: absolute;
+    z-index: 2;
+    box-sizing: border-box;
+    width: max-content;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s var(--tooltip-duration);
+
+    /* reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      --tooltip-duration: 0s;
+    }
+
+    &[data-visible] {
+      visibility: visible;
+      pointer-events: auto;
+      transition-delay: 0s;
+    }
+
+    &[data-dismissed] {
+      --tooltip-duration: 0s;
+    }
+
+    &[data-side="left"] {
+      --tooltip-arrow-x: calc(100% - 1px);
+      --tooltip-arrow-y: var(--tooltip-arrow-offset);
+      --tooltip-shift-x: var(--space);
+    }
+
+    &[data-side="right"] {
+      --tooltip-arrow-x: 1px;
+      --tooltip-arrow-y: var(--tooltip-arrow-offset);
+      --tooltip-arrow-rotation: 180deg;
+      --tooltip-shift-x: calc(-1 * var(--space));
+    }
+
+    &[data-side="top"] {
+      --tooltip-arrow-x: var(--tooltip-arrow-offset);
+      --tooltip-arrow-y: calc(100% - 1px);
+      --tooltip-arrow-rotation: 90deg;
+      --tooltip-shift-y: var(--space);
+    }
+
+    &[data-side="bottom"] {
+      --tooltip-arrow-x: var(--tooltip-arrow-offset);
+      --tooltip-arrow-y: 1px;
+      --tooltip-arrow-rotation: -90deg;
+      --tooltip-shift-y: calc(-1 * var(--space));
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: var(--tooltip-arrow-x);
+      top: var(--tooltip-arrow-y);
+      width: calc(2 * var(--tooltip-gap) + 2px);
+      aspect-ratio: 1;
+      translate: -50% -50%;
+    }
+
+    & .routes-tooltip__label {
+      --tooltip-background: #191a23;
+
+      position: relative;
+      display: block;
+      padding: var(--space8) var(--space16);
+      border-radius: var(--border-radius8);
+      background: var(--tooltip-background);
+      color: var(--color-white);
+      filter: drop-shadow(0 2px 5px #1a003826);
+      font-weight: 500;
+      font-size: 13px;
+      line-height: 16px;
+      letter-spacing: 0;
+      text-align: center;
+      overflow-wrap: anywhere;
+      opacity: 0;
+      transform: translate(
+        var(--tooltip-shift-x, 0px),
+        var(--tooltip-shift-y, 0px)
+      );
+      transition:
+        opacity var(--tooltip-duration),
+        transform var(--tooltip-duration);
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: var(--tooltip-arrow-x);
+        top: var(--tooltip-arrow-y);
+        width: var(--space16);
+        height: var(--space16);
+        background: var(--tooltip-background);
+        clip-path: polygon(50% 25%, 100% 50%, 50% 75%);
+        translate: -50% -50%;
+        rotate: var(--tooltip-arrow-rotation, 0deg);
+      }
+    }
+
+    &[data-visible] .routes-tooltip__label {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

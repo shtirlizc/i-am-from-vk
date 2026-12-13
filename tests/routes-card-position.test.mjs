@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   getCardArea,
   getCardPosition,
+  getTooltipPosition,
 } from "../src/components/routes-card-position.ts";
 
 const viewportWidth = 1440;
@@ -11,6 +12,38 @@ const rect = (left, top, width, height) => ({
   top,
   right: left + width,
   bottom: top + height,
+});
+
+test("a tooltip prefers the opposite edge of the selected card", () => {
+  const area = getCardArea(rect(0, 0, 420, 400), viewportWidth, 0);
+  const marker = rect(196, 180, 28, 28);
+  const size = { width: 68, height: 32 };
+  for (const [cardSide, tooltipSide] of [
+    ["right", "left"],
+    ["left", "right"],
+    ["top", "bottom"],
+    ["bottom", "top"],
+  ]) {
+    assert.equal(
+      getTooltipPosition(marker, area, size, cardSide).side,
+      tooltipSide,
+    );
+  }
+});
+
+test("a tooltip falls back to a side clear of the card and the map edges", () => {
+  const area = getCardArea(rect(0, 0, 420, 400), viewportWidth, 0);
+  const marker = rect(20, 180, 28, 28);
+  const size = { width: 68, height: 32 };
+  const card = rect(70, 130, 330, 200);
+  assert.equal(
+    getTooltipPosition(marker, area, size, "right", card).side,
+    "top",
+  );
+  assert.equal(
+    getTooltipPosition(marker, area, size, "right", rect(0, 0, 420, 400)),
+    undefined,
+  );
 });
 
 test("usable area uses local map coordinates and respects horizontal screen clipping", () => {

@@ -75,6 +75,12 @@ function createMap({
     getAttribute(name) {
       return this.attributes.get(name) ?? null;
     }
+    contains(target) {
+      return this === target;
+    }
+    matches(selector) {
+      return selector === ":focus-visible" && this.focusVisible;
+    }
     replaceChildren(content) {
       this.contentId = content?.pointId;
       this.storyButtons = content?.storyButtons;
@@ -148,6 +154,12 @@ function createMap({
   const previous = new Element("previous");
   const next = new Element("next");
   const card = new Element("routes-card");
+  const tooltip = new Element("tooltip");
+  const tooltipLabel = new Element("tooltip-label");
+  tooltip.offsetWidth = 68;
+  tooltip.offsetHeight = 32;
+  tooltip.querySelector = (selector) =>
+    selector === "[data-route-tooltip-label]" ? tooltipLabel : null;
   const closeButton = new Element("close");
   closeButton.closest = (selector) =>
     selector === "[data-route-close]" ? closeButton : null;
@@ -176,6 +188,8 @@ function createMap({
   };
   card.closest = (selector) => (selector === ".routes__map" ? map : null);
   map.closest = (selector) => (selector === "#routes" ? routes : null);
+  map.querySelector = (selector) =>
+    selector === "[data-route-tooltip]" ? tooltip : null;
   map.querySelectorAll = (selector) => {
     assert.equal(selector, ".route-marker");
     return reverseMarkers ? [...markers].reverse() : markers;
@@ -197,6 +211,7 @@ function createMap({
     document,
     window,
     Element,
+    Node: Element,
     ResizeObserver,
     getComputedStyle(element) {
       return {
@@ -218,6 +233,8 @@ function createMap({
     previous,
     next,
     card,
+    tooltip,
+    tooltipLabel,
     close: () => clickCard(closeButton),
     clickStory(direction) {
       clickCard(card.storyButtons.get(direction));
@@ -238,6 +255,71 @@ const key = (target, type, value, repeat = false) => {
   });
   target.dispatchEvent(event);
 };
+
+const pointer = (target, type, relatedTarget = null, pointerType = "mouse") => {
+  const event = new Event(type);
+  Object.defineProperties(event, {
+    relatedTarget: { value: relatedTarget },
+    pointerType: { value: pointerType },
+  });
+  target.dispatchEvent(event);
+};
+
+test("the tooltip follows the hovered marker opposite the card without changing the selection", () => {
+  const fixture = createMap();
+  const { card, markers, tooltip, tooltipLabel } = fixture;
+  markers[0].bounds = rect(450, 300, 28, 28);
+  markers[1].bounds = rect(850, 300, 28, 28);
+  fixture.resize();
+
+  pointer(markers[0], "pointerenter");
+  assert.equal(card.dataset.pointerEdge, "left");
+  assert.equal(tooltip.dataset.side, "left");
+  assert.equal(tooltip.dataset.visible, "");
+  assert.equal(tooltipLabel.textContent, points[0].id);
+
+  pointer(markers[0], "pointerleave", markers[1]);
+  pointer(markers[1], "pointerenter", markers[0]);
+  assert.equal(tooltip.dataset.side, "right");
+  assert.equal(tooltipLabel.textContent, points[1].id);
+  assert.equal(card.contentId, points[0].id);
+});
+
+test("the tooltip stays open while hovered and Escape dismisses it without closing the card", () => {
+  const fixture = createMap();
+  const { card, document, markers, tooltip } = fixture;
+  pointer(markers[0], "pointerenter");
+  pointer(markers[0], "pointerleave", tooltip);
+  pointer(tooltip, "pointerenter", markers[0]);
+  assert.equal(tooltip.dataset.visible, "");
+
+  key(document, "keydown", "Escape");
+  assert.equal(tooltip.dataset.visible, undefined);
+  assert.equal(tooltip.dataset.dismissed, "");
+  assert.equal(card.contentId, points[0].id);
+
+  pointer(markers[0], "pointerenter");
+  pointer(markers[0], "pointerleave");
+  assert.equal(tooltip.dataset.visible, undefined);
+  assert.equal(tooltip.dataset.dismissed, undefined);
+});
+
+test("keyboard focus opens a tooltip without opening the card, and touch does not show it", () => {
+  const { card, close, markers, tooltip, tooltipLabel } = createMap();
+  close();
+  pointer(markers[1], "pointerenter", null, "touch");
+  assert.equal(tooltip.dataset.visible, undefined);
+
+  markers[1].focusVisible = true;
+  markers[1].dispatchEvent(new Event("focus"));
+  assert.equal(tooltip.dataset.visible, "");
+  assert.equal(tooltip.dataset.side, "left");
+  assert.equal(tooltipLabel.textContent, points[1].id);
+  assert.equal(card.contentId, undefined);
+
+  markers[1].dispatchEvent(new Event("blur"));
+  assert.equal(tooltip.dataset.visible, undefined);
+});
 
 test("the actual SVG assigns every story to exactly one city marker", async () => {
   const svg = await readFile(

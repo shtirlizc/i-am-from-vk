@@ -1,4 +1,4 @@
-interface Rect {
+export interface Rect {
   left: number;
   top: number;
   right: number;
@@ -15,11 +15,27 @@ interface Size {
   height: number;
 }
 
-interface Position {
+type Side = "right" | "left" | "top" | "bottom";
+
+export interface Position {
   left: number;
   top: number;
-  side: "right" | "left" | "top" | "bottom" | "overlap";
+  side: Side | "overlap";
 }
+
+type AdjacentPosition = Position & { side: Side };
+
+export const tooltipGap = 12;
+
+const oppositeSides: Record<Side, Side> = {
+  right: "left",
+  left: "right",
+  top: "bottom",
+  bottom: "top",
+};
+
+const clamp = (value: number, min: number, max: number) =>
+  Math.max(min, Math.min(value, max));
 
 export function getCardArea(
   map: Rect,
@@ -46,14 +62,12 @@ export function getCardArea(
   };
 }
 
-export function getCardPosition(
+function getAdjacentPositions(
   marker: Rect,
   area: Area,
   size: Size,
-  gap = 16,
-): Position {
-  const clamp = (value: number, min: number, max: number) =>
-    Math.max(min, Math.min(value, max));
+  gap: number,
+): AdjacentPosition[] {
   const centeredLeft = clamp(
     (marker.left + marker.right - size.width) / 2,
     area.left,
@@ -64,24 +78,94 @@ export function getCardPosition(
     area.top,
     area.bottom - size.height,
   );
-  const candidates: Position[] = [
+  return [
     { side: "right", left: marker.right + gap, top: centeredTop },
     { side: "left", left: marker.left - gap - size.width, top: centeredTop },
     { side: "top", left: centeredLeft, top: marker.top - gap - size.height },
     { side: "bottom", left: centeredLeft, top: marker.bottom + gap },
   ];
+}
+
+function fitsInArea({ left, top }: Position, size: Size, area: Area) {
+  return (
+    left >= area.left &&
+    top >= area.top &&
+    left + size.width <= area.right &&
+    top + size.height <= area.bottom
+  );
+}
+
+export function rectsOverlap(first: Rect, second: Rect) {
+  return (
+    first.right > second.left &&
+    first.left < second.right &&
+    first.bottom > second.top &&
+    first.top < second.bottom
+  );
+}
+
+export function getCardPosition(
+  marker: Rect,
+  area: Area,
+  size: Size,
+  gap = 16,
+): Position {
+  const candidates = getAdjacentPositions(marker, area, size, gap);
 
   return (
-    candidates.find(
-      ({ left, top }) =>
-        left >= area.left &&
-        top >= area.top &&
-        left + size.width <= area.right &&
-        top + size.height <= area.bottom,
-    ) ?? {
+    candidates.find((candidate) => fitsInArea(candidate, size, area)) ?? {
       side: "overlap",
-      left: clamp(marker.right + gap, area.left, area.right - size.width),
-      top: centeredTop,
+      left: clamp(candidates[0].left, area.left, area.right - size.width),
+      top: candidates[0].top,
     }
   );
+}
+
+export function getTooltipPosition(
+  marker: Rect,
+  area: Area,
+  size: Size,
+  cardSide: Position["side"] = "overlap",
+  cardBounds?: Rect,
+): AdjacentPosition | undefined {
+  const preferred = cardSide === "overlap" ? "left" : oppositeSides[cardSide];
+  const candidates = getAdjacentPositions(marker, area, size, tooltipGap);
+  candidates.sort(
+    (first, second) =>
+      Number(second.side === preferred) - Number(first.side === preferred),
+  );
+  const fits = (position: AdjacentPosition) =>
+    fitsInArea(position, size, area) &&
+    (!cardBounds ||
+      !rectsOverlap(
+        {
+          left: position.left,
+          top: position.top,
+          right: position.left + size.width,
+          bottom: position.top + size.height,
+        },
+        cardBounds,
+      ));
+
+  for (const candidate of candidates) {
+    if (fits(candidate)) return candidate;
+    if (!cardBounds || !fitsInArea(candidate, size, area)) continue;
+
+    const lateral = candidate.side === "left" || candidate.side === "right";
+    const axis = lateral ? "top" : "left";
+    const end = lateral ? "bottom" : "right";
+    const length = lateral ? size.height : size.width;
+    const anchor = (marker[axis] + marker[end]) / 2;
+    const offsets = [cardBounds[axis] - length, cardBounds[end]];
+    offsets.sort(
+      (first, second) =>
+        Math.abs(first - candidate[axis]) - Math.abs(second - candidate[axis]),
+    );
+    for (const offset of offsets) {
+      const shifted = { ...candidate, [axis]: offset };
+      if (anchor >= offset && anchor <= offset + length && fits(shifted)) {
+        return shifted;
+      }
+    }
+  }
 }
