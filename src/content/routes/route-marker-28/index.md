@@ -2,9 +2,13 @@
 name: "Надежда Арсенина"
 position: "руководитель команды по работе с медиапартнерами Дзен"
 city: "Оха (Сахалинская область)"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Это суровый край, но живут здесь очень добрые и отзывчивые люди».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Оха (Сахалинская область)</button>
   </p>
 tags: []
 ---

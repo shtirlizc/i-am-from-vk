@@ -2,9 +2,13 @@
 name: "Дмитрий Мартышев"
 position: "фронтенд-инженер, разработка Единой видеоплатформы"
 city: "Томск"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Можно прогуляться по уютным историческим улочкам, увидеть необычные памятники и почувствовать особую атмосферу молодого города с более чем 400‑летней историей».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Томск</button>
   </p>
 tags: []
 ---

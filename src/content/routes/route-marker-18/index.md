@@ -2,9 +2,13 @@
 name: "Дарья Ищенко"
 position: "младший редактор контента, ВКонтакте"
 city: "Саратов"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Набережная Космонавтов — тихое, уютное место, будто перенесённое из другого города или даже страны: здесь особая атмосфера, и всякий раз, оказываясь тут, легко представить, что уехал куда‑то далеко».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Саратов</button>
   </p>
 tags: []
 ---

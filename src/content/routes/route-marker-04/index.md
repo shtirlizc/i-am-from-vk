@@ -2,9 +2,13 @@
 name: "Надежда Бузина"
 position: "UX-исследователь, ВКонтакте"
 city: "Москва"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Парк Строгино — спокойное место, где легко выдохнуть и почувствовать, что большой город может быть не только шумным».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Москва</button>
   </p>
 tags: []
 ---

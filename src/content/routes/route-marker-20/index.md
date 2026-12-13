@@ -2,9 +2,13 @@
 name: "Кристина Лукошкина"
 position: "менеджер по документообороту, бизнес-юнит музыкальных и видеосервисов"
 city: "Пенза"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «В нашем городе можно и красиво погулять, и культурно обогатиться, и вкусно поесть».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Пенза</button>
   </p>
 tags: []
 ---

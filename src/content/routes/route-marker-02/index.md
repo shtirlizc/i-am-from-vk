@@ -2,9 +2,13 @@
 name: "Анна Попова"
 position: "старший корректор, продуктовый департамент ВКонтакте"
 city: "Москва"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Введенское кладбище — потрясающий кусочек истории со старинными захоронениями, а летом тут невероятно красиво — повсюду цветёт жасмин».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Москва</button>
   </p>
 tags: []
 ---

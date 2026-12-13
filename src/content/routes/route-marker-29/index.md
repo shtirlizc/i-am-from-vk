@@ -2,9 +2,13 @@
 name: "Анастасия Тарасевич"
 position: "старший специалист поддержки пользователей"
 city: "Иркутск"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Я живу в Иркутске и особенно люблю этот город за то, что именно здесь встретила свою любовь».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Иркутск</button>
   </p>
 tags: []
 ---

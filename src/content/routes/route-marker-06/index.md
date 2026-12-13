@@ -2,9 +2,13 @@
 name: "Никита Морозов"
 position: "бэкенд-инженер, разработка ВКонтакте"
 city: "Ростов‑на‑Дону"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Также попробуйте местную рыбу и варёных раков в центре — это часть атмосферы города».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Ростов‑на‑Дону</button>
   </p>
 tags: []
 ---

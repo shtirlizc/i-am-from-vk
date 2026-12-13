@@ -2,9 +2,13 @@
 name: "Анна Попова"
 position: "старший корректор, продуктовый департамент ВКонтакте"
 city: "Воронеж"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Обязательно загляните на проспект Революции».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Воронеж</button>
   </p>
 tags: []
 ---

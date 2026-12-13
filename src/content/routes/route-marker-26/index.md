@@ -2,9 +2,13 @@
 name: "Анна Сидорук"
 position: "менеджер по внутренним коммуникациям, бизнес-группа «Социальные платформы и медиаконтент»"
 city: "Тюмень"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Тюмень — сердечко Сибири».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Тюмень</button>
   </p>
 tags: []
 ---

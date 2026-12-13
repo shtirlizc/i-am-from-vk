@@ -2,9 +2,13 @@
 name: "Вера Киндер"
 position: "ведущий специалист поддержки пользователей, VK Знакомства"
 city: "Санкт-Петербург"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Максимально советую „Дом культуры и отдыха Юи“ — уютное место с камерной атмосферой в тихом дворике на Карповке, где приятно и пообедать, и просто побыть в тишине».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Санкт-Петербург</button>
   </p>
 tags: []
 ---

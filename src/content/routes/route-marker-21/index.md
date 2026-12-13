@@ -2,9 +2,13 @@
 name: "Евгения Баграухова"
 position: "младший контентный редактор, Одноклассники"
 city: "Тольятти"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Тольяттинские набережные — удобные променады вдоль Волги, приятно гулять и смотреть на воду».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Тольятти</button>
   </p>
 tags: []
 ---

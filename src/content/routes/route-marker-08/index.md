@@ -2,9 +2,13 @@
 name: "Елизавета Митюшина"
 position: "SMM-менеджер, департамент спецпроектов и мероприятий"
 city: "Москва"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Лучший город в России или во всём мире».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Москва</button>
   </p>
 tags: []
 ---

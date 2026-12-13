@@ -2,9 +2,13 @@
 name: "Анастасия Нор"
 position: "менеджер по работе с партнёрами, ОК"
 city: "Владивосток"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Владивосток — мой родной город, который я очень люблю».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Владивосток</button>
   </p>
 tags: []
 ---

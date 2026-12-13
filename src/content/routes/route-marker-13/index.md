@@ -2,9 +2,13 @@
 name: "Василий Кожевников"
 position: "бэкенд-инженер, разработка мессенджера ВКонтакте"
 city: "Миасс"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Город известен как „город в золотой долине“ и является воротами к знаменитым уральским природным достопримечательностям».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Миасс</button>
   </p>
 tags: []
 ---

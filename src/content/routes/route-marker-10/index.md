@@ -2,9 +2,13 @@
 name: "Александр Варнавский"
 position: "бэкенд-инженер, разработка ВКонтакте"
 city: "Краснодар"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «В нашем городе множество театров и музеев, а также уютных кафе с вкусной кухней».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Краснодар</button>
   </p>
 tags: []
 ---

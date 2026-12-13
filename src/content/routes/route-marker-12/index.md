@@ -2,9 +2,13 @@
 name: "Андрей Гуденков"
 position: "инженер мобильных приложений, ВКонтакте"
 city: "Калуга"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Колыбель космонавтики и спокойная провинция, которая пытается поспеть за Москвой (с переменным успехом)».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Калуга</button>
   </p>
 tags: []
 ---

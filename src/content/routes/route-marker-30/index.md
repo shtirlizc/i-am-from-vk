@@ -2,9 +2,13 @@
 name: "Дарья Хромогина"
 position: "специалист поддержки пользователей, Дзен"
 city: "Красноярск"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Я из Красноярска и особенно люблю его за сочетание сибирской природы и активной городской жизни».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Красноярск</button>
   </p>
 tags: []
 ---

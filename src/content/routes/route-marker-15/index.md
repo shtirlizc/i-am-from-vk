@@ -2,9 +2,13 @@
 name: "Дарья Латченкова"
 position: "менеджер по маркетинговым проектам, Одноклассники"
 city: "Москва"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Кинотеатр „Иллюзион“ — легендарный кинотеатр в высотке на Котельнической набережной».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Москва</button>
   </p>
 tags: []
 ---

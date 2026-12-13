@@ -2,9 +2,13 @@
 name: "Даниил Кирсанов"
 position: "бэкенд-инженер, разработка VK Видео"
 city: "Санкт-Петербург"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Самый уютный, самый красивый и самый удобный для жизни город».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Санкт-Петербург</button>
   </p>
 tags: []
 ---

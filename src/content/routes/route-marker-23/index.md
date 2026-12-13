@@ -2,9 +2,13 @@
 name: "Татьяна Шишаева"
 position: "менеджер по внутренним коммуникациям, бизнес-группа «Социальные платформы и медиаконтент»"
 city: "Новосибирск"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Тот самый город серых домов, столица Сибири и любовь навсегда!»
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Новосибирск</button>
   </p>
 tags: []
 ---

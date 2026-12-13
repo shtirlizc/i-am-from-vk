@@ -2,9 +2,13 @@
 name: "Анастасия Колганова"
 position: "старший трафик-менеджер, центральный маркетинг"
 city: "Тула"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Тула — не только про самовары и пряники. Хотя и про них тоже».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Тула</button>
   </p>
 tags: []
 ---

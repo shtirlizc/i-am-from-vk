@@ -2,9 +2,13 @@
 name: "Яна Тихонова"
 position: "редактор, департамент по работе с издателями и СМИ"
 city: "Краснодар"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «В Краснодаре находится уникальный и самый красивый парк в России».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Краснодар</button>
   </p>
 tags: []
 ---

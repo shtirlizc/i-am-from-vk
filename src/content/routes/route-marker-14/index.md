@@ -2,9 +2,13 @@
 name: "Дарья Провоторова"
 position: "специалист по поддержке медиапартнёров, Дзен"
 city: "Воронеж"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Люблю этот город. Он спокойный и стильный, такая Москва на минималках: есть всё для интересной жизни, но без столичной суеты».
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Воронеж</button>
   </p>
 tags: []
 ---

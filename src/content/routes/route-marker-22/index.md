@@ -2,9 +2,13 @@
 name: "Марина Вашак"
 position: "руководитель команды технической документации, ВКонтакте"
 city: "Ярославль"
+image: "./avatar.webp"
 message: |
   <p>
-  <button type="button" data-route-details aria-haspopup="dialog">Открыть</button>
+  «Могу много рассказать. Будете у нас в гостях, пишите — всё покажу!»
+  <br />
+  <br />
+  <button type="button" data-route-details aria-haspopup="dialog">Ярославль</button>
   </p>
 tags: []
 ---
