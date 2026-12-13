@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Тюмень — сердечко Сибири».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Тюмень</button>
   </p>
 tags: []
 ---

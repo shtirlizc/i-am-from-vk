@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Самый уютный, самый красивый и самый удобный для жизни город».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Санкт-Петербург</button>
   </p>
 tags: []
 ---

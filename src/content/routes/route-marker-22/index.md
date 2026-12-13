@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Могу много рассказать. Будете у нас в гостях, пишите — всё покажу!»
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Ярославль</button>
   </p>
 tags: []
 ---

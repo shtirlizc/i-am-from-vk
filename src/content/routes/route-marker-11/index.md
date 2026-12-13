@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Обязательно прогуляйтесь по набережной, загляните на обрыв около Политеха и попробуйте шаурму на Гончарова».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Ульяновск</button>
   </p>
 tags: []
 ---

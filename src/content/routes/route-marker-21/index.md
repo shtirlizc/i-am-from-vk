@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Тольяттинские набережные — удобные променады вдоль Волги, приятно гулять и смотреть на воду».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Тольятти</button>
   </p>
 tags: []
 ---

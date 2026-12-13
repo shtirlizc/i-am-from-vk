@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Город известен как „город в золотой долине“ и является воротами к знаменитым уральским природным достопримечательностям».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Миасс</button>
   </p>
 tags: []
 ---

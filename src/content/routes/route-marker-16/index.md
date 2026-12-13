@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Ухоженный город с уютными улицами, красивой набережной и множеством культурных мест».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Пермь</button>
   </p>
 tags: []
 ---

@@ -76,6 +76,7 @@ function createMap({
     }
     replaceChildren(content) {
       this.contentId = content?.pointId;
+      this.storyButtons = content?.storyButtons;
       this.replacements++;
     }
     hasChildNodes() {
@@ -118,16 +119,49 @@ function createMap({
       );
     return marker;
   });
-  const templates = entries.map((point) => ({
-    dataset: { pointId: point.id },
-    content: { cloneNode: () => ({ pointId: point.id }) },
-  }));
+  const templates = entries.map((point) => {
+    const stories = markerGroups.find((ids) => ids.includes(point.id));
+    const cloneNode = () => {
+      const storyButtons = new Map();
+      if (stories.length > 1) {
+        const index = stories.indexOf(point.id);
+        for (const [direction, disabled] of [
+          ["prev", index === 0],
+          ["next", index === stories.length - 1],
+        ]) {
+          const button = new Element(direction);
+          button.dataset = { routeStory: direction };
+          button.disabled = disabled;
+          button.closest = (selector) =>
+            selector === "button[data-route-story]" ? button : null;
+          storyButtons.set(direction, button);
+        }
+      }
+      return { pointId: point.id, storyButtons };
+    };
+    return {
+      dataset: { pointId: point.id, pointCity: stories[0] },
+      content: { cloneNode },
+    };
+  });
   const previous = new Element("previous");
   const next = new Element("next");
   const card = new Element("routes-card");
   const closeButton = new Element("close");
   closeButton.closest = (selector) =>
     selector === "[data-route-close]" ? closeButton : null;
+  const clickCard = (target) => {
+    const event = new Event("click");
+    Object.defineProperty(event, "target", { value: target });
+    card.dispatchEvent(event);
+  };
+  card.querySelector = (selector) =>
+    [...card.storyButtons.values()].find(
+      (button) =>
+        !button.disabled &&
+        (selector === "button[data-route-story]:enabled" ||
+          selector === `button[data-route-story="${button.id}"]:enabled`),
+    );
   const routes = {
     querySelectorAll(selector) {
       assert.equal(selector, "template[data-point-id]");
@@ -183,10 +217,9 @@ function createMap({
     previous,
     next,
     card,
-    close() {
-      const event = new Event("click");
-      Object.defineProperty(event, "target", { value: closeButton });
-      card.dispatchEvent(event);
+    close: () => clickCard(closeButton),
+    clickStory(direction) {
+      clickCard(card.storyButtons.get(direction));
     },
     resize: () => observers.forEach((callback) => callback()),
     selected: () =>
@@ -260,24 +293,52 @@ test("modal selection updates the map and subsequent navigation without moving f
   assert.equal(fixture.card.contentId, points[5].id);
 });
 
-test("all stories remain navigable when several share one city marker", () => {
+test("story arrows stop at the city's boundaries and keep focus on an enabled arrow", () => {
   const entries = points.slice(0, 3);
   const fixture = createMap({
     entries,
     markerGroups: [[entries[0].id, entries[1].id], [entries[2].id]],
   });
-  fixture.next.click();
+  fixture.clickStory("prev");
+  assert.equal(fixture.card.contentId, entries[0].id);
+  fixture.document.activeElement = fixture.card.storyButtons.get("next");
+  fixture.clickStory("next");
   assert.equal(fixture.card.contentId, entries[1].id);
   assert.deepEqual(fixture.selected(), [entries[0].id]);
+  assert.equal(
+    fixture.document.activeElement,
+    fixture.card.storyButtons.get("prev"),
+  );
+  fixture.clickStory("next");
+  assert.equal(fixture.card.contentId, entries[1].id);
   fixture.markers[0].click();
   assert.equal(fixture.card.contentId, entries[1].id);
   fixture.next.click();
   assert.equal(fixture.card.contentId, entries[2].id);
   assert.deepEqual(fixture.selected(), [entries[2].id]);
-  fixture.markers[0].click();
+  assert.equal(fixture.card.storyButtons.size, 0);
+  fixture.previous.click();
   assert.equal(fixture.card.contentId, entries[0].id);
   fixture.previous.click();
   assert.equal(fixture.card.contentId, entries[2].id);
+});
+
+test("map arrows land on the first story of the next city", () => {
+  const entries = points.slice(0, 4);
+  const fixture = createMap({
+    entries,
+    markerGroups: [
+      entries.slice(0, 2).map(({ id }) => id),
+      entries.slice(2).map(({ id }) => id),
+    ],
+  });
+  fixture.next.click();
+  assert.equal(fixture.card.contentId, entries[2].id);
+  fixture.clickStory("next");
+  assert.equal(fixture.card.contentId, entries[3].id);
+  fixture.close();
+  fixture.next.click();
+  assert.equal(fixture.card.contentId, entries[0].id);
 });
 
 test("modal can select another story associated with the same city marker", () => {
@@ -352,7 +413,7 @@ test("reopening a city marker restores its last closed story", () => {
     entries,
     markerGroups: [[entries[0].id, entries[1].id], [entries[2].id]],
   });
-  fixture.next.click();
+  fixture.clickStory("next");
   fixture.close();
   fixture.markers[0].click();
   assert.equal(fixture.card.contentId, entries[1].id);
@@ -407,7 +468,7 @@ test("Enter and Space select markers and focus the card without scrolling", () =
   assert.equal(fixture.card.contentId, points[8].id);
 });
 
-test("empty and single-point lists disable navigation without errors", () => {
+test("empty and single-city lists disable map navigation without errors", () => {
   for (const entries of [[], points.slice(0, 1)]) {
     const fixture = createMap({ entries });
     assert.equal(fixture.previous.disabled, true);
@@ -416,6 +477,16 @@ test("empty and single-point lists disable navigation without errors", () => {
     fixture.previous.click();
     assert.equal(fixture.card.contentId, entries[0]?.id);
   }
+
+  const entries = points.slice(0, 2);
+  const fixture = createMap({
+    entries,
+    markerGroups: [entries.map(({ id }) => id)],
+  });
+  assert.equal(fixture.previous.disabled, true);
+  assert.equal(fixture.next.disabled, true);
+  fixture.clickStory("next");
+  assert.equal(fixture.card.contentId, entries[1].id);
 });
 
 test("narrow screens can navigate to cards for markers outside the visible map", () => {

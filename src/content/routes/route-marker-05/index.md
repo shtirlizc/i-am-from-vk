@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «В Краснодаре находится уникальный и самый красивый парк в России».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Краснодар</button>
   </p>
 tags: []
 ---

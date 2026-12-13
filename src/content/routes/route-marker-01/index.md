@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Отличный вариант, чтобы начать знакомство с Уралом».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Пермь</button>
   </p>
 
 ---

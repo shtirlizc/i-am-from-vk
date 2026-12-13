@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Тула — не только про самовары и пряники. Хотя и про них тоже».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Тула</button>
   </p>
 tags: []
 ---

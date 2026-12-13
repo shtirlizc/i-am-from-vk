@@ -4,8 +4,11 @@ import { getCollection } from "astro:content";
 import RouteCloseButton from "./route-close-button.astro";
 import RouteModal from "./route-modal.astro";
 import { groupRoutesByCity } from "../utils/group-routes-by-city";
+import PrevStorySvg from "../assets/svg/prev-story.svg";
+import NextStorySvg from "../assets/svg/next-story.svg";
 
 const points = groupRoutesByCity(await getCollection("routes"));
+const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 ---
 
 <div class="routes-card">
@@ -18,44 +21,79 @@ const points = groupRoutesByCity(await getCollection("routes"));
     tabindex="-1"
   />
 
-  {points.map(({ id, data: point }) => (
-    <template data-point-id={id}>
-      <RouteCloseButton label="Закрыть карточку маршрута" />
-      <div class="point-card" data-route-id={id}>
-        <div class="point-card__head">
-          <div class="point-card__img" aria-hidden="true">
-            {point.image ? (
-              <Image
-                src={point.image}
-                width={66}
-                height={66}
-                loading="lazy"
-                decoding="async"
-                alt=""
-              />
-            ) : (
-              Array.from(point.name)
-                .slice(0, 2)
-                .join("")
-                .toLocaleUpperCase("ru")
+  {Array.from(storiesByCity.values()).flatMap((stories) =>
+    stories.map(({ id, data: point }, index) => (
+      <template data-point-id={id} data-point-city={point.city}>
+        <RouteCloseButton label="Закрыть карточку маршрута" />
+        <div class="point-card" data-route-id={id}>
+          <div class="point-card__head">
+            <div class="point-card__img" aria-hidden="true">
+              {point.image ? (
+                <Image
+                  src={point.image}
+                  width={66}
+                  height={66}
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                />
+              ) : (
+                Array.from(point.name)
+                  .slice(0, 2)
+                  .join("")
+                  .toLocaleUpperCase("ru")
+              )}
+            </div>
+            <div>
+              <h4 id="routes-card-title">{point.name}</h4>
+              <p>{point.position}</p>
+            </div>
+          </div>
+          <div class="point-card__body" set:html={point.message} />
+          <div class="point-card__city-row">
+            <button
+              type="button"
+              class="point-card__city"
+              data-route-details
+              aria-haspopup="dialog"
+            >
+              {point.city}
+            </button>
+            {stories.length > 1 && (
+              <div class="point-card__stories">
+                <button
+                  type="button"
+                  data-route-story="prev"
+                  aria-label="Предыдущая история"
+                  disabled={index === 0}
+                >
+                  <PrevStorySvg aria-hidden="true" focusable="false" />
+                </button>
+                <p>
+                  История {index + 1} из {stories.length}
+                </p>
+                <button
+                  type="button"
+                  data-route-story="next"
+                  aria-label="Следующая история"
+                  disabled={index === stories.length - 1}
+                >
+                  <NextStorySvg aria-hidden="true" focusable="false" />
+                </button>
+              </div>
             )}
           </div>
-          <div>
-            <h4 id="routes-card-title">{point.name}</h4>
-            <p>{point.position}</p>
-          </div>
+          {point.tags.length > 0 && (
+            <ul class="point-card__foot">
+              {point.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          )}
         </div>
-        <div class="point-card__body" set:html={point.message} />
-        {point.tags.length > 0 && (
-          <ul class="point-card__foot">
-            {point.tags.map((tag) => (
-              <li>{tag}</li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </template>
-  ))}
+      </template>
+    )),
+  )}
 </div>
 
 <RouteModal routes={points} />
@@ -147,30 +185,77 @@ const points = groupRoutesByCity(await getCollection("routes"));
             font-size: 21px;
             line-height: 100%;
           }
+        }
 
-          & button[data-route-details] {
-            display: inline;
+        & .point-card__city-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: var(--space8);
+          margin-block-start: var(--space24);
+        }
+
+        & .point-card__city {
+          display: inline;
+          min-width: 0;
+          padding: 0;
+          border: 0;
+          background: none;
+          color: var(--color-primary);
+          font: inherit;
+          text-align: inherit;
+          cursor: pointer;
+          overflow-wrap: anywhere;
+          text-decoration: underline;
+          text-decoration-style: dotted;
+          text-decoration-thickness: 0;
+          text-decoration-skip-ink: auto;
+          text-underline-offset: 3px;
+
+          &:hover {
+            text-decoration: none;
+          }
+
+          &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 3px;
+            border-radius: 2px;
+          }
+        }
+
+        & .point-card__stories {
+          display: flex;
+          flex: none;
+          align-items: center;
+          gap: var(--space8);
+          margin-inline-start: auto;
+          font-size: 13px;
+          white-space: nowrap;
+
+          & button {
+            display: grid;
+            place-items: center;
             padding: 0;
             border: 0;
+            border-radius: 50%;
             background: none;
-            color: var(--color-primary);
-            font: inherit;
-            text-align: inherit;
             cursor: pointer;
-            text-decoration: underline;
-            text-decoration-style: dotted;
-            text-decoration-thickness: 0;
-            text-decoration-skip-ink: auto;
-            text-underline-offset: 3px;
-
-            &:hover {
-              text-decoration: none;
-            }
 
             &:focus-visible {
-              outline: 2px solid currentColor;
+              outline: 2px solid var(--color-primary);
               outline-offset: 3px;
-              border-radius: 2px;
+            }
+
+            &:disabled {
+              cursor: default;
+
+              & :global(rect) {
+                fill: #f4f6f9;
+              }
+
+              & :global(path) {
+                stroke: #a9bacd;
+              }
             }
           }
         }
@@ -226,8 +311,12 @@ const points = groupRoutesByCity(await getCollection("routes"));
       routes.querySelectorAll<HTMLTemplateElement>("template[data-point-id]"),
     ).flatMap((template) => {
       const marker = markers.get(template.dataset.pointId ?? "");
-      return marker ? [{ marker, template }] : [];
+      const city = template.dataset.pointCity;
+      return marker && city ? [{ marker, template, city }] : [];
     });
+    const cityStarts = routePoints.flatMap(({ city }, index) =>
+      city === routePoints[index - 1]?.city ? [] : [index],
+    );
     let lastIndex = -1;
     let changeAnimation: Animation | null = null;
 
@@ -295,13 +384,40 @@ const points = groupRoutesByCity(await getCollection("routes"));
       if (fromKeyboard) card.focus({ preventScroll: true });
     };
 
-    card.addEventListener("click", (event) => {
+    const navigateStory = (button: HTMLButtonElement) => {
+      const storyDirection = button.dataset.routeStory;
+      const nextIndex = lastIndex + (storyDirection === "next" ? 1 : -1);
       if (
-        !(event.target instanceof Element) ||
-        !event.target.closest("[data-route-close]")
-      ) {
+        button.disabled ||
+        routePoints[nextIndex]?.city !== routePoints[lastIndex].city
+      )
+        return;
+
+      const restoreFocus = button === document.activeElement;
+      selectPoint(nextIndex);
+      if (restoreFocus) {
+        const nextButton =
+          card.querySelector<HTMLButtonElement>(
+            `button[data-route-story="${storyDirection}"]:enabled`,
+          ) ??
+          card.querySelector<HTMLButtonElement>(
+            "button[data-route-story]:enabled",
+          );
+        (nextButton ?? card).focus({ preventScroll: true });
+      }
+    };
+
+    card.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+
+      const storyButton = event.target.closest<HTMLButtonElement>(
+        "button[data-route-story]",
+      );
+      if (storyButton) {
+        navigateStory(storyButton);
         return;
       }
+      if (!event.target.closest("[data-route-close]")) return;
 
       const { marker } = routePoints[lastIndex];
       marker.setAttribute("aria-pressed", "false");
@@ -334,11 +450,15 @@ const points = groupRoutesByCity(await getCollection("routes"));
       });
     });
 
-    const navigatePoint = (direction: number) => {
-      if (routePoints.length === 0) return;
-      selectPoint(
-        (lastIndex + direction + routePoints.length) % routePoints.length,
+    const navigateCity = (direction: number) => {
+      if (cityStarts.length < 2) return;
+      const city = routePoints[lastIndex].city;
+      const cityIndex = cityStarts.findIndex(
+        (index) => routePoints[index].city === city,
       );
+      const nextCity =
+        (cityIndex + direction + cityStarts.length) % cityStarts.length;
+      selectPoint(cityStarts[nextCity]);
     };
 
     document.addEventListener("route:select", (event) => {
@@ -355,12 +475,12 @@ const points = groupRoutesByCity(await getCollection("routes"));
     const nextButton =
       routes.querySelector<HTMLButtonElement>("[data-route-next]");
     if (previousButton) {
-      previousButton.disabled = routePoints.length < 2;
-      previousButton.addEventListener("click", () => navigatePoint(-1));
+      previousButton.disabled = cityStarts.length < 2;
+      previousButton.addEventListener("click", () => navigateCity(-1));
     }
     if (nextButton) {
-      nextButton.disabled = routePoints.length < 2;
-      nextButton.addEventListener("click", () => navigatePoint(1));
+      nextButton.disabled = cityStarts.length < 2;
+      nextButton.addEventListener("click", () => navigateCity(1));
     }
 
     window.addEventListener("resize", positionCard);

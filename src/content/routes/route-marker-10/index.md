@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «В нашем городе множество театров и музеев, а также уютных кафе с вкусной кухней».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Краснодар</button>
   </p>
 tags: []
 ---

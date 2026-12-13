@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Я из Красноярска и особенно люблю его за сочетание сибирской природы и активной городской жизни».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Красноярск</button>
   </p>
 tags: []
 ---

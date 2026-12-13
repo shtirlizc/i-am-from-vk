@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Также попробуйте местную рыбу и варёных раков в центре — это часть атмосферы города».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Ростов‑на‑Дону</button>
   </p>
 tags: []
 ---

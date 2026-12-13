@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Тот самый город серых домов, столица Сибири и любовь навсегда!»
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Новосибирск</button>
   </p>
 tags: []
 ---

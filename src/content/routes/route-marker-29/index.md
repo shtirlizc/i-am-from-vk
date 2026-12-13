@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Я живу в Иркутске и особенно люблю этот город за то, что именно здесь встретила свою любовь».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Иркутск</button>
   </p>
 tags: []
 ---

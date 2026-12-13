@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «В нашем городе можно и красиво погулять, и культурно обогатиться, и вкусно поесть».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Пенза</button>
   </p>
 tags: []
 ---

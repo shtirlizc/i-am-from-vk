@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Обязательно загляните на проспект Революции».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Воронеж</button>
   </p>
 tags: []
 ---

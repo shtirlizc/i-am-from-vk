@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Колыбель космонавтики и спокойная провинция, которая пытается поспеть за Москвой (с переменным успехом)».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Калуга</button>
   </p>
 tags: []
 ---

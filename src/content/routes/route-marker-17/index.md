@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Атомный город на берегу Финского залива, в 1,5 часах езды от Петербурга. Песчаные пляжи, дюны, сосновый лес».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Сосновый Бор (Ленинградская область)</button>
   </p>
 tags: []
 ---

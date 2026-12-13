@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Лучший город в России или во всём мире».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Москва</button>
   </p>
 tags: []
 ---

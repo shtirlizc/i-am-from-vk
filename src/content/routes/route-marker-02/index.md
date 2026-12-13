@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Введенское кладбище — потрясающий кусочек истории со старинными захоронениями, а летом тут невероятно красиво — повсюду цветёт жасмин».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Москва</button>
   </p>
 tags: []
 ---

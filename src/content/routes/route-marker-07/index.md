@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Это лучший город на земле».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Санкт-Петербург</button>
   </p>
 tags: []
 ---

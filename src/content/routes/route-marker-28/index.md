@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Это суровый край, но живут здесь очень добрые и отзывчивые люди».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Оха (Сахалинская область)</button>
   </p>
 tags: []
 ---

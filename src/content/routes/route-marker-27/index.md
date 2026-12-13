@@ -6,9 +6,6 @@ image: "./avatar.webp"
 message: |
   <p>
   «Владивосток — мой родной город, который я очень люблю».
-  <br />
-  <br />
-  <button type="button" data-route-details aria-haspopup="dialog">Владивосток</button>
   </p>
 tags: []
 ---
