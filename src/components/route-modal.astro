@@ -236,12 +236,8 @@ const entries = await Promise.all(
   .route-modal__bg {
     position: absolute;
     inset: 0;
-    background-image:
-      url("../assets/images/modal/modal-bg-top.svg"),
-      url("../assets/images/modal/modal-bg-bottom.svg");
-    background-position:
-      left 20%,
-      right bottom;
+    background-image: url("../assets/images/modal/modal-bg.svg");
+    background-position: left 160px;
     background-repeat: no-repeat;
   }
 
@@ -251,8 +247,7 @@ const entries = await Promise.all(
     overflow: auto;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
-    padding: var(--space24) var(--space48) 102px var(--space24);
-    padding-block-start: 72px;
+    padding: var(--space48) var(--space48) var(--space48) var(--space24);
   }
 
   .route-modal__layout {
