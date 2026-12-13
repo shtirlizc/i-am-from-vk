@@ -131,7 +131,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
       display: flex;
       flex-direction: column;
       box-sizing: border-box;
-      width: 340px;
+      width: 348px;
       max-width: calc(100% - var(--space32));
       margin: 0;
       border: none;
@@ -187,7 +187,8 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 
         & .point-card__head {
           display: flex;
-          gap: 10px;
+          gap: var(--space12);
+          align-items: center;
           padding-inline-end: var(--space40);
           overflow-wrap: anywhere;
 
@@ -200,10 +201,10 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 
           p {
             font-weight: 500;
-            font-size: 13px;
-            line-height: 100%;
+            font-size: 11px;
+            line-height: 120%;
             color: #838a92;
-            margin-top: 6px;
+            margin-top: var(--space8);
           }
         }
 
@@ -230,12 +231,12 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
         }
 
         & .point-card__body {
-          margin-top: var(--space24);
+          margin-top: var(--space28);
 
           p {
             font-weight: 500;
             font-size: 21px;
-            line-height: 100%;
+            line-height: 1.25em;
           }
         }
 
@@ -248,13 +249,15 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
         }
 
         & .point-card__city {
+          font-weight: 500;
+          font-size: 22px;
+          line-height: 100%;
           display: inline;
           min-width: 0;
           padding: 0;
           border: 0;
           background: none;
           color: var(--color-primary);
-          font: inherit;
           text-align: inherit;
           cursor: pointer;
           overflow-wrap: anywhere;
@@ -309,6 +312,14 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
                 stroke: #a9bacd;
               }
             }
+          }
+
+          & p {
+            font-weight: 400;
+            font-size: 11px;
+            line-height: 14px;
+            color: #647181;
+            margin-top: var(--space);
           }
         }
 
