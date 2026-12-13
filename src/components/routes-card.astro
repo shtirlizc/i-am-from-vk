@@ -104,6 +104,15 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 
     & .routes__card {
       --route-close-background: var(--color-white);
+      --card-pointer-height: var(--space16);
+      --card-pointer-tip-offset: 0.56;
+      --card-pointer-inset: min(
+        50%,
+        calc(
+          var(--border-radius16) + var(--card-pointer-height) *
+            var(--card-pointer-tip-offset)
+        )
+      );
 
       position: absolute;
       z-index: 1;
@@ -119,18 +128,51 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
       border-radius: var(--border-radius16);
       background: var(--color-white);
       color: var(--color-text-primary);
-      box-shadow: 0 4px 24px 0 #0000001f;
+      filter: drop-shadow(0 4px 12px #0000001f);
       font-size: 16px;
       line-height: 1.5;
       text-align: left;
-      overflow: hidden;
 
       &:empty {
         display: none;
       }
 
+      &[data-pointer-edge]::before {
+        content: "";
+        position: absolute;
+        top: clamp(
+          var(--card-pointer-inset),
+          var(--card-pointer-offset),
+          calc(100% - var(--card-pointer-inset))
+        );
+        width: var(--space12);
+        height: clamp(
+          0px,
+          calc(100% - 2 * var(--border-radius16)),
+          var(--card-pointer-height)
+        );
+        background: var(--color-white);
+        clip-path: polygon(
+          0 0,
+          100% calc(100% * var(--card-pointer-tip-offset)),
+          0 100%
+        );
+        translate: 0 calc(-100% * var(--card-pointer-tip-offset));
+        pointer-events: none;
+      }
+
+      &[data-pointer-edge="left"]::before {
+        right: calc(100% - 1px);
+        scale: -1 1;
+      }
+
+      &[data-pointer-edge="right"]::before {
+        left: calc(100% - 1px);
+      }
+
       & .point-card {
         padding: var(--space24);
+        border-radius: inherit;
         overflow: auto;
 
         & .point-card__head {
@@ -325,28 +367,48 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 
       const activePoint = routePoints[lastIndex];
       const mapBounds = map.getBoundingClientRect();
-      const area = getCardArea(mapBounds, document.documentElement.clientWidth);
-      if (!area) return;
+      const viewportWidth = document.documentElement.clientWidth;
+      const area = getCardArea(mapBounds, viewportWidth);
+      if (!area) {
+        delete card.dataset.pointerEdge;
+        return;
+      }
 
       card.style.maxWidth = `${area.width}px`;
       card.style.maxHeight = `${area.height}px`;
       const bounds = activePoint.marker.getBoundingClientRect();
+      const marker = {
+        left: bounds.left - mapBounds.left,
+        top: bounds.top - mapBounds.top,
+        right: bounds.right - mapBounds.left,
+        bottom: bounds.bottom - mapBounds.top,
+      };
       const style = getComputedStyle(card);
-      const position = getCardPosition(
-        {
-          left: bounds.left - mapBounds.left,
-          top: bounds.top - mapBounds.top,
-          right: bounds.right - mapBounds.left,
-          bottom: bounds.bottom - mapBounds.top,
-        },
-        area,
-        {
-          width: Number.parseFloat(style.width),
-          height: Number.parseFloat(style.height),
-        },
-      );
+      const position = getCardPosition(marker, area, {
+        width: Number.parseFloat(style.width),
+        height: Number.parseFloat(style.height),
+      });
       card.style.left = `${position.left}px`;
       card.style.top = `${position.top}px`;
+
+      const markerIsVisible =
+        bounds.right > Math.max(0, mapBounds.left) &&
+        bounds.left < Math.min(viewportWidth, mapBounds.right) &&
+        bounds.bottom > mapBounds.top &&
+        bounds.top < mapBounds.bottom;
+      if (
+        markerIsVisible &&
+        (position.side === "left" || position.side === "right")
+      ) {
+        card.dataset.pointerEdge = position.side === "right" ? "left" : "right";
+        const markerCenter = (marker.top + marker.bottom) / 2;
+        card.style.setProperty(
+          "--card-pointer-offset",
+          `${markerCenter - position.top}px`,
+        );
+      } else {
+        delete card.dataset.pointerEdge;
+      }
     };
 
     const animateChange = () => {
@@ -423,6 +485,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
       marker.setAttribute("aria-pressed", "false");
       changeAnimation?.cancel();
       changeAnimation = null;
+      delete card.dataset.pointerEdge;
       card.replaceChildren();
       marker.focus({ preventScroll: true });
     });

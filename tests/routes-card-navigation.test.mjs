@@ -55,6 +55,7 @@ function createMap({
       super();
       this.id = id;
       this.attributes = new Map();
+      this.dataset = {};
       this.style = {
         setProperty(name, value) {
           this[name] = value;
@@ -262,6 +263,43 @@ test("the first point is selected and animated without moving keyboard focus", (
   assert.notEqual(fixture.document.activeElement, fixture.card);
 });
 
+test("the pointer follows the marker on either horizontal edge and hides above or over it", () => {
+  const fixture = createMap();
+  const { card, map, markers } = fixture;
+  assert.equal(card.dataset.pointerEdge, "left");
+  assert.equal(card.style["--card-pointer-offset"], "98px");
+
+  markers[0].bounds = rect(1180, 360, 28, 28);
+  fixture.resize();
+  assert.equal(card.dataset.pointerEdge, "right");
+  assert.equal(card.style["--card-pointer-offset"], "120px");
+
+  map.bounds = rect(100, 100, 420, 600);
+  markers[0].bounds = rect(296, 500, 28, 28);
+  fixture.resize();
+  assert.equal(card.style.top, "144px");
+  assert.equal(card.dataset.pointerEdge, undefined);
+
+  map.bounds = rect(100, 100, 420, 300);
+  markers[0].bounds = rect(296, 240, 28, 28);
+  fixture.resize();
+  assert.equal(card.dataset.pointerEdge, undefined);
+});
+
+test("the pointer hides when its marker leaves the visible map", () => {
+  const fixture = createMap();
+  const { card, document, markers } = fixture;
+  document.documentElement.clientWidth = 750;
+  markers[0].bounds = rect(749, 360, 28, 28);
+  fixture.resize();
+  assert.equal(card.dataset.pointerEdge, "right");
+
+  markers[0].bounds = rect(750, 360, 28, 28);
+  fixture.resize();
+  assert.equal(card.style.left, "294px");
+  assert.equal(card.dataset.pointerEdge, undefined);
+});
+
 test("next and previous wrap around both ends of the points list", () => {
   const { next, previous, card } = createMap();
   next.click();
@@ -384,6 +422,7 @@ test("closing hides the card, cancels its animation and focuses the city marker"
   const animation = card.animations.at(-1);
   fixture.close();
   assert.equal(card.contentId, undefined);
+  assert.equal(card.dataset.pointerEdge, undefined);
   assert.deepEqual(fixture.selected(), []);
   assert.equal(animation.cancelled, true);
   assert.equal(document.activeElement, markers[0]);
@@ -450,6 +489,7 @@ test("navigation positions an offscreen marker's card inside the map", () => {
   fixture.document.activeElement = fixture.next;
   fixture.next.click();
   assert.equal(fixture.card.contentId, points[1].id);
+  assert.equal(fixture.card.dataset.pointerEdge, undefined);
   assert.equal(fixture.document.activeElement, fixture.next);
   const left = Number.parseFloat(fixture.card.style.left);
   const top = Number.parseFloat(fixture.card.style.top);
