@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import { render, type CollectionEntry } from "astro:content";
 import PrevPointIcon from "../assets/svg/prev.svg";
 import NextPointIcon from "../assets/svg/next.svg";
-import CloseIcon from "../assets/svg/close.svg";
+import RouteCloseButton from "./route-close-button.astro";
 
 interface Props {
   routes: CollectionEntry<"routes">[];
@@ -32,15 +32,7 @@ const entries = await Promise.all(
     <PrevPointIcon aria-hidden="true" focusable="false" />
   </button>
   <div class="route-modal__wrap">
-    <button
-      type="button"
-      class="route-modal__close"
-      data-route-modal-close
-      aria-label="Закрыть маршрут"
-      autofocus
-    >
-      <CloseIcon aria-hidden="true" focusable="false" />
-    </button>
+    <RouteCloseButton label="Закрыть маршрут" autofocus />
     <div class="route-modal__bg"></div>
     <div class="route-modal__scroll">
       <div id="route-dialog-content" data-route-modal-content />
@@ -241,46 +233,6 @@ const entries = await Promise.all(
     }
   }
 
-  .route-modal__close {
-    position: absolute;
-    z-index: 1;
-    inset-block-start: var(--space12);
-    inset-inline-end: var(--space12);
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: none;
-    color: var(--color-text-primary);
-    cursor: pointer;
-    transition: background-color var(--transition);
-
-    svg {
-      transform: translateY(2px);
-    }
-
-    & :global(path) {
-      transition: fill var(--transition);
-    }
-
-    &:hover,
-    &:focus-visible {
-      background-color: var(--color-primary);
-
-      & :global(path) {
-        fill: var(--color-white);
-      }
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: 3px;
-    }
-  }
-
   .route-modal__bg {
     position: absolute;
     inset: 0;
@@ -467,7 +419,7 @@ const entries = await Promise.all(
       .querySelector("[data-route-modal-next]")
       ?.addEventListener("click", () => navigate(1));
     dialog
-      .querySelector("[data-route-modal-close]")
+      .querySelector("[data-route-close]")
       ?.addEventListener("click", () => dialog.close());
     dialog.addEventListener("pointerdown", (event) => {
       startedOnBackdrop = event.target === dialog;

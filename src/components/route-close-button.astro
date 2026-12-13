@@ -1,0 +1,62 @@
+---
+import CloseIcon from "../assets/svg/close.svg";
+
+interface Props {
+  label: string;
+  autofocus?: boolean;
+}
+
+const { label, autofocus } = Astro.props;
+---
+
+<button
+  type="button"
+  class="route-close-button"
+  data-route-close
+  aria-label={label}
+  {autofocus}
+>
+  <CloseIcon aria-hidden="true" focusable="false" />
+</button>
+
+<style>
+  .route-close-button {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: var(--space12);
+    inset-inline-end: var(--space12);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--route-close-background, transparent);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: background-color var(--transition);
+
+    & :global(svg) {
+      transform: translateY(2px);
+    }
+
+    & :global(path) {
+      transition: fill var(--transition);
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--color-primary);
+
+      & :global(path) {
+        fill: var(--color-white);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+    }
+  }
+</style>

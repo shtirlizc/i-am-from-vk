@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import RouteCloseButton from "./route-close-button.astro";
 import RouteModal from "./route-modal.astro";
 import { groupRoutesByCity } from "../utils/group-routes-by-city";
 
@@ -19,6 +20,7 @@ const points = groupRoutesByCity(await getCollection("routes"));
 
   {points.map(({ id, data: point }) => (
     <template data-point-id={id}>
+      <RouteCloseButton label="Закрыть карточку маршрута" />
       <div class="point-card" data-route-id={id}>
         <div class="point-card__head">
           <div class="point-card__img" aria-hidden="true">
@@ -63,15 +65,18 @@ const points = groupRoutesByCity(await getCollection("routes"));
     display: contents;
 
     & .routes__card {
+      --route-close-background: var(--color-white);
+
       position: absolute;
       z-index: 1;
       top: var(--space16);
       left: var(--space16);
+      display: flex;
+      flex-direction: column;
       box-sizing: border-box;
       width: 340px;
       max-width: calc(100% - var(--space32));
       margin: 0;
-      padding: var(--space24);
       border: none;
       border-radius: var(--border-radius16);
       background: var(--color-white);
@@ -80,16 +85,21 @@ const points = groupRoutesByCity(await getCollection("routes"));
       font-size: 16px;
       line-height: 1.5;
       text-align: left;
-      overflow: auto;
+      overflow: hidden;
 
       &:empty {
         display: none;
       }
 
       & .point-card {
+        padding: var(--space24);
+        overflow: auto;
+
         & .point-card__head {
           display: flex;
           gap: 10px;
+          padding-inline-end: var(--space40);
+          overflow-wrap: anywhere;
 
           h4 {
             font-weight: 600;
@@ -218,13 +228,13 @@ const points = groupRoutesByCity(await getCollection("routes"));
       const marker = markers.get(template.dataset.pointId ?? "");
       return marker ? [{ marker, template }] : [];
     });
-    let activeIndex = -1;
+    let lastIndex = -1;
     let changeAnimation: Animation | null = null;
 
     const positionCard = () => {
-      const activePoint = routePoints[activeIndex];
-      if (!activePoint) return;
+      if (!card.hasChildNodes()) return;
 
+      const activePoint = routePoints[lastIndex];
       const mapBounds = map.getBoundingClientRect();
       const area = getCardArea(mapBounds, document.documentElement.clientWidth);
       if (!area) return;
@@ -272,13 +282,12 @@ const points = groupRoutesByCity(await getCollection("routes"));
       const point = routePoints[index];
       if (!point) return;
 
-      const changed = index !== activeIndex;
+      const changed = index !== lastIndex || !card.hasChildNodes();
       if (changed) {
-        routePoints[activeIndex]?.marker.setAttribute("aria-pressed", "false");
-        activeIndex = index;
+        routePoints[lastIndex]?.marker.setAttribute("aria-pressed", "false");
+        lastIndex = index;
         point.marker.setAttribute("aria-pressed", "true");
         card.replaceChildren(point.template.content.cloneNode(true));
-        card.scrollTop = 0;
       }
 
       positionCard();
@@ -286,12 +295,28 @@ const points = groupRoutesByCity(await getCollection("routes"));
       if (fromKeyboard) card.focus({ preventScroll: true });
     };
 
+    card.addEventListener("click", (event) => {
+      if (
+        !(event.target instanceof Element) ||
+        !event.target.closest("[data-route-close]")
+      ) {
+        return;
+      }
+
+      const { marker } = routePoints[lastIndex];
+      marker.setAttribute("aria-pressed", "false");
+      changeAnimation?.cancel();
+      changeAnimation = null;
+      card.replaceChildren();
+      marker.focus({ preventScroll: true });
+    });
+
     markerElements.forEach((marker) => {
       const index = routePoints.findIndex((point) => point.marker === marker);
       if (index < 0) return;
       const selectMarker = (fromKeyboard = false) =>
         selectPoint(
-          routePoints[activeIndex]?.marker === marker ? activeIndex : index,
+          routePoints[lastIndex]?.marker === marker ? lastIndex : index,
           fromKeyboard,
         );
       marker.setAttribute("aria-controls", card.id);
@@ -312,7 +337,7 @@ const points = groupRoutesByCity(await getCollection("routes"));
     const navigatePoint = (direction: number) => {
       if (routePoints.length === 0) return;
       selectPoint(
-        (activeIndex + direction + routePoints.length) % routePoints.length,
+        (lastIndex + direction + routePoints.length) % routePoints.length,
       );
     };
 

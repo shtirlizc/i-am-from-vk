@@ -75,8 +75,11 @@ function createMap({
       return this.attributes.get(name) ?? null;
     }
     replaceChildren(content) {
-      this.contentId = content.pointId;
+      this.contentId = content?.pointId;
       this.replacements++;
+    }
+    hasChildNodes() {
+      return this.contentId !== undefined;
     }
     focus(options) {
       assert.equal(options?.preventScroll, true);
@@ -122,6 +125,9 @@ function createMap({
   const previous = new Element("previous");
   const next = new Element("next");
   const card = new Element("routes-card");
+  const closeButton = new Element("close");
+  closeButton.closest = (selector) =>
+    selector === "[data-route-close]" ? closeButton : null;
   const routes = {
     querySelectorAll(selector) {
       assert.equal(selector, "template[data-point-id]");
@@ -155,6 +161,7 @@ function createMap({
   runInNewContext(outputFiles[0].text, {
     document,
     window,
+    Element,
     ResizeObserver,
     getComputedStyle(element) {
       return {
@@ -176,6 +183,11 @@ function createMap({
     previous,
     next,
     card,
+    close() {
+      const event = new Event("click");
+      Object.defineProperty(event, "target", { value: closeButton });
+      card.dispatchEvent(event);
+    },
     resize: () => observers.forEach((callback) => callback()),
     selected: () =>
       markers
@@ -303,6 +315,50 @@ test("repeated marker clicks, outside clicks and Escape keep the current card co
   key(fixture.document, "keydown", "Escape");
   assert.equal(fixture.card.replacements, replacements);
   assert.equal(fixture.card.scrollTop, 40);
+});
+
+test("closing hides the card, cancels its animation and focuses the city marker", () => {
+  const fixture = createMap();
+  const { card, document, markers } = fixture;
+  const animation = card.animations.at(-1);
+  fixture.close();
+  assert.equal(card.contentId, undefined);
+  assert.deepEqual(fixture.selected(), []);
+  assert.equal(animation.cancelled, true);
+  assert.equal(document.activeElement, markers[0]);
+
+  fixture.resize();
+  key(markers[0], "keydown", "Enter");
+  assert.equal(card.contentId, points[0].id);
+  assert.deepEqual(fixture.selected(), [points[0].id]);
+  assert.equal(document.activeElement, card);
+  assert.equal(card.animations.length, 2);
+});
+
+test("arrows continue in either direction from the last closed route", () => {
+  const fixture = createMap();
+  fixture.next.click();
+  fixture.close();
+  fixture.next.click();
+  assert.equal(fixture.card.contentId, points[2].id);
+  fixture.close();
+  fixture.previous.click();
+  assert.equal(fixture.card.contentId, points[1].id);
+});
+
+test("reopening a city marker restores its last closed story", () => {
+  const entries = points.slice(0, 3);
+  const fixture = createMap({
+    entries,
+    markerGroups: [[entries[0].id, entries[1].id], [entries[2].id]],
+  });
+  fixture.next.click();
+  fixture.close();
+  fixture.markers[0].click();
+  assert.equal(fixture.card.contentId, entries[1].id);
+  fixture.close();
+  fixture.markers[1].click();
+  assert.equal(fixture.card.contentId, entries[2].id);
 });
 
 test("the card remains mounted and keeps local coordinates while the page scrolls", () => {
