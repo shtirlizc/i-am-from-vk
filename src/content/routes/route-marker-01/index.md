@@ -10,7 +10,7 @@ message: |
   <br />
   <button type="button" data-route-details aria-haspopup="dialog">Пермь</button>
   </p>
-tags: ["Выставки", "Творчество", "Искусство"]
+
 ---
 
 Рекомендую посетить:

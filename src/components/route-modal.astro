@@ -79,9 +79,8 @@ const entries = await Promise.all(
           )}
         </div>
         <div>
-          <p class="route-modal__name">
-            {route.data.name}, {route.data.position}
-          </p>
+          <p class="route-modal__name">{route.data.name}</p>
+          <p class="route-modal__position">{route.data.position}</p>
         </div>
       </aside>
       <article class="route-modal__article">
@@ -347,11 +346,19 @@ const entries = await Promise.all(
   }
 
   .route-modal__name {
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
     line-height: 100%;
     color: #3d4146;
     overflow-wrap: anywhere;
+  }
+
+  .route-modal__position {
+    margin-top: var(--space);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 125%;
+    color: #8e969f;
   }
 
   .route-modal__article {

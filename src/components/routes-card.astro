@@ -39,10 +39,8 @@ const points = groupRoutesByCity(await getCollection("routes"));
             )}
           </div>
           <div>
-            <h4 id="routes-card-title">
-              {point.name}, {point.position}
-            </h4>
-            <p>{point.city}</p>
+            <h4 id="routes-card-title">{point.name}</h4>
+            <p>{point.position}</p>
           </div>
         </div>
         <div class="point-card__body" set:html={point.message} />
