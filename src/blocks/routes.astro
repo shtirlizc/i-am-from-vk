@@ -181,6 +181,21 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
           outline-offset: 3px;
         }
 
+        & :global(.route-marker__artwork) {
+          pointer-events: none;
+          transform-box: fill-box;
+          transform-origin: center;
+        }
+
+        &[aria-pressed="true"] :global(.route-marker__artwork) {
+          transform: translateY(3px) scale(1.05);
+
+          /* reduced-motion */
+          @media (prefers-reduced-motion: reduce) {
+            transform: none;
+          }
+        }
+
         & :global(.route-marker__icon) {
           transition:
             fill var(--transition),

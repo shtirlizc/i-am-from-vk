@@ -1,0 +1,123 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  id: string;
+  city: string;
+}
+
+const { id, city } = Astro.props;
+const images = import.meta.glob<ImageMetadata>(
+  "../content/routes/*/{1,2}.webp",
+  { eager: true, import: "default" },
+);
+const photos = [1, 2]
+  .map((number) => images[`../content/routes/${id}/${number}.webp`])
+  .filter(Boolean);
+---
+
+<div class="route-photos">
+  {photos.map((photo, index) => (
+    <button
+      type="button"
+      class="route-photo photo-tilt"
+      data-route-details={id}
+      aria-haspopup="dialog"
+      aria-label={`Открыть историю о городе ${city}, фото ${index + 1}`}
+    >
+      <Image
+        src={photo}
+        width={296}
+        height={180}
+        fit="cover"
+        loading="eager"
+        alt=""
+      />
+    </button>
+  ))}
+</div>
+
+<style>
+  .route-photos {
+    position: absolute;
+    display: none;
+    width: 184px;
+    pointer-events: none;
+
+    /* desktop */
+    @media (width >= 960px) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding-inline: 12px;
+      left: 100%;
+      clip-path: inset(-32px -32px -32px 0);
+      --start: -115%;
+    }
+
+    &[data-side="left"] {
+      left: auto;
+      right: 100%;
+      clip-path: inset(-32px 0 -32px -32px);
+      --start: 115%;
+    }
+  }
+
+  .route-photo {
+    position: relative;
+    pointer-events: auto;
+    cursor: pointer;
+    border: 0;
+    aspect-ratio: 160 / 108;
+    padding: 3.75% 3.75% 7.5%;
+    background: var(--color-white);
+    box-shadow: 0 6px 14px #18355330;
+    animation: slide-photo 360ms var(--timing-func) 120ms backwards;
+
+    /* reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+
+    &:nth-child(2) {
+      --photo-angle: 4deg;
+      animation-delay: 185ms;
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: -12%;
+      width: 24%;
+      aspect-ratio: 1.3;
+      background: center / contain no-repeat;
+    }
+
+    &::before {
+      left: -9%;
+      transform: rotate(-22deg);
+      background-image: url("../assets/images/routes/scotch-left.webp");
+    }
+
+    &::after {
+      right: -9%;
+      transform: rotate(22deg);
+      background-image: url("../assets/images/routes/scotch-right.webp");
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  @keyframes slide-photo {
+    from {
+      opacity: 0;
+      transform: translateX(var(--start)) rotate(0deg);
+    }
+  }
+</style>

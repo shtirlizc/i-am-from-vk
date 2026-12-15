@@ -38,6 +38,11 @@ const oppositeSides: Record<Side, Side> = {
 const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(value, max));
 
+export function getMarkerBounds(marker: SVGGElement) {
+  const target = marker.querySelector(".route-marker__target");
+  return (target ?? marker).getBoundingClientRect();
+}
+
 export function getCardArea(
   map: Rect,
   viewportWidth: number,
@@ -110,8 +115,16 @@ export function getCardPosition(
   area: Area,
   size: Size,
   gap = 16,
+  photoWidth = 0,
 ): Position {
   const candidates = getAdjacentPositions(marker, area, size, gap);
+  if (photoWidth) {
+    const rightSpace = area.right - marker.right - gap - size.width;
+    const leftSpace = marker.left - area.left - gap - size.width;
+    if (rightSpace < photoWidth && leftSpace > rightSpace) {
+      [candidates[0], candidates[1]] = [candidates[1], candidates[0]];
+    }
+  }
   const position = candidates.find((candidate) =>
     fitsInArea(candidate, size, area),
   );

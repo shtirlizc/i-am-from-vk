@@ -1,0 +1,14 @@
+.photo-tilt {
+  transform: rotate(var(--photo-angle, -4deg));
+  transition: transform 220ms;
+
+  /* reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-3px) rotate(0deg);
+  }
+}

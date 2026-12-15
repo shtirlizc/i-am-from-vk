@@ -387,10 +387,11 @@ const entries = await Promise.all(
           detail: template.dataset.routeModalId,
         }),
       );
-      opener =
-        document.querySelector<HTMLButtonElement>(
-          "#routes-card button[data-route-details]",
-        ) ?? opener;
+      if (!opener?.isConnected) {
+        opener = document.querySelector<HTMLButtonElement>(
+          "#routes-card .point-card__city",
+        );
+      }
     };
 
     document.addEventListener("click", (event) => {
@@ -398,10 +399,10 @@ const entries = await Promise.all(
       const button = event.target.closest<HTMLButtonElement>(
         "button[data-route-details]",
       );
-      const point = button?.closest<HTMLElement>(".point-card[data-route-id]");
-      if (!button || !point) return;
+      if (!button) return;
       const index = templates.findIndex(
-        (template) => template.dataset.routeModalId === point.dataset.routeId,
+        (template) =>
+          template.dataset.routeModalId === button.dataset.routeDetails,
       );
       if (index < 0) return;
 

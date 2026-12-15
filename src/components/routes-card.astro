@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import RouteCloseButton from "./route-close-button.astro";
+import RoutePhotos from "./route-photos.astro";
 import RouteModal from "./route-modal.astro";
 import RoutesTooltip from "./routes-tooltip.astro";
 import { groupRoutesByCity } from "../utils/group-routes-by-city";
@@ -28,7 +29,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
     stories.map(({ id, data: point }, index) => (
       <template data-point-id={id} data-point-city={point.city}>
         <RouteCloseButton label="Закрыть карточку маршрута" />
-        <div class="point-card" data-route-id={id}>
+        <div class="point-card">
           <div class="point-card__head">
             <div class="point-card__img" aria-hidden="true">
               {point.image ? (
@@ -57,7 +58,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
             <button
               type="button"
               class="point-card__city"
-              data-route-details
+              data-route-details={id}
               aria-haspopup="dialog"
             >
               {point.city}
@@ -94,6 +95,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
             </ul>
           )}
         </div>
+        <RoutePhotos id={id} city={point.city} />
       </template>
     )),
   )}
@@ -356,7 +358,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 </style>
 
 <script>
-  import { getCardArea, getCardPosition } from "./routes-card-position";
+  import { getCardArea, getCardPosition, getMarkerBounds } from "./routes-card-position";
   import { createRoutesTooltip } from "./routes-tooltip";
 
   const card = document.querySelector<HTMLElement>("#routes-card");
@@ -408,7 +410,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 
       card.style.maxWidth = `${area.width}px`;
       card.style.maxHeight = `${area.height}px`;
-      const bounds = activePoint.marker.getBoundingClientRect();
+      const bounds = getMarkerBounds(activePoint.marker);
       const marker = {
         left: bounds.left - mapBounds.left,
         top: bounds.top - mapBounds.top,
@@ -420,7 +422,30 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
         width: Number.parseFloat(style.width),
         height: Number.parseFloat(style.height),
       };
-      const position = getCardPosition(marker, area, size);
+      const photos = card.querySelector<HTMLElement>(".route-photos");
+      if (photos) photos.style.maxWidth = "";
+      const position = getCardPosition(
+        marker,
+        area,
+        size,
+        16,
+        photos?.offsetWidth,
+      );
+      if (photos) {
+        const leftSpace = position.left - area.left;
+        const rightSpace = area.right - position.left - size.width;
+        const onLeft =
+          position.side === "left" ||
+          (position.side !== "right" && leftSpace > rightSpace);
+        photos.dataset.side = onLeft ? "left" : "right";
+        photos.style.maxWidth = `${onLeft ? leftSpace : rightSpace}px`;
+        const height = photos.offsetHeight;
+        const top = Math.min(
+          area.bottom - height,
+          Math.max(area.top, position.top + (size.height - height) / 2),
+        );
+        photos.style.top = `${top - position.top}px`;
+      }
       card.style.left = `${position.left}px`;
       card.style.top = `${position.top}px`;
 
@@ -535,15 +560,44 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
       marker.focus({ preventScroll: true });
     });
 
-    markerElements.forEach((marker) => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const markerBounds = markerElements.map((marker) => marker.getBBox());
+    markerElements.forEach((marker, markerIndex) => {
       const index = routePoints.findIndex((point) => point.marker === marker);
       if (index < 0) return;
       routesTooltip?.trackMarker(marker, routePoints[index].city);
-      const selectMarker = (fromKeyboard = false) =>
+      // Keep clicks and positioning anchored while the artwork moves.
+      const svgNS = "http://www.w3.org/2000/svg";
+      const artwork = document.createElementNS(svgNS, "g");
+      artwork.classList.add("route-marker__artwork");
+      artwork.append(...marker.childNodes);
+      const target = document.createElementNS(svgNS, "rect");
+      target.classList.add("route-marker__target");
+      target.setAttribute("fill", "transparent");
+      const bounds = markerBounds[markerIndex];
+      for (const key of ["x", "y", "width", "height"] as const) {
+        target.setAttribute(key, String(bounds[key]));
+      }
+      marker.append(artwork, target);
+
+      let jump: Animation | undefined;
+      const selectMarker = (fromKeyboard = false) => {
         selectPoint(
           routePoints[lastIndex]?.marker === marker ? lastIndex : index,
           fromKeyboard,
         );
+        jump?.cancel();
+        if (reducedMotion.matches) return;
+        const easing = "cubic-bezier(.23,.7,.26,1)";
+        jump = artwork.animate(
+          [
+            { transform: "translateY(3px) scale(.92)", easing },
+            { transform: "translateY(-7px) scale(1.12)", offset: 0.45, easing },
+            { transform: "translateY(3px) scale(1.05)" },
+          ],
+          { duration: 560 },
+        );
+      };
       marker.setAttribute("aria-controls", card.id);
       marker.setAttribute("aria-pressed", "false");
       marker.addEventListener("click", () => selectMarker());

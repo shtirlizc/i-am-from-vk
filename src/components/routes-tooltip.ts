@@ -1,5 +1,6 @@
 import {
   getCardArea,
+  getMarkerBounds,
   getTooltipPosition,
   rectsOverlap,
   tooltipGap,
@@ -48,7 +49,7 @@ export function createRoutesTooltip(tooltip: HTMLElement, map: HTMLElement) {
       document.documentElement.clientWidth,
       0,
     );
-    const bounds = point.marker.getBoundingClientRect();
+    const bounds = getMarkerBounds(point.marker);
     const marker = {
       left: bounds.left - mapBounds.left,
       top: bounds.top - mapBounds.top,
