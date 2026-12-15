@@ -5,13 +5,21 @@ import Image from "astro/components/Image.astro";
 import one from "../assets/images/instruction/instruction-number1.webp";
 import two from "../assets/images/instruction/instruction-number2.webp";
 import photo from "../assets/images/instruction/instruction-img3.webp";
-import leftPhoto from "../assets/images/instruction/instruction-img1.webp";
-import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
+import leftPhoto from "../assets/images/instruction/instruction-img4.webp";
+import leftPaper from "../assets/images/instruction/instruction-img1.webp";
+import rightChurch from "../assets/images/instruction/instruction-img2.webp";
+import rightPhoto from "../assets/images/instruction/instruction-img5.webp";
 ---
 
 <section class="instruction" data-parallax-section>
   <Container>
     <div class="instruction__body">
+      <Image
+        class="instruction__church-right sticker-tilt"
+        src={rightChurch}
+        alt=""
+        data-parallax
+      />
       <Image
         class="instruction__photo-right sticker-tilt"
         src={rightPhoto}
@@ -57,7 +65,13 @@ import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
               />
             </div>
             <Image
-              class="instruction__photo-left"
+              class="instruction__paper-left"
+              src={leftPaper}
+              alt=""
+              data-parallax
+            />
+            <Image
+              class="instruction__photo-left sticker-tilt"
               src={leftPhoto}
               alt=""
               data-parallax
@@ -106,6 +120,21 @@ import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
       }
     }
 
+    & .instruction__church-right {
+      --parallax-offset: 112px;
+      display: none;
+      position: absolute;
+      block-size: auto;
+
+      /* desktop */
+      @media (width >= 960px) {
+        display: block;
+        inline-size: 502px;
+        inset-block-start: 120px;
+        inset-inline-start: calc(50% + 385px);
+      }
+    }
+
     & .instruction__photo-right {
       --parallax-offset: 112px;
       display: none;
@@ -115,9 +144,24 @@ import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
       /* desktop */
       @media (width >= 960px) {
         display: block;
-        inline-size: 572px;
-        inset-block-start: 120px;
+        inline-size: 258px;
+        inset-block-start: 310px;
         inset-inline-start: calc(50% + 322px);
+      }
+    }
+
+    & .instruction__photo-left {
+      --parallax-offset: 112px;
+      display: none;
+      position: absolute;
+      block-size: auto;
+
+      /* desktop */
+      @media (width >= 960px) {
+        display: block;
+        inline-size: 293px;
+        inset-block-start: 320px;
+        inset-inline-end: calc(50% + 230px);
       }
     }
 
@@ -180,7 +224,7 @@ import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
           inset-inline-start: calc(50% + 127px + 5px);
         }
 
-        & .instruction__photo-left {
+        & .instruction__paper-left {
           --parallax-offset: 144px;
           display: none;
           position: absolute;

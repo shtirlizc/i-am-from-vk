@@ -12,6 +12,9 @@ import bottom3Img from "../assets/images/hero/bottom-3.webp";
 import bottom4Img from "../assets/images/hero/bottom-4.webp";
 import bottom5Img from "../assets/images/hero/bottom-5.webp";
 import bottom6Img from "../assets/images/hero/bottom-6.webp";
+import bottom7Img from "../assets/images/hero/bottom-7.webp";
+import bottom8Img from "../assets/images/hero/bottom-8.webp";
+import bottom9Img from "../assets/images/hero/bottom-9.webp";
 ---
 
 <section class="hero">
@@ -57,10 +60,18 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
         <Image
           class="sticker-tilt"
           src={bottom2Img}
-          width={430}
-          height={382}
+          width={262}
+          height={345}
           alt=""
           data-img="2"
+        />
+        <Image
+          class="sticker-tilt"
+          src={bottom7Img}
+          width={196}
+          height={229}
+          alt=""
+          data-img="7"
         />
         <Image
           class="sticker-tilt"
@@ -86,7 +97,23 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
           alt=""
           data-img="5"
         />
-        <Image src={bottom6Img} width={900} alt="" data-img="6" />
+        <Image src={bottom6Img} width={605} alt="" data-img="6" />
+        <Image
+          class="sticker-tilt"
+          src={bottom8Img}
+          width={226}
+          height={257}
+          alt=""
+          data-img="8"
+        />{" "}
+        <Image
+          class="sticker-tilt"
+          src={bottom9Img}
+          width={340}
+          height={280}
+          alt=""
+          data-img="9"
+        />
       </div>
     </div>
   </div>
@@ -164,8 +191,8 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
 
           &[data-img="2"] {
             --sticker-tilt: 2deg;
-            top: 88px;
-            left: 250px;
+            top: 115px;
+            left: 402px;
             z-index: 3;
           }
 
@@ -189,8 +216,27 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
           }
 
           &[data-img="6"] {
-            top: -176px;
-            right: -3px;
+            top: -116px;
+            right: 271px;
+            z-index: 2;
+          }
+
+          &[data-img="7"] {
+            --sticker-tilt: 2deg;
+            top: 222px;
+            left: 247px;
+            z-index: 3;
+          }
+
+          &[data-img="8"] {
+            top: -5px;
+            right: 500px;
+            z-index: 2;
+          }
+
+          &[data-img="9"] {
+            top: 154px;
+            right: 230px;
             z-index: 2;
           }
         }

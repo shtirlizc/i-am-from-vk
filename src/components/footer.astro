@@ -4,8 +4,10 @@ import { Image } from "astro:assets";
 import Container from "./container.astro";
 import Logo from "./logo.astro";
 
-import cityImg from "../assets/images/footer/city.webp";
 import bgImg from "../assets/images/footer/bg.webp";
+import decor1Img from "../assets/images/footer/decor1.webp";
+import decor2Img from "../assets/images/footer/decor2.webp";
+import decor3Img from "../assets/images/footer/decor3.webp";
 
 const year = new Date().getFullYear();
 ---
@@ -19,12 +21,32 @@ const year = new Date().getFullYear();
   </Container>
 
   <div class="footer__image">
-    <div class="bg" data-parallax>
-      <Image src={bgImg} width={2165} height={497} alt="" />
-    </div>
+    <div class="footer__image-content">
+      <Image class="footer__bg" src={bgImg} width={2279} alt="" data-parallax />
 
-    <div class="city">
-      <Image src={cityImg} width={2279} height={448} alt="" />
+      <div class="footer__layers">
+        <Image
+          class="sticker-tilt"
+          src={decor1Img}
+          width={728}
+          alt=""
+          data-img="1"
+        />
+        <Image
+          class="sticker-tilt"
+          src={decor2Img}
+          width={335}
+          alt=""
+          data-img="2"
+        />
+        <Image
+          class="sticker-tilt"
+          src={decor3Img}
+          width={494}
+          alt=""
+          data-img="3"
+        />
+      </div>
     </div>
   </div>
 </footer>
@@ -33,7 +55,7 @@ const year = new Date().getFullYear();
   .footer {
     position: relative;
     margin-top: 95px;
-    overflow: hidden;
+    overflow-x: clip;
 
     & .footer__content {
       position: relative;
@@ -51,25 +73,68 @@ const year = new Date().getFullYear();
     }
 
     & .footer__image {
-      position: relative;
-      margin: -55px 50px 0 0;
-    }
-
-    .bg {
-      --parallax-from: -12px;
-      --parallax-offset: 20px;
-      /* Finish as the footer reaches the bottom of the viewport. */
-      --parallax-range: entry;
-      position: absolute;
-      bottom: -20px;
-      left: 50%;
-      transform: translate(-50%);
-    }
-
-    .city {
-      position: relative;
+      container-type: inline-size;
       display: flex;
       justify-content: center;
+
+      & .footer__image-content {
+        --footer-art-pixel: min(1px, calc(155cqi / 2279));
+        position: relative;
+        flex: none;
+        inset-inline-end: min(29px, 2cqi);
+        inline-size: calc(2279 * var(--footer-art-pixel));
+        aspect-ratio: 2279 / 606;
+        margin-block-start: -24px;
+        overflow: clip;
+
+        /* desktop */
+        @media (width >= 960px) {
+          margin-block-start: calc(-51px - min(160px, 11vw));
+        }
+      }
+
+      & .footer__bg {
+        --parallax-from: -32px;
+        --parallax-offset: 0px;
+        --parallax-range: entry;
+        position: absolute;
+        inset-block-start: 0;
+        inline-size: 100%;
+        block-size: auto;
+      }
+
+      & .footer__layers {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+
+        img {
+          position: absolute;
+          block-size: auto;
+
+          &[data-img="1"] {
+            inset-block-start: calc(167 * var(--footer-art-pixel));
+            inset-inline-start: calc(969 * var(--footer-art-pixel));
+            inline-size: calc(728 * var(--footer-art-pixel));
+            z-index: 1;
+          }
+
+          &[data-img="2"] {
+            --sticker-tilt: 2deg;
+            inset-block-start: calc(307 * var(--footer-art-pixel));
+            inset-inline-start: calc(1555 * var(--footer-art-pixel));
+            inline-size: calc(335 * var(--footer-art-pixel));
+            z-index: 3;
+          }
+
+          &[data-img="3"] {
+            inset-block-start: calc(230 * var(--footer-art-pixel));
+            inset-inline-start: calc(520 * var(--footer-art-pixel));
+            inline-size: calc(494 * var(--footer-art-pixel));
+            z-index: 2;
+          }
+        }
+      }
     }
   }
 </style>

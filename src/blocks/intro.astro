@@ -7,6 +7,7 @@ import leftPhoto from "../assets/images/intro/intro-img1.webp";
 import cathedral from "../assets/images/intro/intro-img3.webp";
 import rightPhoto from "../assets/images/intro/intro-img2.webp";
 import rightTopPhoto from "../assets/images/intro/intro-img4.webp";
+import rightMidPhoto from "../assets/images/intro/intro-img5.webp";
 import arrow from "../assets/images/intro/intro-decoration1.webp";
 import Description from "./description.astro";
 ---
@@ -68,12 +69,19 @@ import Description from "./description.astro";
         <Link href="https://vk.ru" isTargetBlank>
           <span style="font-size: 24px">Рассказать о любимом месте</span>
         </Link>
-        <Image class="intro__arrow" src={arrow} alt="" />
+        <Image class="intro__arrow" src={arrow} alt="" data-parallax />
         <Image
           class="intro__photo-right"
-          width={894}
-          height={894}
+          width={655}
           src={rightPhoto}
+          alt=""
+          data-parallax
+        />
+        <Image
+          class="intro__photo-right-mid sticker-tilt"
+          width={387}
+          height={315}
+          src={rightMidPhoto}
           alt=""
           data-parallax
         />
@@ -154,6 +162,7 @@ import Description from "./description.astro";
     & .intro__cathedral,
     & .intro__photo-right,
     & .intro__photo-right-top,
+    & .intro__photo-right-mid,
     & .intro__arrow {
       display: none;
       position: absolute;
@@ -178,7 +187,6 @@ import Description from "./description.astro";
 
     & .intro__cathedral {
       --sticker-tilt: 2deg;
-      --parallax-offset: 144px;
 
       /* desktop */
       @media (width >= 960px) {
@@ -194,18 +202,30 @@ import Description from "./description.astro";
       /* desktop */
       @media (width >= 960px) {
         inline-size: 235px;
+        inset-block-start: -55px;
         inset-inline-start: calc(100% + 15px);
       }
     }
 
-    & .intro__photo-right {
+    & .intro__photo-right,
+    & .intro__photo-right-mid {
       --parallax-offset: 160px;
       pointer-events: none;
+    }
 
+    & .intro__photo-right {
       /* desktop */
       @media (width >= 960px) {
-        inset-inline-start: calc(100% + 177px);
-        inset-block-start: -200px;
+        inset-inline-start: calc(100% + 197px);
+        inset-block-start: -190px;
+      }
+    }
+
+    & .intro__photo-right-mid {
+      /* desktop */
+      @media (width >= 960px) {
+        inset-inline-start: calc(100% + 202px);
+        inset-block-start: -10px;
       }
     }
 
