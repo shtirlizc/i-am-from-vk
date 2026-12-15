@@ -18,6 +18,7 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
   <Container>
     <div class="hero__content">
       <Image
+        class="sticker-tilt"
         src={topLeftImg}
         width={312}
         height={257}
@@ -26,6 +27,7 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
         data-parallax
       />
       <Image
+        class="sticker-tilt"
         src={topRightImg}
         width={197}
         height={164}
@@ -44,11 +46,46 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
       <Image src={bottomImg} width={2318} height={660} alt="" />
 
       <div class="hero__foot-layers" data-parallax>
-        <Image src={bottom1Img} width={405} height={440} alt="" data-img="1" />
-        <Image src={bottom2Img} width={430} height={382} alt="" data-img="2" />
-        <Image src={bottom3Img} width={613} height={565} alt="" data-img="3" />
-        <Image src={bottom4Img} width={630} height={420} alt="" data-img="4" />
-        <Image src={bottom5Img} width={305} height={305} alt="" data-img="5" />
+        <Image
+          class="sticker-tilt"
+          src={bottom1Img}
+          width={405}
+          height={440}
+          alt=""
+          data-img="1"
+        />
+        <Image
+          class="sticker-tilt"
+          src={bottom2Img}
+          width={430}
+          height={382}
+          alt=""
+          data-img="2"
+        />
+        <Image
+          class="sticker-tilt"
+          src={bottom3Img}
+          width={613}
+          height={565}
+          alt=""
+          data-img="3"
+        />
+        <Image
+          class="sticker-tilt"
+          src={bottom4Img}
+          width={630}
+          height={420}
+          alt=""
+          data-img="4"
+        />
+        <Image
+          class="sticker-tilt"
+          src={bottom5Img}
+          width={305}
+          height={305}
+          alt=""
+          data-img="5"
+        />
         <Image src={bottom6Img} width={900} alt="" data-img="6" />
       </div>
     </div>
@@ -83,6 +120,7 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
         }
 
         &[data-img="2"] {
+          --sticker-tilt: 2deg;
           --parallax-offset: 72px;
           top: -4rem;
           left: calc(100% - 50px);
@@ -125,6 +163,7 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
           }
 
           &[data-img="2"] {
+            --sticker-tilt: 2deg;
             top: 88px;
             left: 250px;
             z-index: 3;
@@ -137,6 +176,7 @@ import bottom6Img from "../assets/images/hero/bottom-6.webp";
           }
 
           &[data-img="4"] {
+            --sticker-tilt: 2deg;
             top: 92px;
             right: 530px;
             z-index: 1;

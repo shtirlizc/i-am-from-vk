@@ -13,7 +13,7 @@ import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
   <Container>
     <div class="instruction__body">
       <Image
-        class="instruction__photo-right"
+        class="instruction__photo-right sticker-tilt"
         src={rightPhoto}
         alt=""
         data-parallax
@@ -31,7 +31,13 @@ import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
         <div class="instruction__description">
           <div class="instruction__first-step">
             <p>
-              <Image src={one} width={254} height={254} alt="" />
+              <Image
+                class="sticker-tilt"
+                src={one}
+                width={254}
+                height={254}
+                alt=""
+              />
             </p>
             <p>
               Заполните небольшую{" "}
@@ -42,7 +48,13 @@ import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
               местах и о том, почему в них стоит побывать.
             </p>
             <div class="instruction__photo">
-              <Image src={photo} width={366} height={289} alt="" />
+              <Image
+                class="sticker-tilt"
+                src={photo}
+                width={366}
+                height={289}
+                alt=""
+              />
             </div>
             <Image
               class="instruction__photo-left"
@@ -53,7 +65,13 @@ import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
           </div>
           <div class="instruction__second-step">
             <p>
-              <Image src={two} width={254} height={254} alt="" />
+              <Image
+                class="sticker-tilt"
+                src={two}
+                width={254}
+                height={254}
+                alt=""
+              />
             </p>
             <p>
               Мы соберём ваши ответы в карточку — и она появится на нашей карте
@@ -93,7 +111,6 @@ import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
       display: none;
       position: absolute;
       block-size: auto;
-      pointer-events: none;
 
       /* desktop */
       @media (width >= 960px) {
@@ -181,6 +198,7 @@ import rightPhoto from "../assets/images/instruction/instruction-img2.webp";
       }
 
       & .instruction__second-step {
+        --sticker-tilt: 2deg;
         align-self: end;
 
         & > p {

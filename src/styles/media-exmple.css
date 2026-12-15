@@ -53,3 +53,9 @@
 @media (prefers-reduced-motion: reduce) {
   /* media query rules */
 }
+
+/* Decorative hover motion requires a precise pointer and permission for motion. */
+/* hover-motion */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* media query rules */
+}

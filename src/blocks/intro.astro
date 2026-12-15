@@ -14,7 +14,12 @@ import Description from "./description.astro";
 <section class="intro" data-parallax-section>
   <Container>
     <div class="intro__body">
-      <Image class="intro__photo-left" src={leftPhoto} alt="" data-parallax />
+      <Image
+        class="intro__photo-left sticker-tilt"
+        src={leftPhoto}
+        alt=""
+        data-parallax
+      />
       <Title>Мы все — одна большая команда VK</Title>
       <div class="intro__content">
         <div class="intro__lead">
@@ -30,13 +35,13 @@ import Description from "./description.astro";
         </div>
         <div class="intro__description">
           <Image
-            class="intro__cathedral"
+            class="intro__cathedral sticker-tilt"
             src={cathedral}
             alt=""
             data-parallax
           />
           <Image
-            class="intro__photo-right-top"
+            class="intro__photo-right-top sticker-tilt"
             src={rightTopPhoto}
             alt=""
             data-parallax
@@ -153,7 +158,6 @@ import Description from "./description.astro";
       display: none;
       position: absolute;
       block-size: auto;
-      pointer-events: none;
 
       /* desktop */
       @media (width >= 960px) {
@@ -173,6 +177,7 @@ import Description from "./description.astro";
     }
 
     & .intro__cathedral {
+      --sticker-tilt: 2deg;
       --parallax-offset: 144px;
 
       /* desktop */
@@ -195,6 +200,7 @@ import Description from "./description.astro";
 
     & .intro__photo-right {
       --parallax-offset: 160px;
+      pointer-events: none;
 
       /* desktop */
       @media (width >= 960px) {
@@ -204,6 +210,8 @@ import Description from "./description.astro";
     }
 
     & .intro__arrow {
+      pointer-events: none;
+
       /* desktop */
       @media (width >= 960px) {
         inline-size: 327px;
