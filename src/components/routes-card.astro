@@ -37,6 +37,9 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
                   src={point.image}
                   width={67}
                   height={67}
+                  format="webp"
+                  quality={100}
+                  densities={[1, 2, 3, 4]}
                   loading="lazy"
                   decoding="async"
                   alt=""

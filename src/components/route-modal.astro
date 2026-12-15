@@ -60,6 +60,9 @@ const entries = await Promise.all(
               src={route.data.image}
               width={67}
               height={67}
+              format="webp"
+              quality={100}
+              densities={[1, 2, 3, 4]}
               alt=""
               loading="lazy"
             />

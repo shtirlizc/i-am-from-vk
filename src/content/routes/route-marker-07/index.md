@@ -2,7 +2,7 @@
 name: "Владимир Грагерт"
 position: "фронтенд-инженер, разработка VK Музыки"
 city: "Санкт-Петербург"
-image: "./avatar.webp"
+image: "./avatar.png"
 message: |
   <p>
   «Это лучший город на земле».
