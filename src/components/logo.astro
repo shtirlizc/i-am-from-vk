@@ -11,6 +11,11 @@ import LogoSvg from "../assets/svg/logo.svg";
     display: inline-block;
     font-size: 0;
 
+    svg {
+      max-width: var(--logo-max-width, none);
+      height: auto;
+    }
+
     &:hover {
       svg g path {
         fill: var(--color-primary);

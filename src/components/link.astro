@@ -1,16 +1,25 @@
 ---
 interface Props {
   href: string;
+  class?: string;
   isTargetBlank?: boolean;
   color?: "primary" | "text";
   view?: "filled" | "outline" | "link";
 }
 
-const { href, isTargetBlank, color = "primary", view = "filled" } = Astro.props;
+const {
+  href,
+  class: className,
+  isTargetBlank,
+  color = "primary",
+  view = "filled",
+  ...rest
+} = Astro.props;
 ---
 
 <a
-  class:list={["link", `link--color-${color}`, `link--view-${view}`]}
+  {...rest}
+  class:list={["link", `link--color-${color}`, `link--view-${view}`, className]}
   href={href}
   target={isTargetBlank ? "_blank" : undefined}
   rel={isTargetBlank ? "noopener noreferrer" : undefined}
