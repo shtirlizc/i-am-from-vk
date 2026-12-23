@@ -27,7 +27,8 @@ html {
   scroll-padding-top: var(--header);
   scrollbar-gutter: stable;
 
-  &[data-route-modal-open] {
+  &[data-route-modal-open],
+  &:has(#route-photo-dialog[open]) {
     overflow: hidden;
   }
 }

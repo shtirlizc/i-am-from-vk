@@ -1,0 +1,72 @@
+---
+import RouteCloseButton from "./route-close-button.astro";
+---
+
+<dialog
+  id="route-photo-dialog"
+  class="route-photo-dialog"
+  aria-label="Фото маршрута"
+>
+  <RouteCloseButton label="Закрыть фото" autofocus />
+  <img alt="" />
+</dialog>
+
+<style>
+  .route-photo-dialog {
+    --route-close-inset: var(--space8);
+    --route-close-background: var(--color-white);
+    max-width: calc(100% - var(--space32));
+    max-height: calc(100dvh - var(--space32));
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--border-radius16);
+    background: transparent;
+
+    &::backdrop {
+      background: rgb(0 0 0 / 75%);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100dvh - var(--space32));
+      object-fit: contain;
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>(
+    "#route-photo-dialog",
+  );
+  const photo = dialog?.querySelector("img");
+  const card = document.querySelector("#routes-card");
+
+  if (dialog && photo && card) {
+    card.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button =
+        event.target.closest<HTMLButtonElement>("[data-route-photo]");
+      if (!button?.dataset.routePhoto) return;
+
+      photo.alt = button.querySelector("img")?.alt ?? "";
+      photo.src = button.dataset.routePhoto;
+      dialog.showModal();
+    });
+
+    dialog.addEventListener("click", (event) => {
+      if (
+        event.target === dialog ||
+        (event.target instanceof Element &&
+          event.target.closest("[data-route-close]"))
+      ) {
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener("close", () => {
+      if (!dialog.open) photo.removeAttribute("src");
+    });
+  }
+</script>

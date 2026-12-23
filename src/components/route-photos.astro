@@ -22,9 +22,10 @@ const photos = [1, 2]
     <button
       type="button"
       class="route-photo photo-tilt"
-      data-route-details={id}
+      data-route-photo={photo.src}
+      aria-controls="route-photo-dialog"
       aria-haspopup="dialog"
-      aria-label={`Открыть историю о городе ${city}, фото ${index + 1}`}
+      aria-label={`Увеличить фото ${index + 1} — ${city}`}
     >
       <Image
         src={photo}
@@ -32,7 +33,7 @@ const photos = [1, 2]
         height={180}
         fit="cover"
         loading="eager"
-        alt=""
+        alt={`${city}, фото ${index + 1}`}
       />
     </button>
   ))}
@@ -72,7 +73,7 @@ const photos = [1, 2]
   .route-photo {
     position: relative;
     pointer-events: auto;
-    cursor: pointer;
+    cursor: zoom-in;
     border: 0;
     aspect-ratio: 160 / 108;
     padding: 3.75% 3.75% 7.5%;

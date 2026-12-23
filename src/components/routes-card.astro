@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import RouteCloseButton from "./route-close-button.astro";
 import RoutePhotos from "./route-photos.astro";
+import RoutePhotoDialog from "./route-photo-dialog.astro";
 import RouteModal from "./route-modal.astro";
 import RoutesTooltip from "./routes-tooltip.astro";
 import { groupRoutesByCity } from "../utils/group-routes-by-city";
@@ -65,7 +66,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
               aria-haspopup="dialog"
               aria-label={`Читать больше про город ${point.city}`}
             >
-              <span class="point-card__city-label">Читать больше</span>
+              <span class="point-card__city-label">Читать больше </span>
               <span class="point-card__city-label">про&#32;</span>
               {point.city}
             </button>
@@ -108,6 +109,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 </div>
 
 <RouteModal routes={points} />
+<RoutePhotoDialog />
 
 <style>
   .routes-card {
@@ -905,6 +907,6 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
     const resizeObserver = new ResizeObserver(positionCard);
     resizeObserver.observe(map);
     resizeObserver.observe(card);
-    selectPoint(0);
+    selectPoint(Math.floor(Math.random() * routePoints.length));
   }
 </script>
