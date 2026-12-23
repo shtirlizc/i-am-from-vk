@@ -16,8 +16,8 @@ const TagName = tagName;
     color: var(--color-primary);
     font-family: var(--font-secondary), sans-serif;
     font-weight: 900;
-    font-size: 55px;
-    line-height: 110%;
+    font-size: var(--title-font-size, 55px);
+    line-height: var(--title-line-height, 110%);
 
     &:is(h1) {
       font-size: var(--title-h1-font-size, 85px);
