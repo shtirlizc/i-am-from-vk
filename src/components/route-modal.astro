@@ -213,13 +213,16 @@ const entries = await Promise.all(
       transition: fill var(--transition);
     }
 
-    &:hover:not(:disabled),
-    &:focus-visible {
-      & :global(circle) {
+    &:hover:not(:disabled) :global(circle) {
+      /* tablet */
+      @media (width >= 768px) {
         fill: var(--color-primary);
       }
+    }
 
-      & :global(path) {
+    &:hover:not(:disabled) :global(path) {
+      /* tablet */
+      @media (width >= 768px) {
         fill: var(--color-white);
       }
     }
@@ -227,6 +230,14 @@ const entries = await Promise.all(
     &:focus-visible {
       outline: 2px solid var(--color-primary);
       outline-offset: 3px;
+
+      & :global(circle) {
+        fill: var(--color-primary);
+      }
+
+      & :global(path) {
+        fill: var(--color-white);
+      }
     }
 
     &:disabled {
@@ -275,10 +286,12 @@ const entries = await Promise.all(
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
     padding: 0 var(--space48) var(--space48) 26px;
+    touch-action: pan-y pinch-zoom;
 
     /* tablet */
     @media (width >= 768px) {
       padding-block-start: var(--space48);
+      touch-action: auto;
     }
   }
 
@@ -300,6 +313,12 @@ const entries = await Promise.all(
     align-self: start;
     gap: 10px;
     min-width: 0;
+    background-color: var(--color-white);
+
+    /* tablet */
+    @media (width >= 768px) {
+      background-color: transparent;
+    }
   }
 
   .route-modal__avatar {
@@ -358,6 +377,8 @@ const entries = await Promise.all(
 </style>
 
 <script>
+  import { bindRouteSwipe } from "../utils/route-swipe";
+
   const dialog =
     document.querySelector<HTMLDialogElement>("[data-route-modal]");
   const content = dialog?.querySelector<HTMLElement>(
@@ -444,6 +465,7 @@ const entries = await Promise.all(
         (activeIndex + direction + templates.length) % templates.length,
       );
     };
+    bindRouteSwipe(scroller, navigate);
     dialog
       .querySelector("[data-route-modal-prev]")
       ?.addEventListener("click", () => navigate(-1));

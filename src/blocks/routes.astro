@@ -271,11 +271,23 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
         display: block;
         inline-size: 100%;
         block-size: 100%;
+        touch-action: none;
+        cursor: grab;
+
+        /* tablet */
+        @media (width >= 768px) {
+          touch-action: auto;
+          cursor: auto;
+        }
 
         /* desktop */
         @media (width >= 960px) {
           inline-size: 1120px;
           block-size: 547px;
+        }
+
+        &[data-dragging] {
+          cursor: grabbing;
         }
       }
 
