@@ -89,14 +89,14 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
 
     /* desktop */
     @media (width >= 960px) {
-      --title-font-size: initial;
-      --title-line-height: initial;
+      --title-font-size: min(4.5vw, 55px);
+      --title-line-height: min(5vw, 61px);
       --description-font-size: initial;
-      margin-top: 171px;
+      margin-top: 164px;
     }
 
     & .routes__title {
-      max-width: var(--content-width);
+      max-width: var(--container);
       margin-inline: auto;
 
       span {
@@ -117,7 +117,9 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
 
       /* desktop */
       @media (width >= 960px) {
-        margin-top: var(--space36);
+        margin-top: var(--space32);
+        --description-gap: var(--space24);
+        --description-line-height: 1.25;
         padding-inline: 0;
       }
 
@@ -158,7 +160,7 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
       @media (width >= 960px) {
         order: 0;
         justify-content: flex-end;
-        margin-top: calc(-1 * var(--space8));
+        margin-top: -6px;
       }
 
       button {

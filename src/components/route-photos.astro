@@ -53,10 +53,10 @@ const photos = [1, 2]
     @media (width >= 960px) {
       grid-template-columns: minmax(0, 1fr);
       gap: 20px;
-      padding-inline: 12px;
+      padding-inline: 18px;
       left: 100%;
       inset-block-start: auto;
-      width: 184px;
+      width: 195px;
       clip-path: inset(-32px -32px -32px 0);
       --start: -115%;
     }
@@ -79,6 +79,14 @@ const photos = [1, 2]
     background: var(--color-white);
     box-shadow: 0 6px 14px #18355330;
     animation: slide-photo 360ms var(--timing-func) 120ms backwards;
+
+    /* desktop */
+    @media (width >= 960px) {
+      aspect-ratio: 159 / 108;
+      padding: 3.77% 3.77% 7.55%;
+      border: 1px solid #edf0f4;
+      box-shadow: 0 6px 16px #22334e33;
+    }
 
     /* reduced-motion */
     @media (prefers-reduced-motion: reduce) {

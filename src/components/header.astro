@@ -70,6 +70,11 @@ import Link from "./link.astro";
       padding-block-start: 0;
     }
 
+    /* desktop */
+    @media (width >= 960px) {
+      padding-block: 0;
+    }
+
     @supports (animation-timeline: scroll(root block)) and
       (animation-range: 0 400px) {
       animation: header-shrink linear both;
@@ -104,12 +109,25 @@ import Link from "./link.astro";
           gap: 60px;
         }
 
+        /* desktop */
+        @media (width >= 960px) {
+          gap: 88px;
+        }
+
         & .header__routes {
           display: none;
 
           /* tablet */
           @media (width >= 768px) {
             display: inline-flex;
+          }
+
+          /* desktop */
+          @media (width >= 960px) {
+            padding-inline: 0;
+            min-width: 166px;
+            font-size: 20px;
+            font-weight: 400;
           }
         }
 

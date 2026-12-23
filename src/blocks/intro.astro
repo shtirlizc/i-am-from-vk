@@ -4,12 +4,13 @@ import Container from "../components/container.astro";
 import Link from "../components/link.astro";
 import Image from "astro/components/Image.astro";
 import leftPhoto from "../assets/images/intro/intro-img1.webp";
+import paper from "../assets/images/intro/intro-img2.webp";
 import cathedral from "../assets/images/intro/intro-img3.webp";
-import rightPhoto from "../assets/images/intro/intro-img2.webp";
 import rightTopPhoto from "../assets/images/intro/intro-img4.webp";
-import rightMidPhoto from "../assets/images/intro/intro-img5.webp";
+import riverPhoto from "../assets/images/intro/intro-img5.webp";
+import churchPhoto from "../assets/images/intro/intro-img6.webp";
+import greenhousePhoto from "../assets/images/intro/intro-img7.webp";
 import arrow from "../assets/images/intro/intro-decoration1.webp";
-import Description from "./description.astro";
 ---
 
 <section class="intro" data-parallax-section>
@@ -22,86 +23,58 @@ import Description from "./description.astro";
         data-parallax
       />
       <Title>
-        <span class="intro__mobile-title">
-          <span>Мы живём</span>&#32;
-          <span>в разных</span>&#32;
-          <span>городах,</span>&#32;
-          <span>но работаем</span>&#32;
-          <span>в одной</span>&#32;
-          <span>команде</span>
-        </span>
-        <span class="intro__desktop-title">
-          Мы все — одна большая команда VK
-        </span>
+        Мы живём&#32;
+        <br class="intro__title-break" />в разных&#32;
+        <br />
+        городах,&#32;
+        <br class="intro__title-break" />
+        но работаем&#32;
+        <br />
+        в одной&#32;
+        <br class="intro__title-break" />
+        команде
       </Title>
-      <p class="intro__mobile-description">
-        Собрали на одной карте любимые места и личные рекомендации коллег, чтобы
-        лучше узнать друг друга и открыть для себя новые уголки страны.
+      <p class="intro__lead">
+        Собрали на одной карте любимые места и личные рекомендации коллег,
+        чтобы лучше узнать друг друга и открыть для себя новые уголки страны.
       </p>
-      <div class="intro__content">
-        <div class="intro__lead">
-          <p>
-            Мы работаем вместе, при этом у каждого из нас своя география, свои
-            любимые места и истории.
-          </p>
-          <p>
-            Этот сайт — наш первый шаг к созданию карты любимых мест сотрудников
-            VK. Пока мы запускаем его в пилотном формате и хотим рассказать о
-            нас через города, в которых мы родились или живём сейчас.
-          </p>
-        </div>
-        <div class="intro__description">
-          <Image
-            class="intro__cathedral sticker-tilt"
-            src={cathedral}
-            alt=""
-            data-parallax
-          />
-          <Image
-            class="intro__photo-right-top sticker-tilt"
-            src={rightTopPhoto}
-            alt=""
-            data-parallax
-          />
-
-          <Description>
-            <p>
-              Мы знаем их не по туристическим буклетам, а изнутри: где выпить
-              самый вкусный кофе, куда сбежать от суеты, какие дворы хранят
-              маленькие городские истории и где находятся необычные музеи,
-              о которых не рассказывают гиды.
-            </p>
-            <p>
-              Здесь собираем любимые места наших сотрудников — чтобы благодаря
-              друг другу увидеть знакомые города по‑новому или найти интересные
-              маршруты для следующих путешествий. Это возможность поделиться
-              частичкой своего мира с коллегами и открыть для себя их мир
-              через личные рекомендации и советы.
-            </p>
-          </Description>
-        </div>
-      </div>
       <div class="intro__button">
         <Link class="intro__link" href="https://vk.ru" isTargetBlank>
           Рассказать о любимом месте
         </Link>
         <Image class="intro__arrow" src={arrow} alt="" data-parallax />
-        <Image
-          class="intro__photo-right"
-          width={655}
-          src={rightPhoto}
-          alt=""
-          data-parallax
-        />
-        <Image
-          class="intro__photo-right-mid sticker-tilt"
-          width={387}
-          height={315}
-          src={rightMidPhoto}
-          alt=""
-          data-parallax
-        />
       </div>
+      <Image
+        class="intro__cathedral sticker-tilt"
+        src={cathedral}
+        alt=""
+        data-parallax
+      />
+      <Image
+        class="intro__photo-right-top sticker-tilt"
+        src={rightTopPhoto}
+        alt=""
+        data-parallax
+      />
+      <Image
+        class="intro__photo-church sticker-tilt"
+        src={churchPhoto}
+        alt=""
+        data-parallax
+      />
+      <Image
+        class="intro__photo-greenhouse sticker-tilt"
+        src={greenhousePhoto}
+        alt=""
+        data-parallax
+      />
+      <Image class="intro__paper" src={paper} alt="" data-parallax />
+      <Image
+        class="intro__photo-river sticker-tilt"
+        src={riverPhoto}
+        alt=""
+        data-parallax
+      />
     </div>
   </Container>
 </section>
@@ -114,9 +87,9 @@ import Description from "./description.astro";
 
     /* desktop */
     @media (width >= 960px) {
-      --title-font-size: initial;
-      --title-line-height: initial;
-      margin-top: 64px;
+      --title-font-size: clamp(36px, 3.75vw, 55px);
+      --title-line-height: clamp(40px, 4.16vw, 61px);
+      margin-top: 41px;
       overflow: visible;
     }
 
@@ -133,86 +106,32 @@ import Description from "./description.astro";
 
       /* desktop */
       @media (width >= 960px) {
-        gap: var(--space24);
-        margin-top: -33px;
-        padding: 0;
-        text-align: start;
+        gap: var(--space32);
+        padding: 0 0 272px;
       }
     }
 
-    & .intro__mobile-title {
-      display: block;
-
+    & .intro__title-break {
       /* desktop */
       @media (width >= 960px) {
         display: none;
-      }
-
-      span {
-        display: block;
-      }
-    }
-
-    & .intro__desktop-title {
-      display: none;
-
-      /* desktop */
-      @media (width >= 960px) {
-        display: inline;
-      }
-    }
-
-    & .intro__mobile-description {
-      max-inline-size: 306px;
-      margin-inline: auto;
-      color: var(--color-text-secondary);
-      font-weight: 600;
-      font-size: 24px;
-      line-height: 1.3;
-
-      /* desktop */
-      @media (width >= 960px) {
-        display: none;
-      }
-    }
-
-    & .intro__content {
-      display: none;
-      flex-direction: column;
-
-      /* desktop */
-      @media (width >= 960px) {
-        display: flex;
-        gap: var(--space36);
-      }
-
-      & > div {
-        /* desktop */
-        @media (width >= 960px) {
-          display: flex;
-          flex-direction: column;
-        }
       }
     }
 
     & .intro__lead {
-      font-weight: 600;
-      font-size: 32px;
-      line-height: 1.3;
+      max-inline-size: 13em;
+      margin-inline: auto;
       color: var(--color-text-secondary);
+      font-weight: 600;
+      font-size: clamp(20px, 6.25vw, 24px);
+      line-height: 1.28;
+      text-align: center;
 
       /* desktop */
       @media (width >= 960px) {
-        gap: 34px;
-      }
-    }
-
-    & .intro__description {
-      position: relative;
-
-      /* desktop */
-      @media (width >= 960px) {
-        gap: var(--space32);
+        max-inline-size: var(--content-width);
+        padding-inline: 1.5em;
+        font-size: clamp(24px, 2.2vw, 32px);
       }
     }
 
@@ -224,8 +143,9 @@ import Description from "./description.astro";
 
       /* desktop */
       @media (width >= 960px) {
+        position: static;
         inline-size: auto;
-        margin-block-start: calc(64px - var(--space24));
+        margin-block-start: var(--space32);
       }
 
       & .intro__link {
@@ -239,22 +159,22 @@ import Description from "./description.astro";
 
         /* desktop */
         @media (width >= 960px) {
-          inline-size: auto;
           block-size: 55px;
-          min-block-size: 0;
           padding-inline: var(--space28);
           border-radius: var(--border-radius12);
           font-size: 24px;
-          line-height: 55px;
         }
       }
     }
 
     & .intro__photo-left,
     & .intro__cathedral,
-    & .intro__photo-right,
     & .intro__photo-right-top,
-    & .intro__photo-right-mid {
+    & .intro__photo-church,
+    & .intro__photo-greenhouse,
+    & .intro__paper,
+    & .intro__photo-river {
+      --parallax-offset: 20px;
       display: none;
       position: absolute;
       block-size: auto;
@@ -266,13 +186,11 @@ import Description from "./description.astro";
     }
 
     & .intro__photo-left {
-      --parallax-offset: 104px;
-
       /* desktop */
       @media (width >= 960px) {
-        inset-block-start: 53px;
-        inset-inline-end: calc(100% + 177px);
-        inline-size: 230px;
+        inset-block-start: -20px;
+        inset-inline-end: calc(50% + min(36vw, 656px));
+        inline-size: min(12.25vw, 235px);
       }
     }
 
@@ -281,42 +199,56 @@ import Description from "./description.astro";
 
       /* desktop */
       @media (width >= 960px) {
-        inline-size: 395px;
-        inset-block-start: -210px;
-        inset-inline-end: calc(100% - 31px);
+        inset-block-start: 197px;
+        inset-inline-end: calc(50% + min(31vw, 448px));
+        inline-size: min(20.8vw, 404px);
       }
     }
 
     & .intro__photo-right-top {
-      --parallax-offset: 240px;
-
       /* desktop */
       @media (width >= 960px) {
-        inline-size: 235px;
-        inset-block-start: -55px;
-        inset-inline-start: calc(100% + 15px);
+        inset-block-start: 53px;
+        inset-inline-start: calc(50% + min(35vw, 550px));
+        inline-size: min(12.25vw, 235px);
       }
     }
 
-    & .intro__photo-right,
-    & .intro__photo-right-mid {
-      --parallax-offset: 160px;
+    & .intro__photo-church {
+      /* desktop */
+      @media (width >= 960px) {
+        inset-block-start: calc(100% - 225px);
+        inset-inline-start: calc(50% - 89px);
+        inline-size: 267px;
+      }
+    }
+
+    & .intro__photo-greenhouse {
+      /* desktop */
+      @media (width >= 960px) {
+        inset-block-start: calc(100% - 346px);
+        inset-inline-start: calc(50% + min(22vw, 358px));
+        inline-size: min(16vw, 300px);
+      }
+    }
+
+    & .intro__paper {
       pointer-events: none;
-    }
 
-    & .intro__photo-right {
       /* desktop */
       @media (width >= 960px) {
-        inset-inline-start: calc(100% + 197px);
-        inset-block-start: -190px;
+        inset-block-start: calc(100% - 214px);
+        inset-inline-start: calc(50% + min(26vw, 465px));
+        inline-size: 540px;
       }
     }
 
-    & .intro__photo-right-mid {
+    & .intro__photo-river {
       /* desktop */
       @media (width >= 960px) {
-        inset-inline-start: calc(100% + 202px);
-        inset-block-start: -10px;
+        inset-block-start: calc(100% - 61px);
+        inset-inline-start: calc(50% + min(28vw, 424px));
+        inline-size: min(19.8vw, 384px);
       }
     }
 
@@ -331,11 +263,10 @@ import Description from "./description.astro";
 
       /* desktop */
       @media (width >= 960px) {
-        inline-size: 327px;
-        inset-inline-end: calc(100% + 76px);
-        inset-inline-start: auto;
-        inset-block-start: -40px;
-        transform: none;
+        inline-size: min(22vw, 326px);
+        inset-inline-start: calc(50% - min(31vw, 489px));
+        inset-block-start: calc(100% - 284px);
+        transform: rotate(-30deg);
       }
     }
   }

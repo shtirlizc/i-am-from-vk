@@ -120,9 +120,9 @@ import topPhoto from "../assets/images/intro/intro-img5.webp";
 
     /* desktop */
     @media (width >= 960px) {
-      --title-font-size: initial;
-      --title-line-height: initial;
-      margin-top: 160px;
+      --title-font-size: min(5vw, 55px);
+      --title-line-height: min(5.55vw, 61px);
+      margin-top: 164px;
     }
 
     & .instruction__body,
@@ -141,7 +141,7 @@ import topPhoto from "../assets/images/intro/intro-img5.webp";
       /* desktop */
       @media (width >= 960px) {
         gap: var(--space32);
-        max-width: var(--content-width);
+        max-width: var(--container);
       }
     }
 
@@ -204,7 +204,7 @@ import topPhoto from "../assets/images/intro/intro-img5.webp";
       @media (width >= 960px) {
         display: block;
         inline-size: 258px;
-        inset-block-start: 310px;
+        inset-block-start: 316px;
         inset-inline-start: calc(50% + 322px);
       }
     }
@@ -221,8 +221,8 @@ import topPhoto from "../assets/images/intro/intro-img5.webp";
       /* desktop */
       @media (width >= 960px) {
         inline-size: 293px;
-        inset-block-start: 320px;
-        inset-inline-end: calc(50% + 230px);
+        inset-block-start: 313px;
+        inset-inline-end: calc(100% + 32px);
         inset-inline-start: auto;
         pointer-events: auto;
       }
@@ -236,7 +236,7 @@ import topPhoto from "../assets/images/intro/intro-img5.webp";
       /* desktop */
       @media (width >= 960px) {
         gap: var(--space48);
-        inline-size: auto;
+        inline-size: 100%;
       }
 
       & > p:first-child {
@@ -248,7 +248,7 @@ import topPhoto from "../assets/images/intro/intro-img5.webp";
         @media (width >= 960px) {
           inline-size: auto;
           font-size: 24px;
-          line-height: normal;
+          line-height: 30px;
           max-width: 760px;
         }
       }
@@ -263,6 +263,7 @@ import topPhoto from "../assets/images/intro/intro-img5.webp";
       /* desktop */
       @media (width >= 960px) {
         font-size: 32px;
+        line-height: 41px;
       }
     }
 
@@ -278,19 +279,15 @@ import topPhoto from "../assets/images/intro/intro-img5.webp";
       /* desktop */
       @media (width >= 960px) {
         position: static;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns: 385px 400px;
         column-gap: 103px;
         inline-size: auto;
-        margin-block-start: 0;
+        margin-block-start: -16px;
+        margin-inline-start: var(--space12);
       }
 
       & .instruction__number {
         line-height: 0;
-
-        /* desktop */
-        @media (width >= 960px) {
-          line-height: normal;
-        }
 
         img {
           inline-size: 172px;
@@ -323,9 +320,9 @@ import topPhoto from "../assets/images/intro/intro-img5.webp";
 
           /* desktop */
           @media (width >= 960px) {
-            inline-size: 370px;
+            inline-size: 100%;
             font-size: 24px;
-            line-height: normal;
+            line-height: 30px;
           }
         }
       }
@@ -334,7 +331,7 @@ import topPhoto from "../assets/images/intro/intro-img5.webp";
         /* desktop */
         @media (width >= 960px) {
           position: relative;
-          gap: 30px;
+          gap: var(--space48);
         }
 
         a {
@@ -349,7 +346,7 @@ import topPhoto from "../assets/images/intro/intro-img5.webp";
         & .instruction__number {
           /* desktop */
           @media (width >= 960px) {
-            inline-size: 370px;
+            inline-size: 100%;
             font-size: 24px;
           }
         }
@@ -362,8 +359,8 @@ import topPhoto from "../assets/images/intro/intro-img5.webp";
 
           /* desktop */
           @media (width >= 960px) {
-            inset-block-start: 12px;
-            inset-inline-start: calc(50% + 127px + 5px);
+            inset-block-start: 27px;
+            inset-inline-start: 338px;
             pointer-events: auto;
           }
 
@@ -405,14 +402,14 @@ import topPhoto from "../assets/images/intro/intro-img5.webp";
           position: static;
           display: block;
           align-self: end;
-          margin-block-start: 263px;
-          margin-left: 20px;
+          margin-block-start: 279px;
         }
 
         & .instruction__number {
           /* desktop */
           @media (width >= 960px) {
-            inline-size: 370px;
+            inline-size: 100%;
+            margin-block-end: 2px;
             font-size: 24px;
           }
         }

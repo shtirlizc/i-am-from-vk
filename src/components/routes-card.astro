@@ -80,7 +80,6 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
                   <PrevStorySvg aria-hidden="true" focusable="false" />
                 </button>
                 <p>
-                  <span class="point-card__story-label">История&#32;</span>
                   {index + 1} из {stories.length}
                 </p>
                 <button
@@ -158,13 +157,15 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
       @media (width >= 960px) {
         --card-background: color-mix(
           in srgb,
-          var(--color-white) 50%,
+          var(--color-white) 35%,
           transparent
         );
         position: absolute;
         top: var(--space16);
         left: var(--space16);
-        width: 348px;
+        width: 440px;
+        --route-close-inset: 1px;
+        filter: drop-shadow(0 4px 24px #0000001f);
         max-width: calc(100% - var(--space32));
       }
 
@@ -227,6 +228,11 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
           align-items: center;
           overflow-wrap: anywhere;
 
+          /* desktop */
+          @media (width >= 960px) {
+            gap: 10px;
+          }
+
           h4 {
             font-weight: 600;
             font-size: 16px;
@@ -235,7 +241,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 
             /* desktop */
             @media (width >= 960px) {
-              font-size: 13px;
+              line-height: 20px;
             }
           }
 
@@ -248,7 +254,12 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 
             /* desktop */
             @media (width >= 960px) {
-              font-size: 11px;
+              max-inline-size: 220px;
+              font-size: 13px;
+              line-height: 17px;
+              font-weight: 600;
+              color: #8e969f;
+              margin-top: 6px;
             }
           }
         }
@@ -280,13 +291,20 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 
           /* desktop */
           @media (width >= 960px) {
-            margin-top: var(--space28);
+            margin-top: 23px;
           }
 
           p {
             font-weight: 500;
             font-size: 21px;
             line-height: 1.25em;
+
+            /* desktop */
+            @media (width >= 960px) {
+              max-inline-size: 260px;
+              font-size: 20px;
+              line-height: 26px;
+            }
           }
         }
 
@@ -299,7 +317,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 
           /* desktop */
           @media (width >= 960px) {
-            margin-block-start: var(--space24);
+            margin-block-start: 23px;
           }
         }
 
@@ -324,23 +342,16 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 
           /* desktop */
           @media (width >= 960px) {
-            font-size: 22px;
-            line-height: 100%;
+            font-size: 15px;
+            line-height: 25px;
           }
 
-          & .point-card__city-label {
+          & .point-card__city-label:first-child {
+            display: block;
+
             /* desktop */
             @media (width >= 960px) {
-              display: none;
-            }
-
-            &:first-child {
-              display: block;
-
-              /* desktop */
-              @media (width >= 960px) {
-                display: none;
-              }
+              display: inline;
             }
           }
 
@@ -364,13 +375,9 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
           font-size: 13px;
           white-space: nowrap;
 
-          & .point-card__story-label {
-            display: none;
-
-            /* desktop */
-            @media (width >= 960px) {
-              display: inline;
-            }
+          /* desktop */
+          @media (width >= 960px) {
+            gap: 5px;
           }
 
           & button {
@@ -595,7 +602,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
         marker,
         area,
         size,
-        16,
+        20,
         photos?.offsetWidth,
       );
       if (photos) {

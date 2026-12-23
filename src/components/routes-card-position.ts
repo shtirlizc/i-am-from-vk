@@ -25,7 +25,7 @@ export interface Position {
 
 type AdjacentPosition = Position & { side: Side };
 
-const cardPointerBottomOffset = 24;
+const cardPointerBottomOffset = 36;
 export const tooltipGap = 12;
 
 const oppositeSides: Record<Side, Side> = {
@@ -48,7 +48,6 @@ export function getCardArea(
   viewportWidth: number,
   padding = 16,
 ): Area | null {
-  // Coordinates are local to the map; only horizontal clipping matters.
   const left = Math.ceil(Math.max(0, -map.left) + padding);
   const top = padding;
   const right = Math.floor(

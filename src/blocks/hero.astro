@@ -148,8 +148,8 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
     /* desktop */
     @media (width >= 960px) {
       --hero-top-left-offset: 7.5rem;
-      --title-h1-font-size: initial;
-      --title-h1-line-height: initial;
+      --title-h1-font-size: min(7.25vw, 85px);
+      --title-h1-line-height: min(8vw, 94px);
       margin-block-start: calc(6.5rem - var(--hero-top-left-offset));
       padding-block-end: 0;
     }
@@ -171,10 +171,10 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
 
           /* desktop */
           @media (width >= 960px) {
-            width: 312px;
-            height: 257px;
+            width: min(16.25vw, 312px);
+            height: auto;
             top: calc(-1 * var(--hero-top-left-offset));
-            right: calc(100% - 32px);
+            right: calc(50% + min(35vw, 548px));
           }
         }
 
@@ -189,10 +189,10 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
 
           /* desktop */
           @media (width >= 960px) {
-            width: 197px;
-            height: 164px;
+            width: min(11vw, 197px);
+            height: auto;
             top: -4rem;
-            left: calc(100% - 50px);
+            left: calc(50% + min(35vw, 530px));
             transform: none;
           }
         }
@@ -218,11 +218,12 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
       /* desktop */
       @media (width >= 960px) {
         position: absolute;
-        inset-block-end: 100%;
+        inset-block-end: calc(100% - var(--space12));
         left: 50%;
         translate: -50% 0;
-        padding: var(--space12) var(--space16);
-        font-size: 16px;
+        inline-size: 148px;
+        letter-spacing: 0.02em;
+        font-weight: 700;
       }
     }
 
@@ -244,9 +245,9 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
 
       /* desktop */
       @media (width >= 960px) {
-        margin-top: var(--space36);
+        margin-top: var(--space32);
         font-size: 32px;
-        line-height: 100%;
+        line-height: 41px;
       }
 
       span {
