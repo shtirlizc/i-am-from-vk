@@ -39,14 +39,28 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
         data-parallax
       />
 
-      <Title tagName="h1">«Я из VK»: города, которые мы любим</Title>
-      <div class="hero__description">Путеводитель от сотрудников</div>
+      <div class="hero__badge">Пилотная версия</div>
+      <Title tagName="h1">
+        <span class="hero__title-line">«Я из VK»:</span>&#32;
+        <span class="hero__title-line">города,</span>&#32;
+        <span class="hero__title-line">которые</span>&#32;
+        <span class="hero__title-line">мы любим</span>
+      </Title>
+      <div class="hero__description">
+        <span>Путеводитель</span>&#32;<span>от сотрудников</span>
+      </div>
     </div>
   </Container>
 
   <div class="hero__foot">
     <div class="hero__foot-content">
-      <Image src={bottomImg} width={2318} height={660} alt="" />
+      <Image
+        class="hero__paper"
+        src={bottomImg}
+        width={2318}
+        height={660}
+        alt=""
+      />
 
       <div class="hero__foot-layers" data-parallax>
         <Image
@@ -121,18 +135,26 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
 
 <style>
   .hero {
-    --hero-top-left-offset: 7.5rem;
+    --hero-top-left-offset: calc(var(--space48) + var(--space8));
+    --title-h1-font-size: clamp(24px, 8.53vw, 36px);
+    --title-h1-line-height: 1.08;
     --parallax-from: 0px;
     --parallax-timeline: scroll(root block);
     --parallax-range: 0px 900px;
-    /* Move the clipping edge up while keeping the content in place. */
-    margin-block-start: calc(6.5rem - var(--hero-top-left-offset));
-    padding: var(--hero-top-left-offset) 0 0;
+    padding-block: var(--hero-top-left-offset) var(--space48);
     text-align: center;
     overflow: hidden;
 
+    /* desktop */
+    @media (width >= 960px) {
+      --hero-top-left-offset: 7.5rem;
+      --title-h1-font-size: initial;
+      --title-h1-line-height: initial;
+      margin-block-start: calc(6.5rem - var(--hero-top-left-offset));
+      padding-block-end: 0;
+    }
+
     & .hero__content {
-      /* Give the upper illustrations time to move before they pass behind the header. */
       --parallax-range: 0px 320px;
       position: relative;
       font-size: 0;
@@ -142,25 +164,99 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
 
         &[data-img="1"] {
           --parallax-offset: 112px;
-          top: calc(-1 * var(--hero-top-left-offset));
-          right: calc(100% - 32px);
+          width: 125px;
+          height: auto;
+          top: calc(6px - var(--hero-top-left-offset));
+          right: calc(100% - 88px);
+
+          /* desktop */
+          @media (width >= 960px) {
+            width: 312px;
+            height: 257px;
+            top: calc(-1 * var(--hero-top-left-offset));
+            right: calc(100% - 32px);
+          }
         }
 
         &[data-img="2"] {
           --sticker-tilt: 2deg;
           --parallax-offset: 72px;
-          top: -4rem;
-          left: calc(100% - 50px);
+          width: 130px;
+          height: auto;
+          top: calc(var(--space) - var(--hero-top-left-offset));
+          left: calc(100% - 78px);
+          transform: rotate(-21deg);
+
+          /* desktop */
+          @media (width >= 960px) {
+            width: 197px;
+            height: 164px;
+            top: -4rem;
+            left: calc(100% - 50px);
+            transform: none;
+          }
         }
       }
     }
 
-    & .hero__description {
-      margin-top: var(--space36);
+    & .hero__badge {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      margin-block-end: var(--space16);
+      padding: var(--space8) var(--space12);
+      transform: rotate(-2deg);
+      border-radius: var(--border-radius8);
+      background-color: var(--color-white);
+      box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+      color: var(--color-primary);
+      font-size: 12px;
       font-weight: 600;
-      font-size: 32px;
-      line-height: 100%;
+      line-height: 20px;
+      text-transform: uppercase;
+
+      /* desktop */
+      @media (width >= 960px) {
+        position: absolute;
+        inset-block-end: 100%;
+        left: 50%;
+        translate: -50% 0;
+        padding: var(--space12) var(--space16);
+        font-size: 16px;
+      }
+    }
+
+    & .hero__title-line {
+      display: block;
+
+      /* desktop */
+      @media (width >= 960px) {
+        display: inline;
+      }
+    }
+
+    & .hero__description {
+      margin-top: var(--space24);
+      font-weight: 600;
+      font-size: 24px;
+      line-height: 1.3;
       color: var(--color-text-secondary);
+
+      /* desktop */
+      @media (width >= 960px) {
+        margin-top: var(--space36);
+        font-size: 32px;
+        line-height: 100%;
+      }
+
+      span {
+        display: block;
+
+        /* desktop */
+        @media (width >= 960px) {
+          display: inline;
+        }
+      }
     }
 
     & .hero__foot {
@@ -169,8 +265,33 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
 
       & .hero__foot-content {
         position: relative;
-        margin-top: -105px;
-        transform: translate(14px);
+        width: min(100%, 560px);
+        aspect-ratio: 375 / 222;
+
+        /* desktop */
+        @media (width >= 960px) {
+          width: auto;
+          aspect-ratio: auto;
+          margin-top: -105px;
+          transform: translate(14px);
+        }
+      }
+
+      & .hero__paper {
+        position: absolute;
+        top: 6%;
+        left: 50%;
+        width: 155%;
+        height: auto;
+        translate: -50% 0;
+
+        /* desktop */
+        @media (width >= 960px) {
+          position: static;
+          width: 2318px;
+          height: 660px;
+          translate: none;
+        }
       }
 
       & .hero__foot-layers {
@@ -181,7 +302,20 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
 
         img {
           position: absolute;
-          transform: translateY(105px);
+
+          /* desktop */
+          @media (width >= 960px) {
+            transform: translateY(105px);
+          }
+
+          &:not([data-img="3"], [data-img="4"], [data-img="5"], [data-img="6"]) {
+            display: none;
+
+            /* desktop */
+            @media (width >= 960px) {
+              display: block;
+            }
+          }
 
           &[data-img="1"] {
             top: -118px;
@@ -197,28 +331,68 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
           }
 
           &[data-img="3"] {
-            top: -66px;
-            left: 579px;
+            top: -9%;
+            left: -18%;
+            width: 68%;
+            height: auto;
             z-index: 2;
+
+            /* desktop */
+            @media (width >= 960px) {
+              top: -66px;
+              left: 579px;
+              width: 613px;
+              height: 565px;
+            }
           }
 
           &[data-img="4"] {
             --sticker-tilt: 2deg;
-            top: 92px;
-            right: 530px;
+            top: 23%;
+            left: 47%;
+            width: 68%;
+            height: auto;
             z-index: 1;
+
+            /* desktop */
+            @media (width >= 960px) {
+              top: 92px;
+              right: 530px;
+              left: auto;
+              width: 630px;
+              height: 420px;
+            }
           }
 
           &[data-img="5"] {
-            top: -40px;
-            right: 658px;
+            top: -8%;
+            right: -6%;
+            width: 40%;
+            height: auto;
             z-index: 3;
+
+            /* desktop */
+            @media (width >= 960px) {
+              top: -40px;
+              right: 658px;
+              width: 305px;
+              height: 305px;
+            }
           }
 
           &[data-img="6"] {
-            top: -116px;
-            right: 271px;
+            top: 27%;
+            right: -20%;
+            width: 34%;
+            height: auto;
             z-index: 2;
+
+            /* desktop */
+            @media (width >= 960px) {
+              top: -116px;
+              right: 271px;
+              width: 605px;
+            }
           }
 
           &[data-img="7"] {

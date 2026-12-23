@@ -20,7 +20,8 @@ const TagName = tagName;
     line-height: 110%;
 
     &:is(h1) {
-      font-size: 85px;
+      font-size: var(--title-h1-font-size, 85px);
+      line-height: var(--title-h1-line-height, 110%);
     }
   }
 </style>
