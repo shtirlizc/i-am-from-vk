@@ -54,15 +54,28 @@ const year = new Date().getFullYear();
 <style>
   .footer {
     position: relative;
-    margin-top: 95px;
+    margin-top: 88px;
     overflow-x: clip;
 
+    /* desktop */
+    @media (width >= 960px) {
+      margin-top: 95px;
+    }
+
     & .footer__content {
+      --logo-max-width: 94px;
       position: relative;
       z-index: 5;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding-inline: var(--space16);
+
+      /* desktop */
+      @media (width >= 960px) {
+        --logo-max-width: none;
+        padding-inline: 0;
+      }
 
       p {
         font-weight: 600;
@@ -78,17 +91,21 @@ const year = new Date().getFullYear();
       justify-content: center;
 
       & .footer__image-content {
-        --footer-art-pixel: min(1px, calc(155cqi / 2279));
+        --footer-mobile-unit: min(1.4px, calc(100cqi / 375));
         position: relative;
         flex: none;
-        inset-inline-end: min(29px, 2cqi);
-        inline-size: calc(2279 * var(--footer-art-pixel));
-        aspect-ratio: 2279 / 606;
-        margin-block-start: -24px;
+        inline-size: 100%;
+        block-size: calc(228 * var(--footer-mobile-unit));
+        margin-block-start: calc(-1 * var(--space12));
         overflow: clip;
 
         /* desktop */
         @media (width >= 960px) {
+          --footer-art-pixel: min(1px, calc(155cqi / 2279));
+          inset-inline-end: min(29px, 2cqi);
+          inline-size: calc(2279 * var(--footer-art-pixel));
+          block-size: auto;
+          aspect-ratio: 2279 / 606;
           margin-block-start: calc(-51px - min(160px, 11vw));
         }
       }
@@ -98,9 +115,17 @@ const year = new Date().getFullYear();
         --parallax-offset: 0px;
         --parallax-range: entry;
         position: absolute;
-        inset-block-start: 0;
-        inline-size: 100%;
+        inset-block-start: calc(-96 * var(--footer-mobile-unit));
+        inset-inline-start: calc(50% - 437 * var(--footer-mobile-unit));
+        inline-size: calc(1050 * var(--footer-mobile-unit));
         block-size: auto;
+
+        /* desktop */
+        @media (width >= 960px) {
+          inset-block-start: 0;
+          inset-inline-start: auto;
+          inline-size: 100%;
+        }
       }
 
       & .footer__layers {
@@ -113,25 +138,45 @@ const year = new Date().getFullYear();
           block-size: auto;
 
           &[data-img="1"] {
-            inset-block-start: calc(167 * var(--footer-art-pixel));
-            inset-inline-start: calc(969 * var(--footer-art-pixel));
-            inline-size: calc(728 * var(--footer-art-pixel));
+            inset-block-start: calc(-4 * var(--footer-mobile-unit));
+            inset-inline-start: calc(50% + 22 * var(--footer-mobile-unit));
+            inline-size: calc(390 * var(--footer-mobile-unit));
             z-index: 1;
+
+            /* desktop */
+            @media (width >= 960px) {
+              inset-block-start: calc(167 * var(--footer-art-pixel));
+              inset-inline-start: calc(969 * var(--footer-art-pixel));
+              inline-size: calc(728 * var(--footer-art-pixel));
+            }
           }
 
           &[data-img="2"] {
             --sticker-tilt: 2deg;
-            inset-block-start: calc(307 * var(--footer-art-pixel));
-            inset-inline-start: calc(1555 * var(--footer-art-pixel));
-            inline-size: calc(335 * var(--footer-art-pixel));
-            z-index: 3;
+            display: none;
+
+            /* desktop */
+            @media (width >= 960px) {
+              display: block;
+              inset-block-start: calc(307 * var(--footer-art-pixel));
+              inset-inline-start: calc(1555 * var(--footer-art-pixel));
+              inline-size: calc(335 * var(--footer-art-pixel));
+              z-index: 3;
+            }
           }
 
           &[data-img="3"] {
-            inset-block-start: calc(230 * var(--footer-art-pixel));
-            inset-inline-start: calc(520 * var(--footer-art-pixel));
-            inline-size: calc(494 * var(--footer-art-pixel));
+            inset-block-start: calc(10 * var(--footer-mobile-unit));
+            inset-inline-start: calc(50% - 295 * var(--footer-mobile-unit));
+            inline-size: calc(320 * var(--footer-mobile-unit));
             z-index: 2;
+
+            /* desktop */
+            @media (width >= 960px) {
+              inset-block-start: calc(230 * var(--footer-art-pixel));
+              inset-inline-start: calc(520 * var(--footer-art-pixel));
+              inline-size: calc(494 * var(--footer-art-pixel));
+            }
           }
         }
       }

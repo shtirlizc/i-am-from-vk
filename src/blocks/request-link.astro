@@ -12,18 +12,28 @@ import arrowImg from "../assets/images/request-link/arrow.webp";
 <section class="request-link">
   <Container>
     <div class="request-link__content">
-      <Title>Знакомимся друг с другом через наши города</Title>
+      <div class="request-link__badge">Пилотная версия</div>
+      <Title>
+        <span class="request-link__title-line">Знакомимся</span>&#32;
+        <span class="request-link__title-line">друг с другом</span>&#32;
+        <span class="request-link__title-line">через наши</span>&#32;
+        <span class="request-link__title-line">города</span>
+      </Title>
       <div class="request-link__description">
         <Description>
-          Поделитесь локациями, которые вы любите и которые вас вдохновляют,
-          и помогите коллегам открыть для себя что-то новое и узнать
-          о вас немного больше.
+          <p>
+            <span>Поделитесь локациями, которые</span>&#32;
+            <span>вы любите и которые вас вдохновляют,</span>&#32;
+            <span>и помогите коллегам открыть</span>&#32;
+            <span>для себя что-то новое и узнать</span>&#32;
+            <span>о вас немного больше.</span>
+          </p>
         </Description>
       </div>
       <div>
         <span class="request-link__link">
-          <Link href="#">
-            <span style="font-size: 24px">Я в деле</span>
+          <Link class="request-link__cta" href="#">
+            Я в деле
           </Link>
           <Image src={arrowImg} width={293} height={213} alt="" />
         </span>
@@ -34,31 +44,131 @@ import arrowImg from "../assets/images/request-link/arrow.webp";
 
 <style>
   .request-link {
+    --title-font-size: clamp(25px, calc(9vw - 2px), 36px);
+    --title-line-height: 1.08;
     position: relative;
     text-align: center;
-    margin-top: 160px;
+    margin-top: 90px;
     font-size: 24px;
     z-index: 10;
 
+    /* desktop */
+    @media (width >= 960px) {
+      --title-font-size: initial;
+      --title-line-height: initial;
+      margin-top: 160px;
+    }
+
     & .request-link__content {
       display: grid;
-      gap: var(--space36);
+      gap: var(--space32);
+      padding-inline: var(--space12);
+
+      /* desktop */
+      @media (width >= 960px) {
+        gap: var(--space36);
+        padding-inline: 0;
+      }
+    }
+
+    & .request-link__badge {
+      justify-self: center;
+      margin-block-end: calc(-1 * var(--space16));
+      padding: var(--space8) var(--space12);
+      transform: rotate(-2deg);
+      border-radius: var(--border-radius8);
+      background-color: var(--color-white);
+      box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+      color: var(--color-primary);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 20px;
+      text-transform: uppercase;
+
+      /* desktop */
+      @media (width >= 960px) {
+        position: absolute;
+        inset-block-end: calc(100% + var(--space16));
+        inset-inline-start: 50%;
+        margin-block-end: 0;
+        translate: -50% 0;
+        padding: var(--space12) var(--space16);
+        font-size: 16px;
+      }
+    }
+
+    & .request-link__title-line {
+      display: block;
+
+      /* desktop */
+      @media (width >= 960px) {
+        display: inline;
+      }
     }
 
     & .request-link__description {
       max-width: var(--content-width-sm);
       margin-inline: auto;
+      margin-block-start: calc(-1 * var(--space));
+
+      /* desktop */
+      @media (width >= 960px) {
+        margin-block-start: 0;
+      }
+
+      p {
+        font-size: clamp(16px, 4.8vw, 18px);
+        line-height: 1.28;
+
+        /* desktop */
+        @media (width >= 960px) {
+          font-size: 24px;
+          line-height: normal;
+        }
+      }
+
+      span {
+        display: block;
+
+        /* desktop */
+        @media (width >= 960px) {
+          display: inline;
+        }
+      }
     }
 
     & .request-link__link {
       position: relative;
       display: inline-block;
 
+      & .request-link__cta {
+        block-size: var(--space44);
+        padding-inline: var(--space24);
+        border-radius: 10px;
+        font-size: 21px;
+        line-height: 1.2;
+
+        /* desktop */
+        @media (width >= 960px) {
+          block-size: 55px;
+          padding-inline: var(--space28);
+          border-radius: var(--border-radius12);
+          font-size: 24px;
+          line-height: 55px;
+        }
+      }
+
       img {
+        display: none;
         position: absolute;
         top: -20px;
         left: calc(100% + var(--space32));
         pointer-events: none;
+
+        /* desktop */
+        @media (width >= 960px) {
+          display: block;
+        }
       }
     }
   }
