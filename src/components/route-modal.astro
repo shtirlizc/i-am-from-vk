@@ -103,6 +103,7 @@ const entries = await Promise.all(
 <style>
   .route-modal {
     --modal-duration: 0.3s;
+    --route-modal-nav-size: 58px;
 
     position: fixed;
     inset: 0;
@@ -171,20 +172,29 @@ const entries = await Promise.all(
 
   .route-modal__wrap {
     --route-close-inset: var(--space12);
+    --route-modal-controls-height: calc(
+      var(--space8) + var(--route-modal-nav-size) + var(--space16)
+    );
 
     position: relative;
+    padding-block-start: var(--route-modal-controls-height);
     overflow: hidden;
     border-radius: var(--border-radius20);
     background-color: var(--color-white);
     box-shadow: 0 24px 80px rgb(0 0 0 / 20%);
+
+    /* tablet */
+    @media (width >= 768px) {
+      --route-modal-controls-height: 0px;
+    }
   }
 
   .route-modal__nav {
     position: absolute;
     z-index: 1;
     inset-block-start: var(--space8);
-    width: 58px;
-    height: 58px;
+    width: var(--route-modal-nav-size);
+    height: var(--route-modal-nav-size);
     padding: 0;
     border: 0;
     border-radius: 50%;
@@ -247,18 +257,29 @@ const entries = await Promise.all(
   .route-modal__bg {
     position: absolute;
     inset: 0;
-    background-image: url("../assets/images/modal/modal-bg.svg");
-    background-position: left 200px;
-    background-repeat: no-repeat;
+
+    /* tablet */
+    @media (width >= 768px) {
+      background-image: url("../assets/images/modal/modal-bg.svg");
+      background-position: left 200px;
+      background-repeat: no-repeat;
+    }
   }
 
   .route-modal__scroll {
     position: relative;
-    max-height: min(90vh, calc(100dvh - var(--space32)));
+    max-height: calc(
+      min(90vh, 100dvh - var(--space32)) - var(--route-modal-controls-height)
+    );
     overflow: auto;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
-    padding: var(--space48) var(--space48) var(--space48) 26px;
+    padding: 0 var(--space48) var(--space48) 26px;
+
+    /* tablet */
+    @media (width >= 768px) {
+      padding-block-start: var(--space48);
+    }
   }
 
   .route-modal__layout {
