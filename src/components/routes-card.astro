@@ -63,7 +63,10 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
               class="point-card__city"
               data-route-details={id}
               aria-haspopup="dialog"
+              aria-label={`Читать больше про город ${point.city}`}
             >
+              <span class="point-card__city-label">Читать больше</span>
+              <span class="point-card__city-label">про&#32;</span>
               {point.city}
             </button>
             {stories.length > 1 && (
@@ -77,7 +80,8 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
                   <PrevStorySvg aria-hidden="true" focusable="false" />
                 </button>
                 <p>
-                  История {index + 1} из {stories.length}
+                  <span class="point-card__story-label">История&#32;</span>
+                  {index + 1} из {stories.length}
                 </p>
                 <button
                   type="button"
@@ -113,7 +117,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
     & .routes__card {
       --card-background: color-mix(
         in srgb,
-        var(--color-white) 50%,
+        var(--color-white) 64%,
         transparent
       );
       --card-pointer-height: var(--space16);
@@ -133,15 +137,12 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
         )
       );
 
-      position: absolute;
+      position: relative;
       z-index: 1;
-      top: var(--space16);
-      left: var(--space16);
       display: flex;
       flex-direction: column;
       box-sizing: border-box;
-      width: 348px;
-      max-width: calc(100% - var(--space32));
+      width: 100%;
       margin: 0;
       border: none;
       border-radius: var(--border-radius16);
@@ -152,6 +153,20 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
       font-size: 16px;
       line-height: 1.5;
       text-align: left;
+
+      /* desktop */
+      @media (width >= 960px) {
+        --card-background: color-mix(
+          in srgb,
+          var(--color-white) 50%,
+          transparent
+        );
+        position: absolute;
+        top: var(--space16);
+        left: var(--space16);
+        width: 348px;
+        max-width: calc(100% - var(--space32));
+      }
 
       &:empty {
         display: none;
@@ -191,9 +206,14 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
       }
 
       & .point-card {
-        padding: var(--space24);
+        padding: var(--space24) var(--space12);
         border-radius: inherit;
         overflow: auto;
+
+        /* desktop */
+        @media (width >= 960px) {
+          padding: var(--space24);
+        }
 
         & .point-card__head {
           display: flex;
@@ -203,17 +223,27 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 
           h4 {
             font-weight: 600;
-            font-size: 13px;
+            font-size: 16px;
             line-height: 100%;
             color: #3d4146;
+
+            /* desktop */
+            @media (width >= 960px) {
+              font-size: 13px;
+            }
           }
 
           p {
             font-weight: 500;
-            font-size: 11px;
+            font-size: 14px;
             line-height: 120%;
             color: #838a92;
             margin-top: var(--space8);
+
+            /* desktop */
+            @media (width >= 960px) {
+              font-size: 11px;
+            }
           }
         }
 
@@ -240,7 +270,12 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
         }
 
         & .point-card__body {
-          margin-top: var(--space28);
+          margin-top: var(--space24);
+
+          /* desktop */
+          @media (width >= 960px) {
+            margin-top: var(--space28);
+          }
 
           p {
             font-weight: 500;
@@ -254,13 +289,18 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
           flex-wrap: wrap;
           align-items: center;
           gap: var(--space8);
-          margin-block-start: var(--space24);
+          margin-block-start: var(--space20);
+
+          /* desktop */
+          @media (width >= 960px) {
+            margin-block-start: var(--space24);
+          }
         }
 
         & .point-card__city {
           font-weight: 500;
-          font-size: 22px;
-          line-height: 100%;
+          font-size: 16px;
+          line-height: 1.2;
           display: inline;
           min-width: 0;
           padding: 0;
@@ -275,6 +315,28 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
           text-decoration-thickness: 0;
           text-decoration-skip-ink: auto;
           text-underline-offset: 3px;
+
+          /* desktop */
+          @media (width >= 960px) {
+            font-size: 22px;
+            line-height: 100%;
+          }
+
+          & .point-card__city-label {
+            /* desktop */
+            @media (width >= 960px) {
+              display: none;
+            }
+
+            &:first-child {
+              display: block;
+
+              /* desktop */
+              @media (width >= 960px) {
+                display: none;
+              }
+            }
+          }
 
           &:hover {
             text-decoration: none;
@@ -295,6 +357,15 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
           margin-inline-start: auto;
           font-size: 13px;
           white-space: nowrap;
+
+          & .point-card__story-label {
+            display: none;
+
+            /* desktop */
+            @media (width >= 960px) {
+              display: inline;
+            }
+          }
 
           & button {
             display: grid;
@@ -361,14 +432,22 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 </style>
 
 <script>
-  import { getCardArea, getCardPosition, getMarkerBounds } from "./routes-card-position";
+  import {
+    getCardArea,
+    getCardPosition,
+    getMarkerBounds,
+  } from "./routes-card-position";
   import { createRoutesTooltip } from "./routes-tooltip";
 
   const card = document.querySelector<HTMLElement>("#routes-card");
   const map = card?.closest<HTMLElement>(".routes__map");
   const routes = map?.closest<HTMLElement>("#routes");
+  const mapArtwork = map?.querySelector<SVGSVGElement>(".routes__artwork");
 
-  if (card && map && routes) {
+  if (card && map && routes && mapArtwork) {
+    const desktop = window.matchMedia("(min-width: 960px)");
+    const originalViewBox = mapArtwork.getAttribute("viewBox") ?? "";
+    const { width: mapWidth, height: mapHeight } = mapArtwork.viewBox.baseVal;
     const tooltip = map.querySelector<HTMLElement>("[data-route-tooltip]");
     const routesTooltip = tooltip && createRoutesTooltip(tooltip, map);
     const markerElements = Array.from(
@@ -395,14 +474,73 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
     let lastIndex = -1;
     let changeAnimation: Animation | null = null;
 
+    const frameMarker = (marker: SVGGElement) => {
+      const target = marker.querySelector<SVGGraphicsElement>(
+        ".route-marker__target",
+      );
+      const { x, y, width, height } = (target ?? marker).getBBox();
+      const zoom = 1.85;
+      const visibleWidth = map.clientWidth / zoom;
+      const visibleHeight = map.clientHeight / zoom;
+      const left = Math.max(
+        0,
+        Math.min(mapWidth - visibleWidth, x + width / 2 - visibleWidth * 0.16),
+      );
+      const top = Math.max(
+        0,
+        Math.min(
+          mapHeight - visibleHeight,
+          y + height / 2 - visibleHeight * 0.68,
+        ),
+      );
+      const viewBox = `${left} ${top} ${visibleWidth} ${visibleHeight}`;
+      if (mapArtwork.getAttribute("viewBox") !== viewBox) {
+        mapArtwork.setAttribute("viewBox", viewBox);
+      }
+    };
+
     const positionCard = () => {
+      if (
+        desktop.matches &&
+        mapArtwork.getAttribute("viewBox") !== originalViewBox
+      ) {
+        mapArtwork.setAttribute("viewBox", originalViewBox);
+      }
       if (!card.hasChildNodes()) {
+        if (!desktop.matches && lastIndex >= 0)
+          frameMarker(routePoints[lastIndex].marker);
         routesTooltip?.reposition();
         return;
       }
 
       const activePoint = routePoints[lastIndex];
+      const photos = card.querySelector<HTMLElement>(".route-photos");
       const mapBounds = map.getBoundingClientRect();
+      if (!desktop.matches) {
+        for (const property of ["left", "top", "max-width", "max-height"]) {
+          card.style.removeProperty(property);
+        }
+        delete card.dataset.pointerEdge;
+        if (photos) {
+          photos.style.removeProperty("top");
+          photos.style.removeProperty("max-width");
+          delete photos.dataset.side;
+        }
+        frameMarker(activePoint.marker);
+        const bounds = card.getBoundingClientRect();
+        routesTooltip?.reposition({
+          marker: activePoint.marker,
+          side: "top",
+          bounds: {
+            left: bounds.left - mapBounds.left,
+            top: bounds.top - mapBounds.top,
+            right: bounds.right - mapBounds.left,
+            bottom: bounds.bottom - mapBounds.top,
+          },
+        });
+        return;
+      }
+
       const viewportWidth = document.documentElement.clientWidth;
       const area = getCardArea(mapBounds, viewportWidth);
       if (!area) {
@@ -425,7 +563,6 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
         width: Number.parseFloat(style.width),
         height: Number.parseFloat(style.height),
       };
-      const photos = card.querySelector<HTMLElement>(".route-photos");
       if (photos) photos.style.maxWidth = "";
       const position = getCardPosition(
         marker,
@@ -568,7 +705,6 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
     markerElements.forEach((marker, markerIndex) => {
       const index = routePoints.findIndex((point) => point.marker === marker);
       if (index < 0) return;
-      routesTooltip?.trackMarker(marker, routePoints[index].city);
       // Keep clicks and positioning anchored while the artwork moves.
       const svgNS = "http://www.w3.org/2000/svg";
       const artwork = document.createElementNS(svgNS, "g");
@@ -582,6 +718,20 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
         target.setAttribute(key, String(bounds[key]));
       }
       marker.append(artwork, target);
+      marker.addEventListener("focus", () => {
+        if (desktop.matches || !marker.matches(":focus-visible")) return;
+        const bounds = target.getBoundingClientRect();
+        const viewport = map.getBoundingClientRect();
+        if (
+          bounds.left < viewport.left ||
+          bounds.right > viewport.right ||
+          bounds.top < viewport.top ||
+          bounds.bottom > viewport.bottom
+        ) {
+          frameMarker(marker);
+        }
+      });
+      routesTooltip?.trackMarker(marker, routePoints[index].city);
 
       let jump: Animation | undefined;
       const selectMarker = (fromKeyboard = false) => {

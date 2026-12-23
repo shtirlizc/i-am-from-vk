@@ -14,7 +14,9 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
 
 <section id="routes" class="routes" data-parallax-section>
   <div class="routes__title">
-    <Title>Маршруты от своих</Title>
+    <Title>
+      Маршруты&#32;<span>от своих</span>
+    </Title>
   </div>
   <div class="routes__description">
     <Description>
@@ -23,7 +25,7 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
         из разных команд VK. Нажмите на флажок, чтобы узнать, кто откуда,
         и найти свежие идеи и направления для путешествий.
       </p>
-      <p>
+      <p class="routes__description-end">
         А мы продолжаем наполнять карту новыми историями и интересными
         локациями.
       </p>
@@ -31,69 +33,133 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
   </div>
 
   <Container>
-    <div class="routes__nav">
-      <button
-        type="button"
-        data-route-prev
-        aria-label="Предыдущий город"
-        aria-controls="routes-card"
-      >
-        <PrevPointIcon aria-hidden="true" focusable="false" />
-      </button>
-      <button
-        type="button"
-        data-route-next
-        aria-label="Следующий город"
-        aria-controls="routes-card"
-      >
-        <NextPointIcon aria-hidden="true" focusable="false" />
-      </button>
-    </div>
-
-    <div class="routes__map">
-      <Image
-        class="routes__decoration-left"
-        src={pinDecoration}
-        alt=""
-        data-parallax
-      />
-      <Image
-        class="routes__decoration-right"
-        src={starDecoration}
-        alt=""
-        data-parallax
-      />
-      <div class="routes__body">
-        <Map />
+    <div class="routes__interactive">
+      <div class="routes__nav">
+        <button
+          type="button"
+          data-route-prev
+          aria-label="Предыдущий город"
+          aria-controls="routes-card"
+        >
+          <PrevPointIcon aria-hidden="true" focusable="false" />
+        </button>
+        <button
+          type="button"
+          data-route-next
+          aria-label="Следующий город"
+          aria-controls="routes-card"
+        >
+          <NextPointIcon aria-hidden="true" focusable="false" />
+        </button>
       </div>
 
-      <RoutesCard />
+      <div class="routes__map-frame">
+        <Image
+          class="routes__decoration-left"
+          src={pinDecoration}
+          alt=""
+          data-parallax
+        />
+        <div class="routes__map">
+          <Image
+            class="routes__decoration-right"
+            src={starDecoration}
+            alt=""
+            data-parallax
+          />
+          <div class="routes__body">
+            <Map class="routes__artwork" />
+          </div>
+
+          <RoutesCard />
+        </div>
+      </div>
     </div>
   </Container>
 </section>
 
 <style>
   .routes {
+    --title-font-size: 32px;
+    --title-line-height: 1.1;
+    --description-font-size: 18px;
+    position: relative;
+    margin-top: 64px;
     text-align: center;
-    margin-top: 171px;
+
+    /* desktop */
+    @media (width >= 960px) {
+      --title-font-size: initial;
+      --title-line-height: initial;
+      --description-font-size: initial;
+      margin-top: 171px;
+    }
 
     & .routes__title {
       max-width: var(--content-width);
       margin-inline: auto;
+
+      span {
+        display: block;
+
+        /* desktop */
+        @media (width >= 960px) {
+          display: inline;
+        }
+      }
     }
 
     & .routes__description {
-      margin-top: var(--space36);
+      margin-top: var(--space24);
       max-width: var(--content-width-sm);
       margin-inline: auto;
+      padding-inline: var(--space20);
+
+      /* desktop */
+      @media (width >= 960px) {
+        margin-top: var(--space36);
+        padding-inline: 0;
+      }
+
+      & .routes__description-end {
+        max-inline-size: 270px;
+        justify-self: center;
+
+        /* desktop */
+        @media (width >= 960px) {
+          max-inline-size: none;
+        }
+      }
+    }
+
+    & .routes__interactive {
+      display: flex;
+      flex-direction: column;
+      max-inline-size: 460px;
+      margin-inline: auto;
+      padding-inline: var(--space16);
+
+      /* desktop */
+      @media (width >= 960px) {
+        max-inline-size: none;
+        padding-inline: 0;
+      }
     }
 
     & .routes__nav {
       position: relative;
       display: flex;
-      justify-content: flex-end;
+      order: 1;
+      justify-content: center;
       gap: 10px;
-      margin-top: calc(-1 * var(--space8));
+      margin-top: var(--space16);
+
+      /* desktop */
+      @media (width >= 960px) {
+        order: 0;
+        justify-content: flex-end;
+        margin-top: calc(-1 * var(--space8));
+      }
 
       button {
         border: none;
@@ -121,40 +187,62 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
       }
     }
 
+    & .routes__map-frame {
+      margin-top: var(--space40);
+
+      /* desktop */
+      @media (width >= 960px) {
+        position: relative;
+        margin-top: var(--space12);
+      }
+    }
+
     & .routes__map {
       position: relative;
-      margin-top: var(--space12);
+      min-block-size: 578px;
+      padding: var(--space12) var(--space12) 280px;
+
+      /* desktop */
+      @media (width >= 960px) {
+        min-block-size: 0;
+        padding: 0;
+      }
     }
 
     & .routes__decoration-left,
     & .routes__decoration-right {
-      display: none;
       position: absolute;
       block-size: auto;
       pointer-events: none;
-
-      /* desktop */
-      @media (width >= 960px) {
-        display: block;
-      }
     }
 
     & .routes__decoration-left {
       --parallax-offset: 128px;
+      inline-size: 420px;
+      inset-block-start: -168px;
+      inset-inline-start: calc(50% - 400px);
+      clip-path: polygon(0 0, 100% 0, 100% 44%, 61% 53%, 50% 68%, 0 68%);
 
       /* desktop */
       @media (width >= 960px) {
         inline-size: 1151px;
         inset-block-start: -352px;
         inset-inline-end: calc(100% - 412px);
+        inset-inline-start: auto;
+        clip-path: none;
       }
     }
 
     & .routes__decoration-right {
       --parallax-offset: 160px;
+      z-index: 0;
+      inline-size: 600px;
+      inset-block-start: calc(100% - 208px);
+      inset-inline-start: calc(50% - 88px);
 
       /* desktop */
       @media (width >= 960px) {
+        z-index: auto;
         inline-size: 1108.5px;
         inset-block-start: calc(100% - 430px);
         inset-inline-start: calc(100% - 420px);
@@ -162,12 +250,34 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
     }
 
     & .routes__body {
-      position: relative;
+      position: absolute;
+      inset: 0;
       background-color: var(--color-white);
-      box-shadow: 0 4px 4px 0 #00000040;
       font-size: 0;
-      padding: var(--space20);
-      border-radius: 24px;
+      border-radius: var(--border-radius16);
+      overflow: clip;
+
+      /* desktop */
+      @media (width >= 960px) {
+        position: relative;
+        inset: auto;
+        box-shadow: 0 4px 4px 0 #00000040;
+        padding: var(--space20);
+        border-radius: 24px;
+        overflow: visible;
+      }
+
+      & .routes__artwork {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+
+        /* desktop */
+        @media (width >= 960px) {
+          inline-size: 1120px;
+          block-size: 547px;
+        }
+      }
 
       & :global(.route-marker) {
         cursor: pointer;
