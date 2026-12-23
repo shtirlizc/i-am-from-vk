@@ -9,6 +9,7 @@ import leftPhoto from "../assets/images/instruction/instruction-img4.webp";
 import leftPaper from "../assets/images/instruction/instruction-img1.webp";
 import rightChurch from "../assets/images/instruction/instruction-img2.webp";
 import rightPhoto from "../assets/images/instruction/instruction-img5.webp";
+import topPhoto from "../assets/images/intro/intro-img5.webp";
 ---
 
 <section class="instruction" data-parallax-section>
@@ -27,7 +28,13 @@ import rightPhoto from "../assets/images/instruction/instruction-img5.webp";
         data-parallax
       />
       <div class="instruction__title">
-        <Title>Расскажите о ваших любимых местах</Title>
+        <Image class="instruction__top-photo" src={topPhoto} alt="" />
+        <Title>
+          <span>Расскажите</span>&#32;
+          <span>о ваших</span>&#32;
+          <span>любимых</span>&#32;
+          <span>местах</span>
+        </Title>
       </div>
       <div class="instruction__content">
         <p>
@@ -38,7 +45,7 @@ import rightPhoto from "../assets/images/instruction/instruction-img5.webp";
         <div class="instruction__lead">Как поучаствовать:</div>
         <div class="instruction__description">
           <div class="instruction__first-step">
-            <p>
+            <p class="instruction__number">
               <Image
                 class="sticker-tilt"
                 src={one}
@@ -78,7 +85,12 @@ import rightPhoto from "../assets/images/instruction/instruction-img5.webp";
             />
           </div>
           <div class="instruction__second-step">
-            <p>
+            <Image
+              class="instruction__mobile-church"
+              src={rightChurch}
+              alt=""
+            />
+            <p class="instruction__number">
               <Image
                 class="sticker-tilt"
                 src={two}
@@ -87,9 +99,10 @@ import rightPhoto from "../assets/images/instruction/instruction-img5.webp";
                 alt=""
               />
             </p>
-            <p>
-              Мы соберём ваши ответы в карточку — и она появится на нашей карте
-              России и VK
+            <p class="instruction__second-description">
+              <span>Мы соберём ваши ответы</span>&#32;
+              <span>в карточку — и она появится на нашей</span>&#32;
+              <span>карте России и VK</span>
             </p>
           </div>
         </div>
@@ -100,8 +113,17 @@ import rightPhoto from "../assets/images/instruction/instruction-img5.webp";
 
 <style>
   .instruction {
+    --title-font-size: 32px;
+    --title-line-height: 1.08;
     text-align: center;
-    margin-top: 160px;
+    margin-top: 144px;
+
+    /* desktop */
+    @media (width >= 960px) {
+      --title-font-size: initial;
+      --title-line-height: initial;
+      margin-top: 160px;
+    }
 
     & .instruction__body,
     & .instruction__content {
@@ -113,10 +135,47 @@ import rightPhoto from "../assets/images/instruction/instruction-img5.webp";
 
     & .instruction__body {
       position: relative;
+      gap: var(--space24);
+      max-width: 460px;
 
       /* desktop */
       @media (width >= 960px) {
         gap: var(--space32);
+        max-width: var(--content-width);
+      }
+    }
+
+    & .instruction__title {
+      position: relative;
+      padding-block-start: var(--space20);
+
+      /* desktop */
+      @media (width >= 960px) {
+        padding-block-start: 0;
+      }
+
+      span {
+        display: block;
+
+        /* desktop */
+        @media (width >= 960px) {
+          display: inline;
+        }
+      }
+    }
+
+    & .instruction__top-photo {
+      position: absolute;
+      inline-size: 172px;
+      block-size: auto;
+      inset-block-start: -121px;
+      inset-inline-start: -30px;
+      transform: rotate(-46deg);
+      pointer-events: none;
+
+      /* desktop */
+      @media (width >= 960px) {
+        display: none;
       }
     }
 
@@ -152,76 +211,172 @@ import rightPhoto from "../assets/images/instruction/instruction-img5.webp";
 
     & .instruction__photo-left {
       --parallax-offset: 112px;
-      display: none;
       position: absolute;
       block-size: auto;
+      inline-size: 180px;
+      inset-block-start: -16px;
+      inset-inline-start: -50px;
+      pointer-events: none;
 
       /* desktop */
       @media (width >= 960px) {
-        display: block;
         inline-size: 293px;
         inset-block-start: 320px;
         inset-inline-end: calc(50% + 230px);
+        inset-inline-start: auto;
+        pointer-events: auto;
       }
     }
 
     & .instruction__content {
       align-items: center;
+      gap: var(--space24);
+      inline-size: 100%;
 
       /* desktop */
       @media (width >= 960px) {
         gap: var(--space48);
+        inline-size: auto;
       }
 
       & > p:first-child {
-        font-size: 24px;
-        max-width: 760px;
+        inline-size: min(calc(100% - var(--space24)), 340px);
+        font-size: 18px;
+        line-height: 1.24;
+
+        /* desktop */
+        @media (width >= 960px) {
+          inline-size: auto;
+          font-size: 24px;
+          line-height: normal;
+          max-width: 760px;
+        }
       }
     }
 
     & .instruction__lead {
       font-weight: 600;
-      font-size: 32px;
+      font-size: 24px;
       line-height: 1;
       color: var(--color-text-secondary);
+
+      /* desktop */
+      @media (width >= 960px) {
+        font-size: 32px;
+      }
     }
 
     & .instruction__description {
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      column-gap: 103px;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space48);
       align-items: start;
+      inline-size: 100%;
+      margin-block-start: var(--space28);
 
-      & > :last-child {
-        margin-block-start: 263px;
-        margin-left: 20px;
+      /* desktop */
+      @media (width >= 960px) {
+        position: static;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 103px;
+        inline-size: auto;
+        margin-block-start: 0;
+      }
+
+      & .instruction__number {
+        line-height: 0;
+
+        /* desktop */
+        @media (width >= 960px) {
+          line-height: normal;
+        }
+
+        img {
+          inline-size: 172px;
+          block-size: auto;
+
+          /* desktop */
+          @media (width >= 960px) {
+            inline-size: 254px;
+            block-size: 254px;
+          }
+        }
+      }
+
+      & :is(.instruction__first-step, .instruction__second-step) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        align-self: start;
+        gap: var(--space16);
+
+        /* desktop */
+        @media (width >= 960px) {
+          align-items: stretch;
+        }
+
+        & > p:not(.instruction__number) {
+          inline-size: min(calc(100% - var(--space24)), 350px);
+          font-size: 18px;
+          line-height: 1.24;
+
+          /* desktop */
+          @media (width >= 960px) {
+            inline-size: 370px;
+            font-size: 24px;
+            line-height: normal;
+          }
+        }
       }
 
       & .instruction__first-step {
-        display: flex;
-        flex-direction: column;
-        position: relative;
-        align-self: start;
-        gap: 30px;
+        /* desktop */
+        @media (width >= 960px) {
+          position: relative;
+          gap: 30px;
+        }
 
-        & > p {
-          width: 370px;
-          font-size: 24px;
+        a {
+          color: var(--color-primary);
+          transition: color var(--transition);
 
-          a {
-            color: var(--color-primary);
-            transition: color var(--transition);
+          &:hover {
+            color: var(--color-text-primary);
+          }
+        }
 
-            &:hover {
-              color: var(--color-text-primary);
-            }
+        & .instruction__number {
+          /* desktop */
+          @media (width >= 960px) {
+            inline-size: 370px;
+            font-size: 24px;
           }
         }
 
         & .instruction__photo {
           position: absolute;
-          inset-block-start: 12px;
-          inset-inline-start: calc(50% + 127px + 5px);
+          inset-block-start: calc(100% - var(--space16));
+          inset-inline-start: -62px;
+          pointer-events: none;
+
+          /* desktop */
+          @media (width >= 960px) {
+            inset-block-start: 12px;
+            inset-inline-start: calc(50% + 127px + 5px);
+            pointer-events: auto;
+          }
+
+          img {
+            inline-size: 202px;
+            block-size: auto;
+
+            /* desktop */
+            @media (width >= 960px) {
+              inline-size: 366px;
+              block-size: 289px;
+            }
+          }
         }
 
         & .instruction__paper-left {
@@ -243,11 +398,46 @@ import rightPhoto from "../assets/images/instruction/instruction-img5.webp";
 
       & .instruction__second-step {
         --sticker-tilt: 2deg;
-        align-self: end;
+        position: relative;
 
-        & > p {
-          width: 370px;
-          font-size: 24px;
+        /* desktop */
+        @media (width >= 960px) {
+          position: static;
+          display: block;
+          align-self: end;
+          margin-block-start: 263px;
+          margin-left: 20px;
+        }
+
+        & .instruction__number {
+          /* desktop */
+          @media (width >= 960px) {
+            inline-size: 370px;
+            font-size: 24px;
+          }
+        }
+
+        & .instruction__second-description span {
+          display: block;
+
+          /* desktop */
+          @media (width >= 960px) {
+            display: inline;
+          }
+        }
+
+        & .instruction__mobile-church {
+          position: absolute;
+          inline-size: 219px;
+          block-size: auto;
+          inset-block-start: -50px;
+          inset-inline-end: -99px;
+          pointer-events: none;
+
+          /* desktop */
+          @media (width >= 960px) {
+            display: none;
+          }
         }
       }
     }
