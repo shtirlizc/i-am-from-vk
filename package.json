@@ -13,12 +13,12 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.5.1"
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "esbuild": "^0.28.2",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "^6.0.3"
   },

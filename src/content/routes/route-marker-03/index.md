@@ -7,6 +7,7 @@ message: |
   <p>
   «Обязательно загляните на проспект Революции».
   </p>
+hideModalQuote: true
 tags: []
 ---
 

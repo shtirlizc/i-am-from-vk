@@ -7,6 +7,7 @@ message: |
   <p>
   «Это лучший город на земле».
   </p>
+hideModalQuote: true
 tags: []
 ---
 

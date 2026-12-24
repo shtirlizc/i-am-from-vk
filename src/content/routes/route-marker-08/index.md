@@ -7,6 +7,7 @@ message: |
   <p>
   «Лучший город в России или во всём мире».
   </p>
+hideModalQuote: true
 tags: []
 ---
 
