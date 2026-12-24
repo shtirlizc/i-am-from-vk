@@ -453,6 +453,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
     getCardPosition,
     getMarkerBounds,
   } from "./routes-card-position";
+  import { createRoutesMap } from "./routes-map";
   import { createRoutesTooltip } from "./routes-tooltip";
 
   const card = document.querySelector<HTMLElement>("#routes-card");
@@ -461,11 +462,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
   const mapArtwork = map?.querySelector<SVGSVGElement>(".routes__artwork");
 
   if (card && map && routes && mapArtwork) {
-    const mobile = window.matchMedia("(width < 768px)");
     const desktop = window.matchMedia("(min-width: 960px)");
-    const originalViewBox = mapArtwork.getAttribute("viewBox") ?? "";
-    const { width: mapWidth, height: mapHeight } = mapArtwork.viewBox.baseVal;
-    const mapZoom = 1.85;
     const tooltip = map.querySelector<HTMLElement>("[data-route-tooltip]");
     const routesTooltip = tooltip && createRoutesTooltip(tooltip, map);
     const markerElements = Array.from(
@@ -491,66 +488,19 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
     );
     let lastIndex = -1;
     let changeAnimation: Animation | null = null;
-    let mapPanned = false;
-    let mapPointer: { id: number; x: number; y: number; scale: number } | null =
-      null;
-
-    const setMapView = (
-      left: number,
-      top: number,
-      width: number,
-      height: number,
-    ) => {
-      const x = Math.max(0, Math.min(mapWidth - width, left));
-      const y = Math.max(0, Math.min(mapHeight - height, top));
-      const viewBox = `${x} ${y} ${width} ${height}`;
-      if (mapArtwork.getAttribute("viewBox") !== viewBox) {
-        mapArtwork.setAttribute("viewBox", viewBox);
-      }
-    };
-
-    const frameMarker = (marker: SVGGElement) => {
-      const target = marker.querySelector<SVGGraphicsElement>(
-        ".route-marker__target",
-      );
-      const { x, y, width, height } = (target ?? marker).getBBox();
-      const visibleWidth = map.clientWidth / mapZoom;
-      const visibleHeight = map.clientHeight / mapZoom;
-      setMapView(
-        x + width / 2 - visibleWidth * 0.16,
-        y + height / 2 - visibleHeight * 0.68,
-        visibleWidth,
-        visibleHeight,
-      );
-      mapPanned = false;
-    };
+    const routeMap = createRoutesMap(map, mapArtwork, card, desktop, () =>
+      positionCard(),
+    );
 
     const positionCard = () => {
-      if (
-        desktop.matches &&
-        mapArtwork.getAttribute("viewBox") !== originalViewBox
-      ) {
-        mapArtwork.setAttribute("viewBox", originalViewBox);
-      }
-      if (!desktop.matches && lastIndex >= 0) {
-        if (mobile.matches && mapPanned) {
-          const { x, y } = mapArtwork.viewBox.baseVal;
-          setMapView(
-            x,
-            y,
-            map.clientWidth / mapZoom,
-            map.clientHeight / mapZoom,
-          );
-        } else {
-          frameMarker(routePoints[lastIndex].marker);
-        }
-      }
+      if (lastIndex < 0) return;
+      const activePoint = routePoints[lastIndex];
       if (!card.hasChildNodes()) {
+        routeMap.update(activePoint.marker);
         routesTooltip?.reposition();
         return;
       }
 
-      const activePoint = routePoints[lastIndex];
       const photos = card.querySelector<HTMLElement>(".route-photos");
       const mapBounds = map.getBoundingClientRect();
       if (!desktop.matches) {
@@ -563,6 +513,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
           photos.style.removeProperty("max-width");
           delete photos.dataset.side;
         }
+        routeMap.update(activePoint.marker);
         const bounds = card.getBoundingClientRect();
         routesTooltip?.reposition({
           marker: activePoint.marker,
@@ -577,6 +528,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
         return;
       }
 
+      routeMap.update(activePoint.marker);
       const viewportWidth = document.documentElement.clientWidth;
       const area = getCardArea(mapBounds, viewportWidth);
       if (!area) {
@@ -685,7 +637,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
         card.replaceChildren(point.template.content.cloneNode(true));
       }
 
-      mapPanned = false;
+      routeMap.followMarker();
       positionCard();
       if (changed) animateChange();
       if (fromKeyboard) card.focus({ preventScroll: true });
@@ -764,7 +716,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
           bounds.top < viewport.top ||
           bounds.bottom > viewport.bottom
         ) {
-          frameMarker(marker);
+          routeMap.frameMarker(marker);
         }
       });
       routesTooltip?.trackMarker(marker, routePoints[index].city);
@@ -852,72 +804,6 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
       nextButton.disabled = cityStarts.length < 2;
       nextButton.addEventListener("click", () => navigateCityByButton(1));
     }
-
-    mapArtwork.addEventListener("pointerdown", (event) => {
-      if (
-        !mobile.matches ||
-        !event.isPrimary ||
-        event.button !== 0 ||
-        mapPointer
-      )
-        return;
-      const scale = mapArtwork.getScreenCTM()?.a;
-      if (!scale) return;
-      mapPointer = {
-        id: event.pointerId,
-        x: event.clientX,
-        y: event.clientY,
-        scale,
-      };
-    });
-
-    mapArtwork.addEventListener("pointermove", (event) => {
-      if (mapPointer?.id !== event.pointerId) return;
-      const dx = event.clientX - mapPointer.x;
-      const dy = event.clientY - mapPointer.y;
-
-      if (mapArtwork.dataset.dragging === undefined) {
-        if (Math.hypot(dx, dy) < 6) return;
-        // After a drag, the click targets the SVG rather than the starting marker.
-        mapArtwork.setPointerCapture(event.pointerId);
-        mapArtwork.dataset.dragging = "";
-      }
-
-      const { x, y, width, height } = mapArtwork.viewBox.baseVal;
-      setMapView(
-        x - dx / mapPointer.scale,
-        y - dy / mapPointer.scale,
-        width,
-        height,
-      );
-      mapPointer.x = event.clientX;
-      mapPointer.y = event.clientY;
-      mapPanned = true;
-    });
-
-    const endMapDrag = (event: PointerEvent) => {
-      if (mapPointer?.id !== event.pointerId) return;
-      mapPointer = null;
-      delete mapArtwork.dataset.dragging;
-      if (mapPanned) positionCard();
-    };
-    mapArtwork.addEventListener("pointerup", endMapDrag);
-    mapArtwork.addEventListener("pointercancel", endMapDrag);
-    mapArtwork.addEventListener("lostpointercapture", (event) => {
-      if (event.target === mapArtwork) endMapDrag(event);
-    });
-    mapArtwork.addEventListener("pointerleave", (event) => {
-      if (!mapArtwork.hasPointerCapture(event.pointerId)) endMapDrag(event);
-    });
-    mobile.addEventListener("change", () => {
-      mapPanned = false;
-      if (mapPointer && mapArtwork.hasPointerCapture(mapPointer.id)) {
-        mapArtwork.releasePointerCapture(mapPointer.id);
-      }
-      mapPointer = null;
-      delete mapArtwork.dataset.dragging;
-      positionCard();
-    });
 
     window.addEventListener("resize", positionCard);
     const resizeObserver = new ResizeObserver(positionCard);

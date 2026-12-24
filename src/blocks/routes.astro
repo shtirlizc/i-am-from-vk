@@ -72,6 +72,27 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
           </div>
 
           <RoutesCard />
+          <div class="routes__zoom" role="group" aria-label="Масштаб карты">
+            <button type="button" data-zoom="in" aria-label="Приблизить карту">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M12 5v14" />
+              </svg>
+            </button>
+            <button type="button" data-zoom="out" aria-label="Отдалить карту">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              data-zoom="reset"
+              aria-label="Сбросить масштаб и вернуться к выбранному городу"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -215,12 +236,67 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
     & .routes__map {
       position: relative;
       min-block-size: 578px;
-      padding: var(--space12) var(--space12) 280px;
+      padding: var(--space12) var(--space12) 304px;
 
       /* desktop */
       @media (width >= 960px) {
         min-block-size: 0;
         padding: 0;
+      }
+    }
+
+    & .routes__zoom {
+      position: absolute;
+      right: var(--space12);
+      bottom: var(--space12);
+      z-index: 2;
+      display: grid;
+      background: var(--color-white);
+      border-radius: var(--border-radius12);
+      box-shadow: 0 2px 10px #18355324;
+
+      /* desktop */
+      @media (width >= 960px) {
+        display: none;
+      }
+
+      button {
+        display: grid;
+        place-items: center;
+        width: var(--space36);
+        height: var(--space36);
+        padding: 0;
+        border: none;
+        border-radius: inherit;
+        background: transparent;
+        color: #30425c;
+        cursor: pointer;
+        touch-action: manipulation;
+
+        &:disabled {
+          opacity: 0.35;
+          cursor: default;
+        }
+
+        &:enabled:hover {
+          /* hover */
+          @media (hover: hover) and (pointer: fine) {
+            color: var(--color-primary);
+          }
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--color-primary);
+        }
+
+        svg {
+          width: var(--space16);
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
       }
     }
 
@@ -289,14 +365,10 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
         touch-action: none;
         cursor: grab;
 
-        /* tablet */
-        @media (width >= 768px) {
-          touch-action: auto;
-          cursor: auto;
-        }
-
         /* desktop */
         @media (width >= 960px) {
+          touch-action: auto;
+          cursor: auto;
           inline-size: 1120px;
           block-size: 547px;
         }
