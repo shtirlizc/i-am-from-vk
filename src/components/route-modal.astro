@@ -173,7 +173,7 @@ const entries = await Promise.all(
   .route-modal__wrap {
     --route-close-inset: var(--space12);
     --route-modal-controls-height: calc(
-      var(--space8) + var(--route-modal-nav-size) + var(--space16)
+      var(--space8) + var(--route-modal-nav-size)
     );
 
     position: relative;
@@ -297,11 +297,12 @@ const entries = await Promise.all(
 
   .route-modal__layout {
     display: grid;
-    gap: var(--space32);
+    gap: var(--space16);
 
     /* tablet */
     @media (width >= 768px) {
       grid-template-columns: 234px minmax(0, 1fr);
+      gap: var(--space32);
     }
   }
 
@@ -309,14 +310,17 @@ const entries = await Promise.all(
     position: sticky;
     top: 0;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     align-self: start;
     gap: 10px;
     min-width: 0;
+    padding-block: var(--space16);
     background-color: var(--color-white);
 
     /* tablet */
     @media (width >= 768px) {
+      align-items: flex-start;
+      padding-block: 0;
       background-color: transparent;
     }
   }
