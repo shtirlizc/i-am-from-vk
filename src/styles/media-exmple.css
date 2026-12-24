@@ -54,6 +54,12 @@
   /* media query rules */
 }
 
+/* Hover feedback requires a precise pointer that supports hovering. */
+/* hover */
+@media (hover: hover) and (pointer: fine) {
+  /* media query rules */
+}
+
 /* Decorative hover motion requires a precise pointer and permission for motion. */
 /* hover-motion */
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

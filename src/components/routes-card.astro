@@ -348,7 +348,7 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
             line-height: 25px;
           }
 
-          & .point-card__city-label:first-child {
+          &:not(:only-child) .point-card__city-label:first-child {
             display: block;
 
             /* desktop */
@@ -823,17 +823,34 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
       );
     });
 
+    const header = document.querySelector<HTMLElement>(".header");
+    const navigateCityByButton = (direction: number) => {
+      navigateCity(direction);
+      if (desktop.matches) return;
+
+      // Use the layout position while the card animates its scale.
+      const cardTop = map.getBoundingClientRect().top + card.offsetTop;
+      const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+      const offset = cardTop - headerBottom - 24;
+      if (Math.abs(offset) < 1) return;
+
+      window.scrollBy({
+        top: offset,
+        behavior: reducedMotion.matches ? "instant" : "smooth",
+      });
+    };
+
     const previousButton =
       routes.querySelector<HTMLButtonElement>("[data-route-prev]");
     const nextButton =
       routes.querySelector<HTMLButtonElement>("[data-route-next]");
     if (previousButton) {
       previousButton.disabled = cityStarts.length < 2;
-      previousButton.addEventListener("click", () => navigateCity(-1));
+      previousButton.addEventListener("click", () => navigateCityByButton(-1));
     }
     if (nextButton) {
       nextButton.disabled = cityStarts.length < 2;
-      nextButton.addEventListener("click", () => navigateCity(1));
+      nextButton.addEventListener("click", () => navigateCityByButton(1));
     }
 
     mapArtwork.addEventListener("pointerdown", (event) => {

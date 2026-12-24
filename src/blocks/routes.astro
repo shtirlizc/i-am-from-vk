@@ -176,7 +176,20 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
           transition: fill var(--transition);
         }
 
-        &:hover,
+        &:hover :global(circle) {
+          /* hover */
+          @media (hover: hover) and (pointer: fine) {
+            fill: var(--color-primary);
+          }
+        }
+
+        &:hover :global(path) {
+          /* hover */
+          @media (hover: hover) and (pointer: fine) {
+            fill: var(--color-white);
+          }
+        }
+
         &:focus-visible {
           & :global(circle) {
             fill: var(--color-primary);
