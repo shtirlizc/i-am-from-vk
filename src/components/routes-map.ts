@@ -35,7 +35,8 @@ export function createRoutesMap(
     const w = map.clientWidth / zoom;
     const h = map.clientHeight / zoom;
     const x = Math.max(0, Math.min(width - w, left));
-    const y = Math.max(0, Math.min(height - h, top));
+    const minY = -cardBottom() / zoom;
+    const y = Math.max(minY, Math.min(height - h, top));
     const viewBox = `${x} ${y} ${w} ${h}`;
     if (svg.getAttribute("viewBox") !== viewBox)
       svg.setAttribute("viewBox", viewBox);
@@ -43,15 +44,22 @@ export function createRoutesMap(
     minus.disabled = zoom <= minZoom();
   }
 
-  function freeCenter(): Point {
+  function cardBottom() {
     const photos = card.querySelector<HTMLElement>(".route-photos");
     // Layout offsets ignore the scale animation on the card.
-    const bottom =
+    return (
       card.offsetTop +
       (photos?.offsetHeight
         ? photos.offsetTop + photos.offsetHeight
-        : card.offsetHeight);
-    return { x: controls.offsetLeft / 2, y: (bottom + map.clientHeight) / 2 };
+        : card.offsetHeight)
+    );
+  }
+
+  function freeCenter(): Point {
+    return {
+      x: controls.offsetLeft / 2,
+      y: (cardBottom() + map.clientHeight) / 2,
+    };
   }
 
   function frameMarker(marker: SVGGElement) {
