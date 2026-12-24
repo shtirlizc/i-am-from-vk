@@ -12,6 +12,13 @@ import NextStorySvg from "../assets/svg/next-story.svg";
 
 const points = groupRoutesByCity(await getCollection("routes"));
 const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
+const cityAccusatives = new Map([
+  ["Калуга", "Калугу"],
+  ["Москва", "Москву"],
+  ["Оха (Сахалинская область)", "Оху (Сахалинская область)"],
+  ["Пенза", "Пензу"],
+  ["Тула", "Тулу"],
+]);
 ---
 
 <div class="routes-card">
@@ -64,11 +71,10 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
               class="point-card__city"
               data-route-details={id}
               aria-haspopup="dialog"
-              aria-label={`Читать больше про город ${point.city}`}
             >
               <span class="point-card__city-label">Читать больше </span>
               <span class="point-card__city-label">про&#32;</span>
-              {point.city}
+              {cityAccusatives.get(point.city) ?? point.city}
             </button>
             {stories.length > 1 && (
               <div class="point-card__stories">
@@ -303,7 +309,6 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
 
             /* desktop */
             @media (width >= 960px) {
-              max-inline-size: 260px;
               font-size: 20px;
               line-height: 26px;
             }
