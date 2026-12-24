@@ -15,6 +15,7 @@ const routes = defineCollection({
       city: z.string().trim().min(1),
       image: image().optional(),
       message: z.string().default(""),
+      hideModalQuote: z.boolean().default(false),
       tags: z.array(z.string().trim().min(1)).default([]),
     }),
 });

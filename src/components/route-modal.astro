@@ -86,7 +86,7 @@ const entries = await Promise.all(
         >
           {route.data.city}
         </h2>
-        {route.data.message.trim() && (
+        {!route.data.hideModalQuote && route.data.message.trim() && (
           <div
             class="text-content route-modal__quote"
             set:html={route.data.message}
