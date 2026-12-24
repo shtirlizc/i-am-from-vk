@@ -41,10 +41,9 @@ const {
     font-size: 18px;
     border-radius: var(--border-radius12);
     border: 1px solid;
-    transition:
-      color var(--transition) ease-in-out,
-      border var(--transition) ease-in-out,
-      background-color var(--transition) ease-in-out;
+    transition-property: color, border-color, background-color;
+    transition-duration: var(--transition);
+    transition-timing-function: ease-in-out;
 
     &.link--color-primary {
       --accent-color: var(--color-primary);
@@ -59,27 +58,26 @@ const {
       background-color: var(--accent-color);
       color: var(--color-white);
       border-color: var(--accent-color);
+      /* Skip the low-contrast text colors halfway through the fill transition. */
+      transition-timing-function: linear(0, 0.1 50%, 0.9 50%, 1), ease-in-out, ease-in-out;
 
       &:hover {
         background-color: transparent;
-        color: var(--accent-color);
+        color: var(--color-primary);
+        border-color: var(--color-primary);
       }
     }
-    &.link--view-outline {
+    &.link--view-link {
+      --border-color: transparent;
+    }
+    &.link--view-outline,
+    &.link--view-link {
       border-color: var(--border-color);
       color: var(--accent-color);
 
       &:hover {
-        background-color: var(--accent-color);
-        color: var(--color-white);
-      }
-    }
-    &.link--view-link {
-      border-color: transparent;
-      color: var(--accent-color);
-
-      &:hover {
-        border-color: var(--accent-color);
+        color: var(--color-primary);
+        border-color: var(--color-primary);
       }
     }
   }
