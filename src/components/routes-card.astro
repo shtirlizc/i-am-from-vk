@@ -600,19 +600,18 @@ const storiesByCity = Map.groupBy(points, ({ data }) => data.city);
         height: Number.parseFloat(style.height),
       };
       if (photos) photos.style.maxWidth = "";
-      const position = getCardPosition(
-        marker,
-        area,
-        size,
-        20,
-        photos?.offsetWidth,
-      );
+      const photoWidth = photos?.offsetWidth ?? 0;
+      const position = getCardPosition(marker, area, size, 20, photoWidth);
       if (photos) {
         const leftSpace = position.left - area.left;
         const rightSpace = area.right - position.left - size.width;
+        const preferLeft = position.side === "left";
+        const preferredSpace = preferLeft ? leftSpace : rightSpace;
         const onLeft =
-          position.side === "left" ||
-          (position.side !== "right" && leftSpace > rightSpace);
+          preferredSpace >= photoWidth &&
+          (position.side === "left" || position.side === "right")
+            ? preferLeft
+            : leftSpace > rightSpace;
         photos.dataset.side = onLeft ? "left" : "right";
         photos.style.maxWidth = `${onLeft ? leftSpace : rightSpace}px`;
         const height = photos.offsetHeight;
