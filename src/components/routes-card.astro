@@ -217,12 +217,10 @@ const cityAccusatives = new Map([
       }
 
       & .point-card {
-        padding: var(--space24) var(--space12);
+        padding: var(--space24) min(13px, 4%);
         border-radius: inherit;
         display: flex;
         flex-direction: column;
-        max-block-size: 294px;
-        overflow: auto;
         touch-action: pan-y pinch-zoom;
 
         /* tablet */
@@ -233,50 +231,39 @@ const cityAccusatives = new Map([
         /* desktop */
         @media (width >= 960px) {
           display: block;
-          max-block-size: none;
+          overflow: auto;
           padding: var(--space24);
         }
 
         & .point-card__head {
           display: flex;
-          gap: var(--space12);
+          gap: 10px;
           align-items: center;
           overflow-wrap: anywhere;
-
-          /* desktop */
-          @media (width >= 960px) {
-            gap: 10px;
-          }
 
           h4 {
             font-weight: 600;
             font-size: 16px;
-            line-height: 100%;
+            line-height: 20px;
             color: #3d4146;
             padding-inline-end: var(--space24);
 
             /* desktop */
             @media (width >= 960px) {
               padding-inline-end: 0;
-              line-height: 20px;
             }
           }
 
           p {
-            font-weight: 500;
-            font-size: 14px;
-            line-height: 120%;
-            color: #838a92;
-            margin-top: var(--space8);
+            font-weight: 600;
+            font-size: 13px;
+            line-height: 17px;
+            color: #8e969f;
+            margin-top: 6px;
 
             /* desktop */
             @media (width >= 960px) {
               max-inline-size: 220px;
-              font-size: 13px;
-              line-height: 17px;
-              font-weight: 600;
-              color: #8e969f;
-              margin-top: 6px;
             }
           }
         }
@@ -304,21 +291,12 @@ const cityAccusatives = new Map([
         }
 
         & .point-card__body {
-          margin-top: var(--space24);
-          min-block-size: 79px;
-          overflow: auto;
-
-          /* desktop */
-          @media (width >= 960px) {
-            margin-top: 23px;
-            min-block-size: auto;
-            overflow: visible;
-          }
+          margin-top: 23px;
 
           p {
             font-weight: 500;
-            font-size: 21px;
-            line-height: 1.25em;
+            font-size: 18px;
+            line-height: 23px;
 
             /* desktop */
             @media (width >= 960px) {
@@ -333,18 +311,13 @@ const cityAccusatives = new Map([
           flex-wrap: wrap;
           align-items: center;
           gap: var(--space8);
-          margin-block-start: var(--space20);
-
-          /* desktop */
-          @media (width >= 960px) {
-            margin-block-start: 23px;
-          }
+          margin-block-start: 23px;
         }
 
         & .point-card__city {
           font-weight: 500;
-          font-size: 16px;
-          line-height: 1.2;
+          font-size: 15px;
+          line-height: 19px;
           display: inline;
           min-width: 0;
           padding: 0;
@@ -362,7 +335,6 @@ const cityAccusatives = new Map([
 
           /* desktop */
           @media (width >= 960px) {
-            font-size: 15px;
             line-height: 25px;
           }
 
