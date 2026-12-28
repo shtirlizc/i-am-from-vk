@@ -1,18 +1,26 @@
 ---
 import LogoSvg from "../assets/svg/logo.svg";
+
+interface Props {
+  compactOnMobile?: boolean;
+}
+
+const { compactOnMobile = false } = Astro.props;
 ---
 
-<a href="#top" class="logo">
+<a href="#top" class:list={["logo", { "logo--compact": compactOnMobile }]}>
   <LogoSvg />
 </a>
 
 <style>
   .logo {
     display: inline-block;
+    min-width: 0;
     font-size: 0;
 
     svg {
-      max-width: var(--logo-max-width, none);
+      display: block;
+      max-width: var(--logo-svg-max-width, 100%);
       height: auto;
     }
 
@@ -24,6 +32,15 @@ import LogoSvg from "../assets/svg/logo.svg";
 
     svg g path {
       transition: fill var(--transition) ease-in-out;
+    }
+  }
+
+  .logo--compact {
+    /* mobile */
+    @media (width < 560px) {
+      --logo-svg-max-width: none;
+      width: 55px;
+      overflow: clip;
     }
   }
 </style>

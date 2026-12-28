@@ -54,7 +54,7 @@ const year = new Date().getFullYear();
 <style>
   .footer {
     position: relative;
-    margin-top: 88px;
+    margin-top: 81px;
     overflow-x: clip;
 
     /* desktop */
@@ -63,18 +63,18 @@ const year = new Date().getFullYear();
     }
 
     & .footer__content {
-      --logo-max-width: 94px;
       position: relative;
       z-index: 5;
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding-inline: var(--space16);
+      --logo-svg-max-width: 197px;
 
       /* desktop */
       @media (width >= 960px) {
-        --logo-max-width: none;
         padding-inline: 0;
+        --logo-svg-max-width: 100%;
       }
 
       p {
@@ -95,7 +95,7 @@ const year = new Date().getFullYear();
         position: relative;
         flex: none;
         inline-size: 100%;
-        block-size: calc(228 * var(--footer-mobile-unit));
+        block-size: calc(230 * var(--footer-mobile-unit));
         margin-block-start: calc(-1 * var(--space12));
         overflow: clip;
 

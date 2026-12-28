@@ -104,6 +104,8 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
     --title-font-size: 32px;
     --title-line-height: 1.1;
     --description-font-size: 18px;
+    --description-gap: var(--space24);
+    --description-line-height: 23px;
     position: relative;
     margin-top: 64px;
     text-align: center;
@@ -134,7 +136,7 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
       margin-top: var(--space24);
       max-width: var(--content-width-sm);
       margin-inline: auto;
-      padding-inline: var(--space20);
+      padding-inline: var(--space16);
 
       /* desktop */
       @media (width >= 960px) {
@@ -160,7 +162,7 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
       flex-direction: column;
       max-inline-size: 460px;
       margin-inline: auto;
-      padding-inline: var(--space16);
+      padding-inline: 18px 14px;
 
       /* desktop */
       @media (width >= 960px) {
@@ -224,7 +226,7 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
     }
 
     & .routes__map-frame {
-      margin-top: var(--space40);
+      margin-top: var(--space32);
 
       /* desktop */
       @media (width >= 960px) {
@@ -235,8 +237,8 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
 
     & .routes__map {
       position: relative;
-      min-block-size: 578px;
-      padding: var(--space12) var(--space12) 304px;
+      min-block-size: 586px;
+      padding: var(--space12) var(--space12) 280px;
 
       /* desktop */
       @media (width >= 960px) {
@@ -310,7 +312,7 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
     & .routes__decoration-left {
       --parallax-offset: 128px;
       inline-size: 420px;
-      inset-block-start: -168px;
+      inset-block-start: -176px;
       inset-inline-start: calc(50% - 400px);
       clip-path: polygon(0 0, 100% 0, 100% 44%, 61% 53%, 50% 68%, 0 68%);
 
@@ -321,6 +323,7 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
         inset-inline-end: calc(100% - 412px);
         inset-inline-start: auto;
         clip-path: none;
+        mask-image: linear-gradient(to bottom, black 458px, transparent 578px);
       }
     }
 
@@ -335,8 +338,9 @@ import starDecoration from "../assets/images/routes/routes-img1.webp";
       @media (width >= 960px) {
         z-index: auto;
         inline-size: 1108.5px;
-        inset-block-start: calc(100% - 430px);
-        inset-inline-start: calc(100% - 420px);
+        inset-block-start: calc(100% - 426px);
+        inset-inline-start: calc(100% - 417px);
+        mask-image: linear-gradient(to bottom, transparent 323px, black 443px);
       }
     }
 

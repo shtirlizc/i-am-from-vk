@@ -82,7 +82,7 @@ import arrow from "../assets/images/intro/intro-decoration1.webp";
 <style>
   .intro {
     --title-font-size: clamp(26px, 8.53vw, 36px);
-    --title-line-height: 1.08;
+    --title-line-height: 1.094;
     overflow: clip;
 
     /* desktop */
@@ -97,10 +97,10 @@ import arrow from "../assets/images/intro/intro-decoration1.webp";
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: var(--space28);
+      gap: var(--space24);
       max-width: var(--content-width);
       margin-inline: auto;
-      padding-block: var(--space12) 88px;
+      padding-block: 0 89px;
       padding-inline: var(--space12);
       text-align: center;
 
@@ -119,17 +119,18 @@ import arrow from "../assets/images/intro/intro-decoration1.webp";
     }
 
     & .intro__lead {
-      max-inline-size: 13em;
+      max-inline-size: min(92vw, 343px);
       margin-inline: auto;
       color: var(--color-text-secondary);
       font-weight: 600;
-      font-size: clamp(20px, 6.25vw, 24px);
-      line-height: 1.28;
+      font-size: clamp(20px, 6.4vw, 24px);
+      line-height: 31px;
       text-align: center;
 
       /* desktop */
       @media (width >= 960px) {
-        max-inline-size: var(--content-width);
+        line-height: 1.28;
+        max-inline-size: min(76vw, var(--content-width));
         padding-inline: 1.5em;
         font-size: clamp(24px, 2.2vw, 32px);
       }
@@ -138,7 +139,8 @@ import arrow from "../assets/images/intro/intro-decoration1.webp";
     & .intro__button {
       position: relative;
       align-self: center;
-      inline-size: min(100%, 450px);
+      margin-block-start: var(--space8);
+      inline-size: min(100%, 349px);
       text-align: center;
 
       /* desktop */
@@ -153,7 +155,7 @@ import arrow from "../assets/images/intro/intro-decoration1.webp";
         block-size: auto;
         min-block-size: var(--space44);
         padding-inline: var(--space12);
-        border-radius: var(--border-radius8);
+        border-radius: 10px;
         font-size: clamp(17px, 5.6vw, 21px);
         line-height: 1.2;
 
@@ -188,7 +190,7 @@ import arrow from "../assets/images/intro/intro-decoration1.webp";
     & .intro__photo-left {
       /* desktop */
       @media (width >= 960px) {
-        inset-block-start: -20px;
+        inset-block-start: -30px;
         inset-inline-end: calc(50% + min(36vw, 656px));
         inline-size: min(12.25vw, 235px);
       }
@@ -199,8 +201,8 @@ import arrow from "../assets/images/intro/intro-decoration1.webp";
 
       /* desktop */
       @media (width >= 960px) {
-        inset-block-start: 197px;
-        inset-inline-end: calc(50% + min(31vw, 448px));
+        inset-block-start: 208px;
+        inset-inline-end: calc(50% + min(31vw, 442px));
         inline-size: min(20.8vw, 404px);
       }
     }
@@ -208,7 +210,7 @@ import arrow from "../assets/images/intro/intro-decoration1.webp";
     & .intro__photo-right-top {
       /* desktop */
       @media (width >= 960px) {
-        inset-block-start: 53px;
+        inset-block-start: 43px;
         inset-inline-start: calc(50% + min(35vw, 550px));
         inline-size: min(12.25vw, 235px);
       }
@@ -226,8 +228,8 @@ import arrow from "../assets/images/intro/intro-decoration1.webp";
     & .intro__photo-greenhouse {
       /* desktop */
       @media (width >= 960px) {
-        inset-block-start: calc(100% - 346px);
-        inset-inline-start: calc(50% + min(22vw, 358px));
+        inset-block-start: calc(100% - 350px);
+        inset-inline-start: calc(50% + min(22vw, 354px));
         inline-size: min(16vw, 300px);
       }
     }
@@ -246,8 +248,8 @@ import arrow from "../assets/images/intro/intro-decoration1.webp";
     & .intro__photo-river {
       /* desktop */
       @media (width >= 960px) {
-        inset-block-start: calc(100% - 61px);
-        inset-inline-start: calc(50% + min(28vw, 424px));
+        inset-block-start: calc(100% - 66px);
+        inset-inline-start: calc(50% + min(28vw, 418px));
         inline-size: min(19.8vw, 384px);
       }
     }
@@ -257,7 +259,7 @@ import arrow from "../assets/images/intro/intro-decoration1.webp";
       block-size: auto;
       inline-size: 180px;
       inset-inline-start: calc(50% + 24vw);
-      inset-block-start: calc(100% - var(--space24));
+      inset-block-start: calc(100% - var(--space16));
       transform: rotate(17deg) scaleX(-1);
       pointer-events: none;
 

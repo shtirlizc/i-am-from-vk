@@ -173,7 +173,8 @@ const cityAccusatives = new Map([
         left: var(--space16);
         width: 440px;
         --route-close-inset: 1px;
-        filter: drop-shadow(0 4px 24px #0000001f);
+        filter: none;
+        box-shadow: 0 4px 24px #0000001f;
         max-width: calc(100% - var(--space32));
       }
 
@@ -217,6 +218,9 @@ const cityAccusatives = new Map([
       & .point-card {
         padding: var(--space24) var(--space12);
         border-radius: inherit;
+        display: flex;
+        flex-direction: column;
+        max-block-size: 294px;
         overflow: auto;
         touch-action: pan-y pinch-zoom;
 
@@ -227,6 +231,8 @@ const cityAccusatives = new Map([
 
         /* desktop */
         @media (width >= 960px) {
+          display: block;
+          max-block-size: none;
           padding: var(--space24);
         }
 
@@ -246,9 +252,11 @@ const cityAccusatives = new Map([
             font-size: 16px;
             line-height: 100%;
             color: #3d4146;
+            padding-inline-end: var(--space24);
 
             /* desktop */
             @media (width >= 960px) {
+              padding-inline-end: 0;
               line-height: 20px;
             }
           }
@@ -296,10 +304,14 @@ const cityAccusatives = new Map([
 
         & .point-card__body {
           margin-top: var(--space24);
+          min-block-size: 79px;
+          overflow: auto;
 
           /* desktop */
           @media (width >= 960px) {
             margin-top: 23px;
+            min-block-size: auto;
+            overflow: visible;
           }
 
           p {

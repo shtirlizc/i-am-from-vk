@@ -7,7 +7,7 @@ import Link from "./link.astro";
 <header class="header">
   <Container>
     <div class="header__content">
-      <Logo />
+      <Logo compactOnMobile />
       <nav>
         <Link class="header__routes" href="#routes" color="text" view="link">
           Наши маршруты
@@ -50,7 +50,7 @@ import Link from "./link.astro";
 
 <style>
   .header {
-    --header-height: 88px;
+    --header-height: 101px;
     --header-shrink: 24px;
     --header-start-background: var(--color-bg-main);
     position: sticky;
@@ -87,7 +87,6 @@ import Link from "./link.astro";
     }
 
     & .header__content {
-      --logo-max-width: 94px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -96,7 +95,6 @@ import Link from "./link.astro";
 
       /* tablet */
       @media (width >= 768px) {
-        --logo-max-width: none;
         gap: 0;
         padding-inline: 0;
       }
@@ -109,6 +107,11 @@ import Link from "./link.astro";
           gap: 60px;
         }
 
+        /* desktop */
+        @media (width >= 960px) {
+          gap: 88px;
+        }
+
         & .header__routes {
           display: none;
 
@@ -116,10 +119,20 @@ import Link from "./link.astro";
           @media (width >= 768px) {
             display: inline-flex;
           }
+
+          /* desktop */
+          @media (width >= 960px) {
+            padding-inline: 0;
+            border: 0;
+            font-size: 20px;
+            font-weight: 400;
+            letter-spacing: 0.034em;
+            line-height: 28px;
+          }
         }
 
         & .header__participation {
-          min-width: 177px;
+          min-width: 178px;
           height: 48px;
           line-height: 1;
           padding-inline: var(--space16);

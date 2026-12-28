@@ -135,13 +135,13 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
 
 <style>
   .hero {
-    --hero-top-left-offset: calc(var(--space48) + var(--space8));
+    --hero-top-left-offset: var(--space40);
     --title-h1-font-size: clamp(24px, 8.53vw, 36px);
-    --title-h1-line-height: 1.08;
+    --title-h1-line-height: 1.094;
     --parallax-from: 0px;
     --parallax-timeline: scroll(root block);
     --parallax-range: 0px 900px;
-    padding-block: var(--hero-top-left-offset) var(--space48);
+    padding-block: var(--hero-top-left-offset) 59px;
     text-align: center;
     overflow: hidden;
 
@@ -167,7 +167,7 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
           --parallax-offset: 112px;
           width: 125px;
           height: auto;
-          top: calc(6px - var(--hero-top-left-offset));
+          top: -48px;
           right: calc(100% - 88px);
 
           /* desktop */
@@ -182,11 +182,11 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
         &[data-img="2"] {
           --sticker-tilt: 2deg;
           --parallax-offset: 72px;
-          width: 130px;
+          width: 120px;
           height: auto;
-          top: calc(var(--space) - var(--hero-top-left-offset));
-          left: calc(100% - 78px);
-          transform: rotate(-21deg);
+          top: -39px;
+          left: calc(100% - 74px);
+          transform: rotate(-18deg);
 
           /* desktop */
           @media (width >= 960px) {
@@ -212,19 +212,24 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
       box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
       color: var(--color-primary);
       font-size: 12px;
-      font-weight: 600;
+      letter-spacing: 0.02em;
+      font-weight: 700;
       line-height: 20px;
       text-transform: uppercase;
 
       /* desktop */
       @media (width >= 960px) {
         position: absolute;
-        inset-block-end: calc(100% - var(--space12));
+        inset-block-end: calc(100% - 1px);
+        margin-block-end: 0;
         left: 50%;
         translate: -50% 0;
-        inline-size: 148px;
-        letter-spacing: 0.02em;
-        font-weight: 700;
+        inline-size: 197px;
+        padding: 18px var(--space16);
+        border-radius: var(--border-radius16);
+        font-size: 16px;
+        line-height: 11px;
+        white-space: nowrap;
       }
     }
 
@@ -241,7 +246,7 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
       margin-top: var(--space24);
       font-weight: 600;
       font-size: 24px;
-      line-height: 1.3;
+      line-height: 31px;
       color: var(--color-text-secondary);
 
       /* desktop */
@@ -320,29 +325,29 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
           }
 
           &[data-img="1"] {
-            top: -118px;
+            top: -132px;
             left: 132px;
             z-index: 1;
           }
 
           &[data-img="2"] {
             --sticker-tilt: 2deg;
-            top: 115px;
-            left: 402px;
+            top: 80px;
+            left: 404px;
             z-index: 3;
           }
 
           &[data-img="3"] {
             top: -9%;
-            left: -18%;
+            left: -20%;
             width: 68%;
             height: auto;
             z-index: 2;
 
             /* desktop */
             @media (width >= 960px) {
-              top: -66px;
-              left: 579px;
+              top: -80px;
+              left: 573px;
               width: 613px;
               height: 565px;
             }
@@ -350,15 +355,15 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
 
           &[data-img="4"] {
             --sticker-tilt: 2deg;
-            top: 23%;
-            left: 47%;
+            top: 21%;
+            left: 47.5%;
             width: 68%;
             height: auto;
             z-index: 1;
 
             /* desktop */
             @media (width >= 960px) {
-              top: 92px;
+              top: 83px;
               right: 530px;
               left: auto;
               width: 630px;
@@ -367,15 +372,15 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
           }
 
           &[data-img="5"] {
-            top: -8%;
-            right: -6%;
-            width: 40%;
+            top: -10%;
+            right: -7%;
+            width: 42%;
             height: auto;
             z-index: 3;
 
             /* desktop */
             @media (width >= 960px) {
-              top: -40px;
+              top: -45px;
               right: 658px;
               width: 305px;
               height: 305px;
@@ -391,7 +396,7 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
 
             /* desktop */
             @media (width >= 960px) {
-              top: -116px;
+              top: -94px;
               right: 271px;
               width: 605px;
             }
@@ -399,20 +404,20 @@ import bottom9Img from "../assets/images/hero/bottom-9.webp";
 
           &[data-img="7"] {
             --sticker-tilt: 2deg;
-            top: 222px;
+            top: 216px;
             left: 247px;
             z-index: 3;
           }
 
           &[data-img="8"] {
-            top: -5px;
-            right: 500px;
+            top: -10px;
+            right: 498px;
             z-index: 2;
           }
 
           &[data-img="9"] {
-            top: 154px;
-            right: 230px;
+            top: 145px;
+            right: 226px;
             z-index: 2;
           }
         }

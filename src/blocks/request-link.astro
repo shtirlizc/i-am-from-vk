@@ -44,11 +44,11 @@ import arrowImg from "../assets/images/request-link/arrow.webp";
 
 <style>
   .request-link {
-    --title-font-size: clamp(25px, calc(9vw - 2px), 36px);
-    --title-line-height: 1.08;
+    --title-font-size: clamp(25px, 8.53vw, 36px);
+    --title-line-height: 1.094;
     position: relative;
     text-align: center;
-    margin-top: 90px;
+    margin-top: 99px;
     font-size: 24px;
     z-index: 10;
 
@@ -81,20 +81,24 @@ import arrowImg from "../assets/images/request-link/arrow.webp";
       box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
       color: var(--color-primary);
       font-size: 12px;
-      font-weight: 600;
+      letter-spacing: 0.02em;
+      font-weight: 700;
       line-height: 20px;
       text-transform: uppercase;
 
       /* desktop */
       @media (width >= 960px) {
         position: absolute;
-        inset-block-end: calc(100% + var(--space));
+        inset-block-end: calc(100% + 3px);
         inset-inline-start: 50%;
         margin-block-end: 0;
         translate: -50% 0;
-        inline-size: 148px;
-        letter-spacing: 0.02em;
-        font-weight: 700;
+        inline-size: 197px;
+        padding: 18px var(--space16);
+        border-radius: var(--border-radius16);
+        font-size: 16px;
+        line-height: 11px;
+        white-space: nowrap;
       }
     }
 
@@ -118,7 +122,7 @@ import arrowImg from "../assets/images/request-link/arrow.webp";
     & .request-link__description {
       max-width: var(--content-width-sm);
       margin-inline: auto;
-      margin-block-start: calc(-1 * var(--space));
+      margin-block-start: calc(-1 * var(--space8));
 
       /* desktop */
       @media (width >= 960px) {
@@ -149,12 +153,8 @@ import arrowImg from "../assets/images/request-link/arrow.webp";
 
     & .request-link__link {
       position: relative;
+      inset-inline-start: 3px;
       display: inline-block;
-
-      /* desktop */
-      @media (width >= 960px) {
-        inset-inline-start: 3px;
-      }
 
       & .request-link__cta {
         block-size: var(--space44);
@@ -177,7 +177,7 @@ import arrowImg from "../assets/images/request-link/arrow.webp";
         display: none;
         position: absolute;
         top: -16px;
-        left: calc(100% + 56px);
+        left: calc(100% + 54px);
         pointer-events: none;
 
         /* desktop */
