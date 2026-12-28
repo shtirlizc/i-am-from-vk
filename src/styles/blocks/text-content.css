@@ -1,15 +1,77 @@
 .text-content {
   font-weight: 400;
   font-size: 16px;
-  line-height: 125%;
+  line-height: 145%;
   overflow-wrap: anywhere;
 
-  & > * {
-    margin-block: var(--space16) 0;
+  /* tablet */
+  @media (width >= 768px) {
+    line-height: 125%;
   }
 
-  &:not(.text-content + .text-content) > p:first-of-type {
+  & > * {
+    margin-block: 0;
+
+    /* tablet */
+    @media (width >= 768px) {
+      margin-block-start: var(--space16);
+    }
+  }
+
+  & > * + *,
+  &[data-intro] > p:first-child + ul {
     margin-block-start: var(--space12);
+
+    /* tablet */
+    @media (width >= 768px) {
+      margin-block-start: var(--space16);
+    }
+  }
+
+  &[data-intro] > :first-child,
+  & > p + p:not(:has(+ ul)) {
+    /* tablet */
+    @media (width >= 768px) {
+      margin-block-start: var(--space12);
+    }
+  }
+
+  &:is([data-intro="lead"], [data-intro="compact"]) > :first-child {
+    line-height: 130%;
+
+    /* tablet */
+    @media (width >= 768px) {
+      line-height: inherit;
+    }
+  }
+
+  &[data-intro="compact"] > :first-child {
+    /* tablet */
+    @media (width >= 768px) {
+      margin-block-start: 10px;
+    }
+  }
+
+  & > p:first-child + p:last-child {
+    margin-block-start: var(--space16);
+
+    /* tablet */
+    @media (width >= 768px) {
+      margin-block-start: var(--space12);
+    }
+  }
+
+  & > p:not(:first-child):has(+ ul) {
+    margin-block-start: var(--space20);
+
+    /* tablet */
+    @media (width >= 768px) {
+      margin-block-start: var(--space16);
+    }
+  }
+
+  & > p + ul {
+    margin-block-start: var(--space8);
   }
 
   & img {
@@ -21,11 +83,44 @@
 
   & a {
     color: var(--color-primary);
-    text-decoration: underline;
     text-underline-offset: 3px;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
   }
 
-  & ul,
+  & ul {
+    list-style: none;
+    padding: 0;
+
+    & > li {
+      position: relative;
+      padding-inline-start: var(--space16);
+
+      & + li {
+        margin-block-start: var(--space8);
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 2px;
+        inset-block-start: 9px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: #20242a;
+
+        /* tablet */
+        @media (width >= 768px) {
+          inset-block-start: 7px;
+        }
+      }
+    }
+  }
+
   & ol {
     padding-inline-start: var(--space16);
   }

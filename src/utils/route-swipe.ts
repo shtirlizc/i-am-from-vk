@@ -30,13 +30,7 @@ export function bindRouteSwipe(
     (event) => {
       const origin = start;
       start = undefined;
-      if (
-        !origin ||
-        !mobile.matches ||
-        event.touches.length ||
-        !event.cancelable
-      )
-        return;
+      if (!origin || !mobile.matches || event.touches.length) return;
 
       const end = event.changedTouches[0];
       if (end?.identifier !== origin.identifier) return;
@@ -44,7 +38,7 @@ export function bindRouteSwipe(
       const dy = end.clientY - origin.clientY;
       if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
 
-      event.preventDefault();
+      if (event.cancelable) event.preventDefault();
       navigate(dx < 0 ? 1 : -1);
     },
     { passive: false },

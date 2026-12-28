@@ -52,7 +52,10 @@ const entries = await Promise.all(
 
 {entries.map(({ route, Content }) => (
   <template data-route-modal-id={route.id}>
-    <div class="route-modal__layout">
+    <article class="route-modal__layout">
+      <h2 id="route-dialog-title" class="route-modal__title" aria-live="polite">
+        {route.data.city}
+      </h2>
       <aside class="route-modal__author" aria-label="Автор маршрута">
         <div class="route-modal__avatar" aria-hidden="true">
           {route.data.image ? (
@@ -78,25 +81,10 @@ const entries = await Promise.all(
           <p class="route-modal__position">{route.data.position}</p>
         </div>
       </aside>
-      <article class="route-modal__article">
-        <h2
-          id="route-dialog-title"
-          class="route-modal__title"
-          aria-live="polite"
-        >
-          {route.data.city}
-        </h2>
-        {!route.data.hideModalQuote && route.data.message.trim() && (
-          <div
-            class="text-content route-modal__quote"
-            set:html={route.data.message}
-          />
-        )}
-        <div class="text-content">
-          <Content />
-        </div>
-      </article>
-    </div>
+      <div class="text-content" data-intro={route.data.modalIntro}>
+        <Content />
+      </div>
+    </article>
   </template>
 ))}
 
@@ -107,7 +95,7 @@ const entries = await Promise.all(
 
     position: fixed;
     inset: 0;
-    width: min(var(--modal-width), calc(100% - var(--space32)));
+    width: 100%;
     max-width: none;
     max-height: 90vh;
     height: fit-content;
@@ -171,13 +159,9 @@ const entries = await Promise.all(
   }
 
   .route-modal__wrap {
-    --route-close-inset: var(--space12);
-    --route-modal-controls-height: calc(
-      var(--space8) + var(--route-modal-nav-size)
-    );
+    --route-close-inset: 11px;
 
     position: relative;
-    padding-block-start: var(--route-modal-controls-height);
     overflow: hidden;
     border-radius: var(--border-radius20);
     background-color: var(--color-white);
@@ -185,14 +169,16 @@ const entries = await Promise.all(
 
     /* tablet */
     @media (width >= 768px) {
-      --route-modal-controls-height: 0px;
+      --route-close-inset: var(--space12);
     }
   }
 
   .route-modal__nav {
     position: absolute;
     z-index: 1;
-    inset-block-start: var(--space8);
+    display: none;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
     width: var(--route-modal-nav-size);
     height: var(--route-modal-nav-size);
     padding: 0;
@@ -204,8 +190,7 @@ const entries = await Promise.all(
 
     /* tablet */
     @media (width >= 768px) {
-      inset-block-start: 50%;
-      transform: translateY(-50%);
+      display: block;
     }
 
     & :global(circle),
@@ -214,17 +199,11 @@ const entries = await Promise.all(
     }
 
     &:hover:not(:disabled) :global(circle) {
-      /* tablet */
-      @media (width >= 768px) {
-        fill: var(--color-primary);
-      }
+      fill: var(--color-primary);
     }
 
     &:hover:not(:disabled) :global(path) {
-      /* tablet */
-      @media (width >= 768px) {
-        fill: var(--color-white);
-      }
+      fill: var(--color-white);
     }
 
     &:focus-visible {
@@ -247,22 +226,11 @@ const entries = await Promise.all(
   }
 
   .route-modal__nav--prev {
-    inset-inline-start: var(--space12);
-
-    /* tablet */
-    @media (width >= 768px) {
-      inset-inline-start: -74px;
-    }
+    inset-inline-start: -74px;
   }
 
   .route-modal__nav--next {
-    inset-inline-start: 82px;
-
-    /* tablet */
-    @media (width >= 768px) {
-      inset-inline-start: auto;
-      inset-inline-end: -74px;
-    }
+    inset-inline-end: -74px;
   }
 
   .route-modal__bg {
@@ -279,49 +247,77 @@ const entries = await Promise.all(
 
   .route-modal__scroll {
     position: relative;
-    max-height: calc(
-      min(90vh, 100dvh - var(--space32)) - var(--route-modal-controls-height)
-    );
+    z-index: 0;
+    max-height: min(90vh, 100dvh - var(--space32));
     overflow: auto;
     overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    padding: 0 var(--space48) var(--space48) 26px;
+    scroll-padding-block-start: 82px;
+    padding: 0 var(--space20) var(--space24);
     touch-action: pan-y pinch-zoom;
 
     /* tablet */
     @media (width >= 768px) {
-      padding-block-start: var(--space48);
+      scrollbar-gutter: stable;
+      scroll-padding-block-start: 0;
+      padding: var(--space48) var(--space48) var(--space48) 26px;
       touch-action: auto;
     }
   }
 
   .route-modal__layout {
     display: grid;
-    gap: var(--space16);
+    grid-template-columns: minmax(0, 1fr);
 
     /* tablet */
     @media (width >= 768px) {
-      grid-template-columns: 234px minmax(0, 1fr);
-      gap: var(--space32);
+      grid-template-columns: 234px minmax(0, 565px);
+      grid-template-rows: max-content 1fr;
+      column-gap: 33px;
+    }
+  }
+
+  .route-modal__title {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    min-height: 62px;
+    padding: var(--space20) 34px var(--space16) 0;
+    background-color: var(--color-white);
+    color: #3d4146;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 115%;
+    overflow-wrap: anywhere;
+
+    /* tablet */
+    @media (width >= 768px) {
+      position: static;
+      min-height: 0;
+      padding: 0;
+      background-color: transparent;
+      color: var(--color-text-secondary);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 125%;
     }
   }
 
   .route-modal__author {
-    position: sticky;
-    top: 0;
     display: flex;
     align-items: center;
     align-self: start;
-    gap: 10px;
+    gap: var(--space12);
     min-width: 0;
-    padding-block: var(--space16);
-    background-color: var(--color-white);
+    margin-bottom: var(--space24);
 
     /* tablet */
     @media (width >= 768px) {
+      position: sticky;
+      top: 0;
+      grid-area: 1 / 1 / 3 / 2;
       align-items: flex-start;
-      padding-block: 0;
-      background-color: transparent;
+      gap: 10px;
+      margin-bottom: 0;
     }
   }
 
@@ -358,25 +354,15 @@ const entries = await Promise.all(
   .route-modal__position {
     margin-top: var(--space);
     font-weight: 600;
-    font-size: 16px;
-    line-height: 125%;
-    color: #8e969f;
-  }
-
-  .route-modal__article {
-    min-width: 0;
-  }
-
-  .route-modal__quote {
-    font-weight: 500;
-  }
-
-  .route-modal__title {
-    font-weight: 600;
-    font-size: 16px;
-    line-height: 125%;
+    font-size: 13px;
+    line-height: 17px;
     overflow-wrap: anywhere;
-    color: var(--color-text-secondary);
+    color: #8e969f;
+
+    /* tablet */
+    @media (width >= 768px) {
+      line-height: 125%;
+    }
   }
 </style>
 
@@ -410,6 +396,12 @@ const entries = await Promise.all(
       contentAnimation?.cancel();
       activeIndex = index;
       content.replaceChildren(template.content.cloneNode(true));
+      for (const link of content.querySelectorAll<HTMLAnchorElement>(
+        'a[href^="https://"]',
+      )) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
       scroller.scrollTo(0, 0);
       if (
         dialog.open &&
@@ -470,6 +462,12 @@ const entries = await Promise.all(
       );
     };
     bindRouteSwipe(scroller, navigate);
+    dialog.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+        return;
+      if (event.key === "ArrowLeft") navigate(-1);
+      if (event.key === "ArrowRight") navigate(1);
+    });
     dialog
       .querySelector("[data-route-modal-prev]")
       ?.addEventListener("click", () => navigate(-1));
